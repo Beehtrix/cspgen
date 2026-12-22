@@ -1,0 +1,132 @@
+{
+  "$defs": {
+    "PairExclusionSemantics": {
+      "additionalProperties": false,
+      "description": "Explicit operational semantics for pair_exclusion specs.",
+      "properties": {
+        "capacity_excludes_escort": {
+          "const": true,
+          "default": true,
+          "description": "True: capacity bounds non-escort cargo only (boat holds escort plus up to capacity non-escort objects).",
+          "title": "Capacity Excludes Escort",
+          "type": "boolean"
+        },
+        "escort_suppresses_predation_on_bank_and_boat": {
+          "const": true,
+          "default": true,
+          "description": "True: predation pairs are forbidden only on the unattended bank where the escort is absent (suppressed on escort's bank and in the boat).",
+          "title": "Escort Suppresses Predation On Bank And Boat",
+          "type": "boolean"
+        },
+        "predation_undirected": {
+          "const": true,
+          "default": true,
+          "description": "True: each [u, v] pair in predation is symmetric / unordered.",
+          "title": "Predation Undirected",
+          "type": "boolean"
+        }
+      },
+      "title": "PairExclusionSemantics",
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "description": "Minimal authoring spec. All fields required except tau, _description, _convention.",
+  "properties": {
+    "theory": {
+      "const": "pair_exclusion",
+      "default": "pair_exclusion",
+      "title": "Theory",
+      "type": "string"
+    },
+    "objects": {
+      "description": "All objects including the escort.",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 2,
+      "title": "Objects",
+      "type": "array"
+    },
+    "escort": {
+      "description": "The object always present on the boat.",
+      "title": "Escort",
+      "type": "string"
+    },
+    "start": {
+      "additionalProperties": {
+        "enum": [
+          "L",
+          "R"
+        ],
+        "type": "string"
+      },
+      "description": "Starting bank for each object.",
+      "title": "Start",
+      "type": "object"
+    },
+    "goal": {
+      "additionalProperties": {
+        "enum": [
+          "L",
+          "R"
+        ],
+        "type": "string"
+      },
+      "description": "Target bank for each object.",
+      "title": "Goal",
+      "type": "object"
+    },
+    "predation": {
+      "description": "Forbidden unsupervised pairs. Order within a pair is irrelevant.",
+      "items": {
+        "maxItems": 2,
+        "minItems": 2,
+        "prefixItems": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "string"
+          }
+        ],
+        "type": "array"
+      },
+      "title": "Predation",
+      "type": "array"
+    },
+    "capacity": {
+      "description": "Maximum non-escort cargo objects per crossing (excludes escort; boat holds escort plus up to capacity objects).",
+      "minimum": 1,
+      "title": "Capacity",
+      "type": "integer"
+    },
+    "semantics": {
+      "$ref": "#/$defs/PairExclusionSemantics",
+      "description": "Explicit operational semantics disambiguating cargo capacity (excludes escort), unattended-bank predation suppression, and undirected predation pairs."
+    },
+    "tau": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Vertex cover number of the predation graph (= maximum matching size nu(G) by Koenig's theorem). Computed automatically if absent.",
+      "title": "Tau"
+    }
+  },
+  "required": [
+    "objects",
+    "escort",
+    "start",
+    "goal",
+    "capacity"
+  ],
+  "title": "PairExclusionSpec",
+  "type": "object"
+}

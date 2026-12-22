@@ -1,0 +1,21 @@
+{
+  "edges": [
+    {
+      "from": "u1:T1.1.Vertex_cover_size",
+      "to": "u2:T1.2b.budget",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "CAPACITY_ALLOCATION"
+    }
+  ],
+  "units": {
+    "u1:T1.1": {
+      "synthesizer_params": {}
+    },
+    "u2:T1.2b": {
+      "synthesizer_params": {
+        "target_cut_weight": 3
+      }
+    }
+  }
+}

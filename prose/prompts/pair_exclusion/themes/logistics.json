@@ -1,0 +1,30 @@
+{
+  "transport_noun": "Barge",
+  "escort_name": "CaptainVance",
+  "entity_names": [
+    "CopperCoil",
+    "SilverIngot",
+    "TimberBeam",
+    "GrainHopper",
+    "OliveOil",
+    "SpicePouch",
+    "GlassPane",
+    "SilkBale",
+    "CedarPlank",
+    "IronRivet",
+    "BrassValve",
+    "ZincSheet",
+    "WoolBolt",
+    "FlaxTwine",
+    "ClayTile",
+    "SlateSlab",
+    "MarbleBlock",
+    "LinenRoll",
+    "CorkBundle",
+    "SaltDrum",
+    "TinCanister",
+    "LeadWeight",
+    "HempCord",
+    "OakStave"
+  ]
+}

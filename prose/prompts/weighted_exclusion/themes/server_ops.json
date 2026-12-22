@@ -1,0 +1,28 @@
+{
+  "entity_names": [
+    "GpuSlice",
+    "CpuCorePool",
+    "NvmeTier",
+    "RamBlock",
+    "FpgaUnit",
+    "TpuPod",
+    "NicQueue",
+    "HddShelf",
+    "FlashArray",
+    "CacheBank",
+    "ComputeRack",
+    "MemoryBlade",
+    "IoChannel",
+    "PciLane",
+    "NetBuffer",
+    "RingSlot",
+    "ThreadPool",
+    "HeapZone",
+    "PageCache",
+    "SwapSpace",
+    "PipeSlot",
+    "BusLink",
+    "SocketPool",
+    "PortBank"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "transport_noun": "Ferry",
+  "escort_name": "AdminCole",
+  "entity_names": [
+    "AuthDaemon",
+    "CacheShard",
+    "LedgerNode",
+    "IndexWorker",
+    "QueueBroker",
+    "SearchEngine",
+    "MetricsAgent",
+    "TraceCollector",
+    "ProxyGateway",
+    "BillingCore",
+    "MailRelay",
+    "VaultService",
+    "SessionStore",
+    "TokenIssuer",
+    "ConfigMaster",
+    "EventRouter",
+    "StreamParser",
+    "GraphEngine",
+    "QuotaGuard",
+    "PolicyEngine",
+    "AuditSink",
+    "ImageBuilder",
+    "CronRunner",
+    "JobScheduler"
+  ]
+}

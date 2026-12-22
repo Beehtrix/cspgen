@@ -1,0 +1,28 @@
+{
+  "entity_names": [
+    "HeartbeatOk",
+    "LeaseTick",
+    "RetryPulse",
+    "BackoffActive",
+    "FailoverArm",
+    "LeaderHold",
+    "FenceTrigger",
+    "DrainStart",
+    "FlushTick",
+    "EpochFlip",
+    "QuorumHold",
+    "ProbeBurst",
+    "ThrottleOn",
+    "ShedLoad",
+    "RecoverTick",
+    "SyncPulse",
+    "AlertRaise",
+    "MuteSet",
+    "WindowOpen",
+    "CheckStrobe",
+    "CommitTick",
+    "AbortFlag",
+    "BarrierHit",
+    "ResumePulse"
+  ]
+}

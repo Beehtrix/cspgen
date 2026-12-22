@@ -1,0 +1,65 @@
+{
+  "$defs": {
+    "StepPrecedenceSemantics": {
+      "additionalProperties": false,
+      "description": "Explicit operational semantics for step_precedence specs.",
+      "properties": {
+        "dependency_direction": {
+          "const": "prerequisite_before_dependent",
+          "default": "prerequisite_before_dependent",
+          "description": "Each [u, v] edge in dependencies requires u to appear before v in Order.",
+          "title": "Dependency Direction",
+          "type": "string"
+        },
+        "strict_total_order": {
+          "const": true,
+          "default": true,
+          "description": "True: Order must be a strict total permutation of all entities.",
+          "title": "Strict Total Order",
+          "type": "boolean"
+        }
+      },
+      "title": "StepPrecedenceSemantics",
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "description": "Minimal authoring spec. Entities and dependency pairs only.",
+  "properties": {
+    "theory": {
+      "const": "step_precedence",
+      "default": "step_precedence",
+      "title": "Theory",
+      "type": "string"
+    },
+    "entities": {
+      "description": "All step names. Must be unique.",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Entities",
+      "type": "array"
+    },
+    "dependencies": {
+      "description": "Ordering constraints as [[before, after], ...]. Both names must be in entities.",
+      "items": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Dependencies",
+      "type": "array"
+    },
+    "semantics": {
+      "$ref": "#/$defs/StepPrecedenceSemantics",
+      "description": "Explicit operational semantics disambiguating dependency edge direction (prerequisite_before_dependent) and strict total permutation of all entities."
+    }
+  },
+  "required": [
+    "entities"
+  ],
+  "title": "StepPrecedenceSpec",
+  "type": "object"
+}

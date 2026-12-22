@@ -1,0 +1,272 @@
+{
+  "format": "macro_dag",
+  "sat": false,
+  "twin_path": "n_shape_t22b_t11_t22a_t12b_sat.json",
+  "edges": [
+    {
+      "from": "u1:T2.2a.Critical_path",
+      "to": "u3:T2.2b.entities",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "CRITICAL_SUBSET"
+    },
+    {
+      "from": "u2:T1.1.Vertex_cover_size",
+      "to": "u3:T2.2b.workers",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "CAPACITY_ALLOCATION"
+    },
+    {
+      "from": "u2:T1.1.Vertex_cover_size",
+      "to": "u4:T1.2b.budget",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "CAPACITY_ALLOCATION"
+    }
+  ],
+  "unit_specs": {
+    "u3:T2.2b": {
+      "theory": "parallel_workflow_cover",
+      "entities": [
+        "step_0",
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "dependencies": [
+        [
+          "step_0",
+          "step_1"
+        ]
+      ],
+      "workers": 2
+    },
+    "u4:T1.2b": {
+      "theory": "weighted_exclusion",
+      "entities": [
+        "L0",
+        "R3",
+        "R0",
+        "R1",
+        "R2",
+        "L1"
+      ],
+      "conflicts": [
+        [
+          "L0",
+          "R0"
+        ],
+        [
+          "L0",
+          "R3"
+        ]
+      ],
+      "weights": {
+        "L0": 2.0,
+        "L1": 5.0,
+        "R0": 2.0,
+        "R1": 5.0,
+        "R2": 2.0,
+        "R3": 1.0
+      },
+      "budget": 2,
+      "semantics": {
+        "budget_inclusive": true,
+        "conflicts_undirected": true,
+        "cover_requirement": "at_least_one_endpoint_per_conflict"
+      }
+    },
+    "u1:T2.2a": {
+      "theory": "critical_path_scheduling",
+      "entities": [
+        "step_0",
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5"
+      ],
+      "dependencies": [
+        [
+          "step_0",
+          "step_1"
+        ],
+        [
+          "step_1",
+          "step_2"
+        ],
+        [
+          "step_2",
+          "step_3"
+        ],
+        [
+          "step_4",
+          "step_5"
+        ]
+      ],
+      "durations": {
+        "step_0": 2,
+        "step_1": 2,
+        "step_2": 2,
+        "step_3": 2,
+        "step_4": 1,
+        "step_5": 1
+      },
+      "deadline": 8
+    },
+    "u2:T1.1": {
+      "theory": "bipartite_vertex_cover",
+      "vertices": [
+        "v3",
+        "v0",
+        "v2",
+        "v1"
+      ],
+      "edges": [
+        [
+          "v0",
+          "v2"
+        ],
+        [
+          "v1",
+          "v3"
+        ],
+        [
+          "v0",
+          "v3"
+        ]
+      ],
+      "k": 3
+    }
+  },
+  "formal_records": {
+    "u1:T2.2a": {
+      "sat": true,
+      "critical_path_length": 8,
+      "critical_path": [
+        "step_0",
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "Order": [
+        "step_0",
+        "step_4",
+        "step_1",
+        "step_5",
+        "step_2",
+        "step_3"
+      ],
+      "sat_certificate": {
+        "type": "schedule",
+        "schedule": {
+          "step_0": 0,
+          "step_1": 2,
+          "step_2": 4,
+          "step_3": 6,
+          "step_4": 0,
+          "step_5": 1
+        },
+        "makespan": 8
+      },
+      "unsat_certificate": null
+    },
+    "u2:T1.1": {
+      "tau": 2,
+      "Vertex_cover": [
+        "v0",
+        "v1"
+      ],
+      "Max_matching": [
+        [
+          "v0",
+          "v2"
+        ],
+        [
+          "v1",
+          "v3"
+        ]
+      ],
+      "sat_certificate": "SAT",
+      "unsat_certificate": null
+    },
+    "u3:T2.2b": {
+      "Antichain_size": 3,
+      "Antichain_members": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "Chain_cover": null,
+      "Order": null,
+      "unsat_reason": "budget_exceeded",
+      "unsat_certificate": {
+        "type": "antichain",
+        "members": [
+          "step_1",
+          "step_2",
+          "step_3"
+        ],
+        "proof": "antichain of size 3 > workers 2"
+      }
+    },
+    "u4:T1.2b": {
+      "cut_weight": 2.0,
+      "Cut_weight": 2.0,
+      "cover": [
+        "L0"
+      ],
+      "bipartition": [
+        [
+          "L1",
+          "R0",
+          "R1",
+          "R2",
+          "R3"
+        ],
+        [
+          "L0"
+        ]
+      ],
+      "flow_dict": {
+        "L1": {},
+        "R0": {
+          "L0": 1.0
+        },
+        "R1": {},
+        "R2": {},
+        "R3": {
+          "L0": 1.0
+        },
+        "L0": {}
+      },
+      "sat_certificate": "SAT",
+      "unsat_certificate": null
+    }
+  },
+  "supergraph_unit_specs": {
+    "u3:T2.2b": {
+      "theory": "parallel_workflow_cover",
+      "entities": [
+        "step_0",
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5"
+      ],
+      "dependencies": [
+        [
+          "step_0",
+          "step_1"
+        ],
+        [
+          "step_4",
+          "step_5"
+        ]
+      ],
+      "workers": 4
+    }
+  }
+}

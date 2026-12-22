@@ -1,0 +1,28 @@
+{
+  "entity_names": [
+    "AssayBench",
+    "PrepHood",
+    "CentrifugeBay",
+    "SpectroCell",
+    "CryoRack",
+    "ShakerDeck",
+    "MicroscopeRig",
+    "PCRBlock",
+    "FlowSorter",
+    "BlotStation",
+    "ChromLine",
+    "MassRig",
+    "TitrationDeck",
+    "BathTrack",
+    "OvenBay",
+    "EvapLine",
+    "SonicateRig",
+    "FilterBench",
+    "WashTrack",
+    "PlateReader",
+    "DryDeck",
+    "WeighHood",
+    "MixBench",
+    "HoldRack"
+  ]
+}

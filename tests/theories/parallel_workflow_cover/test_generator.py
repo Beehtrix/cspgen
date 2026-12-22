@@ -1,0 +1,246 @@
+"""
+Integration tests for generators/parallel_workflow_cover/backward_synthesizer.py.
+
+Verifies the generator round-trip: certified output validates against
+CertifiedParallelWorkflowCoverSpec, fields are structurally correct, the UNSAT
+twin solves UNSAT, and the gate chain passes.
+"""
+
+import random
+
+import pytest
+
+from generators.parallel_workflow_cover.backward_synthesizer import synthesize
+from theories.parallel_workflow_cover.solver import ParallelWorkflowCoverTheory
+from theories.parallel_workflow_cover.spec_models import (
+    CertifiedParallelWorkflowCoverSpec,
+)
+from verifiers.gates import run_gates
+
+_THEORY = ParallelWorkflowCoverTheory()
+
+
+# ---------------------------------------------------------------------------
+# Round-trip: certified fields present and correct
+# ---------------------------------------------------------------------------
+
+def test_round_trip_returns_dict():
+    certified = synthesize(n=3, seed=0)
+    assert isinstance(certified, dict)
+
+
+def test_round_trip_certified_fields_present():
+    certified = synthesize(n=3, seed=0)
+    for field in (
+        "entities", "workers", "Antichain_size", "Antichain_members",
+        "Chain_cover", "Order", "sat_certificate", "unsat_certificate", "sat",
+    ):
+        assert field in certified, f"missing field: {field}"
+
+
+def test_round_trip_sat_certificate_structure():
+    certified = synthesize(n=3, seed=0)
+    sc = certified["sat_certificate"]
+    assert isinstance(sc, dict)
+    assert sc["type"] == "chain_cover"
+    assert "cover" in sc
+
+
+def test_round_trip_unsat_certificate_is_none():
+    certified = synthesize(n=3, seed=0)
+    assert certified["unsat_certificate"] is None
+
+
+def test_round_trip_antichain_size_matches_members():
+    certified = synthesize(n=3, seed=0)
+    assert certified["Antichain_size"] == len(certified["Antichain_members"])
+
+
+def test_round_trip_workers_equals_antichain_size():
+    certified = synthesize(n=3, seed=0)
+    assert certified["workers"] == certified["Antichain_size"]
+
+
+def test_round_trip_chain_cover_partitions_entities():
+    certified = synthesize(n=3, seed=0)
+    entity_set = set(certified["entities"])
+    covered: list[str] = []
+    for chain in certified["Chain_cover"]:
+        covered.extend(chain)
+    assert set(covered) == entity_set
+    assert len(covered) == len(certified["entities"])
+
+
+def test_round_trip_chain_cover_length_equals_workers():
+    certified = synthesize(n=3, seed=0)
+    assert len(certified["Chain_cover"]) == certified["workers"]
+
+
+def test_round_trip_ordering_covers_entity_set():
+    certified = synthesize(n=3, seed=0)
+    assert sorted(certified["Order"]) == sorted(certified["entities"])
+
+
+def test_round_trip_ordering_satisfies_dependencies():
+    certified = synthesize(n=3, seed=1)
+    pos = {v: i for i, v in enumerate(certified["Order"])}
+    for a, b in certified["dependencies"]:
+        assert pos[a] < pos[b], f"dependency [{a!r}, {b!r}] violated in ordering"
+
+
+# ---------------------------------------------------------------------------
+# Pydantic certified model validation
+# ---------------------------------------------------------------------------
+
+def test_certified_model_validates():
+    certified = synthesize(n=3, seed=0)
+    CertifiedParallelWorkflowCoverSpec.model_validate(certified)
+
+
+def test_certified_model_validates_larger_n():
+    certified = synthesize(n=5, seed=7)
+    CertifiedParallelWorkflowCoverSpec.model_validate(certified)
+
+
+# ---------------------------------------------------------------------------
+# UNSAT twin
+# ---------------------------------------------------------------------------
+
+def test_unsat_twin_workers():
+    certified = synthesize(n=3, seed=0)
+    twin = _THEORY.make_twin(certified)
+    assert twin["workers"] == certified["Antichain_size"] - 1
+
+
+def test_unsat_twin_is_unsat():
+    certified = synthesize(n=3, seed=0)
+    twin = _THEORY.make_twin(certified)
+    result = _THEORY.solve(twin)
+    assert result.sat is False
+
+
+def test_unsat_twin_reason_budget_exceeded():
+    certified = synthesize(n=3, seed=0)
+    twin = _THEORY.make_twin(certified)
+    result = _THEORY.solve(twin)
+    assert result.sat is False
+    assert result.formal_record["unsat_reason"] == "budget_exceeded"
+
+
+def test_unsat_twin_antichain_members_agree():
+    certified = synthesize(n=3, seed=0)
+    twin = _THEORY.make_twin(certified)
+    result = _THEORY.solve(twin)
+    assert result.sat is False
+    assert result.formal_record["Antichain_members"] == certified["Antichain_members"]
+
+
+# ---------------------------------------------------------------------------
+# Gate chain passes on certified output
+# ---------------------------------------------------------------------------
+
+def test_gate_chain_passes_on_certified_output():
+    certified = synthesize(n=3, seed=0)
+    result_sat = _THEORY.solve(certified)
+    twin = _THEORY.make_twin(certified)
+    result_unsat = _THEORY.solve(twin)
+    gate_result = run_gates(certified, result_sat, result_unsat)
+    assert gate_result.passed is True
+    assert gate_result.gate is None
+
+
+def test_gate_chain_passes_different_seed():
+    certified = synthesize(n=3, seed=3)
+    result_sat = _THEORY.solve(certified)
+    twin = _THEORY.make_twin(certified)
+    result_unsat = _THEORY.solve(twin)
+    gate_result = run_gates(certified, result_sat, result_unsat)
+    assert gate_result.passed is True
+
+
+# ---------------------------------------------------------------------------
+# Polarity guard regression
+# ---------------------------------------------------------------------------
+
+def test_polarity_guard_rejects_candidate_when_twin_returns_sat(monkeypatch):
+    import generators.parallel_workflow_cover.backward_synthesizer as mod
+    from theories.base import SolveResult
+
+    real_solve = mod._THEORY.solve
+    call_count = {"n": 0}
+
+    def patched_solve(spec):
+        call_count["n"] += 1
+        if call_count["n"] <= 2:
+            return real_solve(spec)
+        return SolveResult(sat=True, formal_record={}, model={})
+
+    monkeypatch.setattr(mod._THEORY, "solve", patched_solve)
+    with pytest.raises(RuntimeError):
+        synthesize(n=3, max_retries=1, seed=1)
+    assert call_count["n"] >= 3, (
+        "patched solve was called fewer than 3 times -- polarity guard code path not reached; "
+        "seed=1,n=3 should produce alpha=2 on the first candidate"
+    )
+
+
+# ---------------------------------------------------------------------------
+# Seeded reproducibility and RNG isolation
+# ---------------------------------------------------------------------------
+
+def test_seeded_reproducibility():
+    spec1 = synthesize(n=3, seed=42)
+    spec2 = synthesize(n=3, seed=42)
+    assert spec1 == spec2
+
+
+def test_does_not_mutate_global_rng():
+    state_before = random.getstate()
+    synthesize(n=3, seed=42)
+    state_after = random.getstate()
+    assert state_before == state_after
+
+
+# ---------------------------------------------------------------------------
+# Argument validation
+# ---------------------------------------------------------------------------
+
+def test_raises_on_n_zero():
+    with pytest.raises(ValueError, match="n"):
+        synthesize(n=0)
+
+
+def test_raises_on_n_one():
+    with pytest.raises(ValueError, match="n"):
+        synthesize(n=1)
+
+
+def test_raises_on_n_bool():
+    with pytest.raises(TypeError, match="n"):
+        synthesize(n=True)
+
+
+def test_raises_on_n_float():
+    with pytest.raises(TypeError, match="n"):
+        synthesize(n=2.5)  # type: ignore[arg-type]  # intentional float in TypeError test
+
+
+def test_raises_on_max_retries_zero():
+    with pytest.raises(ValueError, match="max_retries"):
+        synthesize(n=3, max_retries=0)
+
+
+def test_raises_on_max_retries_bool():
+    with pytest.raises(TypeError, match="max_retries"):
+        synthesize(n=3, max_retries=True)
+
+
+# ---------------------------------------------------------------------------
+# Budget exhaustion
+# ---------------------------------------------------------------------------
+
+def test_budget_exhaustion_raises_runtime_error(monkeypatch):
+    import generators.parallel_workflow_cover.backward_synthesizer as mod
+    monkeypatch.setattr(mod, "prefilter", lambda spec: False)
+    with pytest.raises(RuntimeError):
+        synthesize(n=3, max_retries=5, seed=0)

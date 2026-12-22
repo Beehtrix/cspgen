@@ -1,0 +1,12 @@
+{
+  "theory": "pair_exclusion",
+  "objects": ["Farmer", "Wolf", "Goat", "Cabbage"],
+  "escort": "Farmer",
+  "start": {"Farmer": "L", "Wolf": "L", "Goat": "L", "Cabbage": "L"},
+  "goal":  {"Farmer": "R", "Wolf": "R", "Goat": "R", "Cabbage": "R"},
+  "predation": [["Wolf", "Goat"], ["Goat", "Cabbage"]],
+  "capacity": 1,
+  "_description": "Canonical regression pin for the pair_exclusion theory. Predation graph is the path Wolf-Goat-Cabbage (tau(G)=1, Goat is the vertex cover). Expected: L_min=7, N_paths=2. If the solver returns any other value, a BMC boundary or frame axiom is wrong.",
+  "_prose_evaluation": false,
+  "_prose_evaluation_note": "Canonical wolf-goat-cabbage puzzle is in LLM training data. A prose pass does not distinguish encoding from recall. Use for solver regression only."
+}

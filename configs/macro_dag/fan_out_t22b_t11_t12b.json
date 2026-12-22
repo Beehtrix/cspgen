@@ -1,0 +1,35 @@
+{
+  "unsat_pattern": "upstream_induced",
+  "unsat_target_unit": "u2:T1.1",
+  "edges": [
+    {
+      "from": "u1:T2.2b.Antichain_size",
+      "to": "u2:T1.1.k",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "CAPACITY_ALLOCATION"
+    },
+    {
+      "from": "u1:T2.2b.Antichain_size",
+      "to": "u3:T1.2b.budget",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "CAPACITY_ALLOCATION"
+    }
+  ],
+  "units": {
+    "u1:T2.2b": {
+      "synthesizer_params": {}
+    },
+    "u2:T1.1": {
+      "synthesizer_params": {
+        "target_tau": 3
+      }
+    },
+    "u3:T1.2b": {
+      "synthesizer_params": {
+        "target_cut_weight": 2
+      }
+    }
+  }
+}

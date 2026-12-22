@@ -1,0 +1,44 @@
+{
+  "additionalProperties": true,
+  "description": "Minimal authoring spec. Entities, dependency pairs, and worker budget.",
+  "properties": {
+    "theory": {
+      "const": "parallel_workflow_cover",
+      "default": "parallel_workflow_cover",
+      "title": "Theory",
+      "type": "string"
+    },
+    "entities": {
+      "description": "All task names. Must be unique.",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Entities",
+      "type": "array"
+    },
+    "dependencies": {
+      "description": "Ordering constraints as [[before, after], ...]. Both names must be in entities.",
+      "items": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Dependencies",
+      "type": "array"
+    },
+    "workers": {
+      "description": "Worker budget (maximum parallel chains allowed).",
+      "minimum": 1,
+      "title": "Workers",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "entities",
+    "workers"
+  ],
+  "title": "ParallelWorkflowCoverSpec",
+  "type": "object"
+}

@@ -1,0 +1,693 @@
+{
+  "$defs": {
+    "BFSFrontierOptimalityCertificate": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "bfs_frontier",
+          "title": "Type",
+          "type": "string"
+        },
+        "proven_lower_bound": {
+          "title": "Proven Lower Bound",
+          "type": "integer"
+        },
+        "witness_length": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Witness Length"
+        },
+        "frontier_sizes": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Frontier Sizes"
+        },
+        "frontier_store": {
+          "default": null,
+          "description": "Ephemeral in-memory search store; permanently null in serialized specs.",
+          "title": "Frontier Store",
+          "type": "null"
+        },
+        "parity": {
+          "anyOf": [
+            {
+              "enum": [
+                "odd",
+                "even"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parity"
+        }
+      },
+      "required": [
+        "type",
+        "proven_lower_bound"
+      ],
+      "title": "BFSFrontierOptimalityCertificate",
+      "type": "object"
+    },
+    "ComputationalOptimalityCertificate": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "computational",
+          "title": "Type",
+          "type": "string"
+        },
+        "solver": {
+          "enum": [
+            "Z3_BMC",
+            "BFS",
+            "Z3+BFS"
+          ],
+          "title": "Solver",
+          "type": "string"
+        },
+        "depth_checked": {
+          "description": "All crossing counts up to and including this value were proved unreachable. Equals L_min - 1.",
+          "title": "Depth Checked",
+          "type": "integer"
+        },
+        "proven_lower_bound": {
+          "title": "Proven Lower Bound",
+          "type": "integer"
+        },
+        "claim": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Claim"
+        }
+      },
+      "required": [
+        "type",
+        "solver",
+        "depth_checked",
+        "proven_lower_bound"
+      ],
+      "title": "ComputationalOptimalityCertificate",
+      "type": "object"
+    },
+    "PairExclusionSemantics": {
+      "additionalProperties": false,
+      "description": "Explicit operational semantics for pair_exclusion specs.",
+      "properties": {
+        "capacity_excludes_escort": {
+          "const": true,
+          "default": true,
+          "description": "True: capacity bounds non-escort cargo only (boat holds escort plus up to capacity non-escort objects).",
+          "title": "Capacity Excludes Escort",
+          "type": "boolean"
+        },
+        "escort_suppresses_predation_on_bank_and_boat": {
+          "const": true,
+          "default": true,
+          "description": "True: predation pairs are forbidden only on the unattended bank where the escort is absent (suppressed on escort's bank and in the boat).",
+          "title": "Escort Suppresses Predation On Bank And Boat",
+          "type": "boolean"
+        },
+        "predation_undirected": {
+          "const": true,
+          "default": true,
+          "description": "True: each [u, v] pair in predation is symmetric / unordered.",
+          "title": "Predation Undirected",
+          "type": "boolean"
+        }
+      },
+      "title": "PairExclusionSemantics",
+      "type": "object"
+    },
+    "PuzzleGrade": {
+      "additionalProperties": false,
+      "properties": {
+        "tier": {
+          "description": "Quality tier. S = top-grade; REJECT = degenerate or trivially easy.",
+          "enum": [
+            "S",
+            "A",
+            "B",
+            "REJECT"
+          ],
+          "title": "Tier",
+          "type": "string"
+        },
+        "score": {
+          "description": "Numeric score underlying the tier.",
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Score",
+          "type": "integer"
+        },
+        "n_backtracking_steps": {
+          "description": "Number of non-empty R->L return crossings (len(cargo) > 0) in the witness. Empty returns are structural necessities; non-empty returns are deliberate backtracking to avoid predation violations. Higher = harder.",
+          "minimum": 0,
+          "title": "N Backtracking Steps",
+          "type": "integer"
+        },
+        "unique_solution": {
+          "description": "True iff N_paths = 1.",
+          "title": "Unique Solution",
+          "type": "boolean"
+        },
+        "rejection_reasons": {
+          "description": "Non-empty only when tier is REJECT.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Rejection Reasons",
+          "type": "array"
+        }
+      },
+      "required": [
+        "tier",
+        "score",
+        "n_backtracking_steps",
+        "unique_solution"
+      ],
+      "title": "PuzzleGrade",
+      "type": "object"
+    },
+    "StructuralOptimalityCertificate": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "structural",
+          "title": "Type",
+          "type": "string"
+        },
+        "theorem": {
+          "description": "Named Q-theorem (e.g. Q7 for empty-predation shuttle bound).",
+          "title": "Theorem",
+          "type": "string"
+        },
+        "preconditions": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Preconditions"
+        },
+        "lower_bound_formula": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lower Bound Formula"
+        },
+        "proven_lower_bound": {
+          "title": "Proven Lower Bound",
+          "type": "integer"
+        },
+        "witness_length": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Witness Length"
+        },
+        "parity": {
+          "anyOf": [
+            {
+              "enum": [
+                "odd",
+                "even"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parity"
+        },
+        "claim": {
+          "title": "Claim",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "theorem",
+        "proven_lower_bound",
+        "claim"
+      ],
+      "title": "StructuralOptimalityCertificate",
+      "type": "object"
+    },
+    "UnsatCertificate": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "structural",
+          "title": "Type",
+          "type": "string"
+        },
+        "theorem": {
+          "const": "Koenig",
+          "title": "Theorem",
+          "type": "string"
+        },
+        "capacity": {
+          "description": "Capacity of the UNSAT twin (0 <= capacity < tau).",
+          "title": "Capacity",
+          "type": "integer"
+        },
+        "tau": {
+          "description": "Vertex cover number / maximum matching size used in the proof.",
+          "title": "Tau",
+          "type": "integer"
+        },
+        "matching": {
+          "description": "Koenig maximum matching: tau disjoint predation pairs with no shared object.",
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Matching",
+          "type": "array"
+        },
+        "proof": {
+          "description": "One-line proof statement.",
+          "title": "Proof",
+          "type": "string"
+        },
+        "argument": {
+          "description": "Plain-language explanation of the UNSAT proof.",
+          "title": "Argument",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "theorem",
+        "capacity",
+        "tau",
+        "matching",
+        "proof",
+        "argument"
+      ],
+      "title": "UnsatCertificate",
+      "type": "object"
+    },
+    "WitnessStep": {
+      "additionalProperties": false,
+      "properties": {
+        "step": {
+          "description": "1-indexed crossing number.",
+          "minimum": 1,
+          "title": "Step",
+          "type": "integer"
+        },
+        "cargo": {
+          "description": "Non-escort objects on the boat. Empty = escort crosses alone.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Cargo",
+          "type": "array"
+        },
+        "dir": {
+          "description": "Crossing direction.",
+          "enum": [
+            "L->R",
+            "R->L"
+          ],
+          "title": "Dir",
+          "type": "string"
+        }
+      },
+      "required": [
+        "step",
+        "cargo",
+        "dir"
+      ],
+      "title": "WitnessStep",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Enriched spec written by backward_synthesizer.py and the catalog pipeline.\nInherits all PairExclusionSpec fields; tau becomes required (ge=0).",
+  "properties": {
+    "theory": {
+      "const": "pair_exclusion",
+      "default": "pair_exclusion",
+      "title": "Theory",
+      "type": "string"
+    },
+    "objects": {
+      "description": "All objects including the escort.",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 2,
+      "title": "Objects",
+      "type": "array"
+    },
+    "escort": {
+      "description": "The object always present on the boat.",
+      "title": "Escort",
+      "type": "string"
+    },
+    "start": {
+      "additionalProperties": {
+        "enum": [
+          "L",
+          "R"
+        ],
+        "type": "string"
+      },
+      "description": "Starting bank for each object.",
+      "title": "Start",
+      "type": "object"
+    },
+    "goal": {
+      "additionalProperties": {
+        "enum": [
+          "L",
+          "R"
+        ],
+        "type": "string"
+      },
+      "description": "Target bank for each object.",
+      "title": "Goal",
+      "type": "object"
+    },
+    "predation": {
+      "description": "Forbidden unsupervised pairs. Order within a pair is irrelevant.",
+      "items": {
+        "maxItems": 2,
+        "minItems": 2,
+        "prefixItems": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "string"
+          }
+        ],
+        "type": "array"
+      },
+      "title": "Predation",
+      "type": "array"
+    },
+    "capacity": {
+      "description": "Maximum non-escort cargo objects per crossing (excludes escort; boat holds escort plus up to capacity objects).",
+      "minimum": 1,
+      "title": "Capacity",
+      "type": "integer"
+    },
+    "semantics": {
+      "$ref": "#/$defs/PairExclusionSemantics",
+      "description": "Explicit operational semantics disambiguating cargo capacity (excludes escort), unattended-bank predation suppression, and undirected predation pairs."
+    },
+    "tau": {
+      "description": "Vertex cover number of the predation graph (= maximum matching size nu(G) by Koenig's theorem). Necessary lower bound: any SAT puzzle satisfies capacity >= tau (not sufficient when deadlocked or for K_{1,k>=3} stars).",
+      "minimum": 0,
+      "title": "Tau",
+      "type": "integer"
+    },
+    "sat": {
+      "description": "True for the SAT twin (capacity >= tau); False for the UNSAT twin (capacity < tau).",
+      "title": "Sat",
+      "type": "boolean"
+    },
+    "twin_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Filename of the paired spec (SAT<->UNSAT). Null for standalone entries.",
+      "title": "Twin Path"
+    },
+    "L_min": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Certified minimum number of crossings. Required for SAT twin; null for UNSAT twin.",
+      "title": "L Min"
+    },
+    "N_paths": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Number of distinct optimal solutions at L_min. Required for SAT twin; null for UNSAT twin.",
+      "title": "N Paths"
+    },
+    "sat_certificate": {
+      "anyOf": [
+        {
+          "const": "SAT",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Constant confirming SAT at the given capacity. Required for SAT twin; null for UNSAT twin.",
+      "title": "Sat Certificate"
+    },
+    "unsat_certificate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/UnsatCertificate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Koenig matching proof that the UNSAT twin (0 <= capacity < tau) is unsolvable. Required for UNSAT twin when tau > 0; null for SAT twin."
+    },
+    "witness": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/WitnessStep"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "BFS-shortest solution path. Required for SAT twin; null for UNSAT twin.",
+      "title": "Witness"
+    },
+    "puzzle_grade": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PuzzleGrade"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Grade of the puzzle. Required for SAT twin; null for UNSAT twin."
+    },
+    "optimality_certificate": {
+      "anyOf": [
+        {
+          "discriminator": {
+            "mapping": {
+              "bfs_frontier": "#/$defs/BFSFrontierOptimalityCertificate",
+              "computational": "#/$defs/ComputationalOptimalityCertificate",
+              "structural": "#/$defs/StructuralOptimalityCertificate"
+            },
+            "propertyName": "type"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/StructuralOptimalityCertificate"
+            },
+            {
+              "$ref": "#/$defs/ComputationalOptimalityCertificate"
+            },
+            {
+              "$ref": "#/$defs/BFSFrontierOptimalityCertificate"
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Lower-bound proof that no shorter solution exists. Structural (Q-theorem) or computational (Z3 BMC).",
+      "title": "Optimality Certificate"
+    },
+    "n": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Non-escort object count. Equals len(objects) - 1.",
+      "title": "n"
+    },
+    "N": {
+      "anyOf": [
+        {
+          "minimum": 2,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Total object count including escort.",
+      "title": "N"
+    },
+    "regime": {
+      "anyOf": [
+        {
+          "enum": [
+            "split",
+            "shuttle",
+            "unsolvable"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Structural class of the predation graph.",
+      "title": "Regime"
+    },
+    "alcuin": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Minimum capacity at which the puzzle is SAT. Equals tau for synthesized specs.",
+      "title": "Alcuin"
+    },
+    "solvable_at_tau": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "True iff the puzzle is SAT at capacity = tau.",
+      "title": "Solvable At Tau"
+    },
+    "solver_agreement": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Solver ensemble that certified the spec. 'Z3+BFS' for the standard path.",
+      "title": "Solver Agreement"
+    }
+  },
+  "required": [
+    "objects",
+    "escort",
+    "start",
+    "goal",
+    "capacity",
+    "tau",
+    "sat"
+  ],
+  "title": "CertifiedPuzzleSpec",
+  "type": "object"
+}

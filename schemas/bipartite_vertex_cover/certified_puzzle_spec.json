@@ -1,0 +1,234 @@
+{
+  "$defs": {
+    "MatchingUnsatCertificate": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "matching",
+          "title": "Type",
+          "type": "string"
+        },
+        "matching": {
+          "description": "Vertex-disjoint matching edges [[u,v],...] proving infeasibility.",
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Matching",
+          "type": "array"
+        },
+        "tau": {
+          "description": "Matching size; equals len(matching).",
+          "minimum": 1,
+          "title": "Tau",
+          "type": "integer"
+        },
+        "proof": {
+          "description": "One-line proof statement.",
+          "title": "Proof",
+          "type": "string"
+        },
+        "argument": {
+          "description": "Detailed argument why no smaller cover exists.",
+          "title": "Argument",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "matching",
+        "tau",
+        "proof",
+        "argument"
+      ],
+      "title": "MatchingUnsatCertificate",
+      "type": "object"
+    },
+    "VertexCoverSatCertificate": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "vertex_cover",
+          "title": "Type",
+          "type": "string"
+        },
+        "cover": {
+          "description": "Vertex names in the minimum vertex cover.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Cover",
+          "type": "array"
+        },
+        "proof": {
+          "description": "One-line proof statement.",
+          "title": "Proof",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "cover",
+        "proof"
+      ],
+      "title": "VertexCoverSatCertificate",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Enriched spec written by backward_synthesizer.py and the catalog pipeline.\nInherits all BipartiteVertexCoverSpec fields.\n\nVertex_cover and sat_certificate are present on SAT instances; None on UNSAT.\nunsat_certificate is present on UNSAT instances; None on SAT.\nMax_matching is present on both branches (the maximum matching used to compute tau).",
+  "properties": {
+    "theory": {
+      "const": "bipartite_vertex_cover",
+      "default": "bipartite_vertex_cover",
+      "title": "Theory",
+      "type": "string"
+    },
+    "vertices": {
+      "description": "All vertex names. Must be unique.",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 2,
+      "title": "Vertices",
+      "type": "array"
+    },
+    "edges": {
+      "description": "Undirected edges as [[u, v], ...]. Both endpoints must be in vertices.",
+      "items": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Edges",
+      "type": "array"
+    },
+    "k": {
+      "description": "Vertex cover budget.",
+      "minimum": 0,
+      "title": "K",
+      "type": "integer"
+    },
+    "tau": {
+      "description": "Minimum vertex cover size tau(G).",
+      "minimum": 0,
+      "title": "Tau",
+      "type": "integer"
+    },
+    "sat": {
+      "description": "Outcome flag. True when a vertex cover of size <= k exists.",
+      "title": "Sat",
+      "type": "boolean"
+    },
+    "twin_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Filename of the companion twin file. None for catalog entries.",
+      "title": "Twin Path"
+    },
+    "Vertex_cover": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Minimum vertex cover. Present on SAT instances; None on UNSAT.",
+      "title": "Vertex Cover"
+    },
+    "Max_matching": {
+      "anyOf": [
+        {
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Maximum matching used to compute tau. Present on both branches.",
+      "title": "Max Matching"
+    },
+    "sat_certificate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/VertexCoverSatCertificate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Vertex cover certificate proving SAT. None on UNSAT instances."
+    },
+    "unsat_certificate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MatchingUnsatCertificate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Matching certificate proving UNSAT. None on SAT instances."
+    },
+    "n": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Vertex count. Equals len(vertices).",
+      "title": "N"
+    },
+    "solver_agreement": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Solvers that certified this entry (e.g. 'NetworkX+Z3+BF').",
+      "title": "Solver Agreement"
+    }
+  },
+  "required": [
+    "vertices",
+    "k",
+    "tau",
+    "sat"
+  ],
+  "title": "CertifiedBipartiteVertexCoverSpec",
+  "type": "object"
+}

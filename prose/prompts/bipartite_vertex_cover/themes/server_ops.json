@@ -1,0 +1,28 @@
+{
+  "entity_names": [
+    "EdgeRouter",
+    "CoreSwitch",
+    "SpineHub",
+    "LeafRack",
+    "IngressGate",
+    "EgressPort",
+    "PeeringNode",
+    "TransitLink",
+    "NatGateway",
+    "VpnTunnel",
+    "BastionHost",
+    "RelaySocket",
+    "LoadMux",
+    "DnsResolver",
+    "CdnPop",
+    "MeshProxy",
+    "TrunkBridge",
+    "SubNetZero",
+    "PortMirror",
+    "ProbeTap",
+    "FlowCollector",
+    "FilterBridge",
+    "ZoneRouter",
+    "LinkAnchor"
+  ]
+}

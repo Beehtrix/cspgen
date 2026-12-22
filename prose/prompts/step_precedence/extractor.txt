@@ -1,0 +1,18 @@
+Extract a structured task-precedence specification from the prose description below.
+
+Return ONLY a valid JSON object matching this schema exactly:
+{
+  "theory": "step_precedence",
+  "entities": ["<task_name_1>", "<task_name_2>", ...],
+  "dependencies": [["<before>", "<after>"], ...]
+}
+
+Rules:
+- "entities" must list every distinct task mentioned, using the exact names from the prose.
+- "dependencies" must list every ordering constraint as a [before, after] pair.
+- You may include implied transitive dependencies (e.g. if A precedes B and B precedes C,
+  you may also include [A, C]). The gate normalises transitive edges away automatically.
+- Include only "theory", "entities", and "dependencies" -- no other fields.
+
+Prose:
+{prose}

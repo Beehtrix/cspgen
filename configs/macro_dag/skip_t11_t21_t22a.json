@@ -1,0 +1,187 @@
+{
+  "unsat_pattern": "upstream_induced",
+  "unsat_target_unit": "u3:T2.2a",
+  "edges": [
+    {
+      "from": "u1:T1.1.Vertex_cover",
+      "to": "u2:T2.1.entities",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "SUBSET_ACTIVATION"
+    },
+    {
+      "from": "u2:T2.1.Longest_path_hops",
+      "to": "u3:T2.2a.deadline",
+      "scale": 2,
+      "offset": 1,
+      "causal_primitive": "TIME_CONSUMPTION"
+    },
+    {
+      "from": "u1:T1.1.Vertex_cover",
+      "to": "u3:T2.2a.entities",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "SUBSET_ACTIVATION"
+    }
+  ],
+  "units": {
+    "u1:T1.1": {
+      "fixed_spec": {
+        "theory": "bipartite_vertex_cover",
+        "vertices": ["v0", "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12"],
+        "edges": [
+          ["v7", "v0"],
+          ["v7", "v1"],
+          ["v8", "v1"],
+          ["v8", "v2"],
+          ["v9", "v2"],
+          ["v9", "v3"],
+          ["v10", "v3"],
+          ["v10", "v4"],
+          ["v11", "v4"],
+          ["v11", "v5"],
+          ["v12", "v5"],
+          ["v12", "v6"]
+        ],
+        "k": 6
+      },
+      "fixed_spec_unsat": {
+        "theory": "bipartite_vertex_cover",
+        "vertices": ["v0", "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12"],
+        "edges": [
+          ["v7", "v0"],
+          ["v7", "v1"],
+          ["v8", "v1"],
+          ["v8", "v2"],
+          ["v9", "v2"],
+          ["v9", "v3"],
+          ["v10", "v3"],
+          ["v10", "v4"],
+          ["v11", "v4"],
+          ["v11", "v5"]
+        ],
+        "k": 6
+      }
+    },
+    "u2:T2.1": {
+      "fixed_spec": {
+        "theory": "step_precedence",
+        "entities": ["v0", "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12"],
+        "dependencies": [
+          ["v0", "v1"],
+          ["v1", "v2"],
+          ["v2", "v3"],
+          ["v3", "v4"],
+          ["v4", "v5"],
+          ["v5", "v6"],
+          ["v1", "v8"],
+          ["v4", "v10"],
+          ["v9", "v6"],
+          ["v7", "v8"],
+          ["v8", "v9"],
+          ["v9", "v11"],
+          ["v7", "v10"],
+          ["v10", "v11"],
+          ["v11", "v12"]
+        ]
+      },
+      "fixed_spec_unsat": {
+        "theory": "step_precedence",
+        "entities": ["v0", "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12"],
+        "dependencies": [
+          ["v0", "v1"],
+          ["v1", "v2"],
+          ["v2", "v3"],
+          ["v3", "v4"],
+          ["v4", "v5"],
+          ["v5", "v6"],
+          ["v1", "v8"],
+          ["v4", "v10"],
+          ["v9", "v6"],
+          ["v7", "v8"],
+          ["v8", "v9"],
+          ["v9", "v11"],
+          ["v7", "v10"],
+          ["v10", "v11"],
+          ["v11", "v12"]
+        ]
+      }
+    },
+    "u3:T2.2a": {
+      "fixed_spec": {
+        "theory": "critical_path_scheduling",
+        "entities": ["v0", "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12"],
+        "dependencies": [
+          ["v0", "v1"],
+          ["v1", "v2"],
+          ["v2", "v3"],
+          ["v3", "v4"],
+          ["v4", "v5"],
+          ["v5", "v6"],
+          ["v2", "v8"],
+          ["v4", "v10"],
+          ["v9", "v6"],
+          ["v7", "v8"],
+          ["v8", "v9"],
+          ["v9", "v11"],
+          ["v7", "v10"],
+          ["v10", "v11"],
+          ["v8", "v12"]
+        ],
+        "durations": {
+          "v0": 2,
+          "v1": 3,
+          "v2": 2,
+          "v3": 3,
+          "v4": 2,
+          "v5": 3,
+          "v6": 2,
+          "v7": 2,
+          "v8": 3,
+          "v9": 1,
+          "v10": 3,
+          "v11": 3,
+          "v12": 3
+        },
+        "deadline": 20
+      },
+      "fixed_spec_unsat": {
+        "theory": "critical_path_scheduling",
+        "entities": ["v0", "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12"],
+        "dependencies": [
+          ["v0", "v1"],
+          ["v1", "v2"],
+          ["v2", "v3"],
+          ["v3", "v4"],
+          ["v4", "v5"],
+          ["v5", "v6"],
+          ["v2", "v8"],
+          ["v4", "v10"],
+          ["v9", "v6"],
+          ["v7", "v8"],
+          ["v8", "v9"],
+          ["v9", "v11"],
+          ["v7", "v10"],
+          ["v10", "v11"],
+          ["v8", "v12"]
+        ],
+        "durations": {
+          "v0": 2,
+          "v1": 3,
+          "v2": 2,
+          "v3": 3,
+          "v4": 2,
+          "v5": 3,
+          "v6": 2,
+          "v7": 2,
+          "v8": 3,
+          "v9": 1,
+          "v10": 3,
+          "v11": 3,
+          "v12": 3
+        },
+        "deadline": 20
+      }
+    }
+  }
+}

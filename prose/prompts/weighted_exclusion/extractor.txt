@@ -1,0 +1,22 @@
+Extract a structured weighted-exclusion specification from the prose description below.
+
+Constraints may be established across non-adjacent paragraphs. An entity or condition introduced in early paragraphs may only have its formal restriction revealed in later paragraphs. Synthesize all clues across the entire text before emitting fields.
+
+Return ONLY a valid JSON object matching this schema exactly:
+{
+  "theory": "weighted_exclusion",
+  "entities": ["<item_name_1>", "<item_name_2>", ...],
+  "conflicts": [["<item_a>", "<item_b>"], ...],
+  "weights": {"<item_name_1>": <number>, "<item_name_2>": <number>, ...},
+  "budget": <number>
+}
+
+Rules:
+- "entities" must list every distinct item mentioned, using the exact names from the prose.
+- "conflicts" must list every undirected conflict pair [u, v] where at least one of u or v must be selected (no duplicate pairs and no self-loops). If the prose states that no conflicts exist, use an empty list [].
+- "weights" must map every entity name to its positive numeric weight (> 0).
+- "budget" must be the non-negative (>= 0) inclusive upper bound on the total weight of selected items.
+- Include only "theory", "entities", "conflicts", "weights", and "budget" -- no other fields.
+
+Prose:
+{prose}

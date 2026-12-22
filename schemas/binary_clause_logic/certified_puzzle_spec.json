@@ -1,0 +1,142 @@
+{
+  "additionalProperties": false,
+  "description": "Enriched spec written by solver.py and the catalog pipeline.\nInherits all BinaryClauseLogicSpec fields.",
+  "properties": {
+    "theory": {
+      "const": "binary_clause_logic",
+      "default": "binary_clause_logic",
+      "title": "Theory",
+      "type": "string"
+    },
+    "propositions": {
+      "description": "All proposition names. Must be unique.",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Propositions",
+      "type": "array"
+    },
+    "clauses": {
+      "description": "Clauses over the propositions.",
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "minItems": 1,
+      "title": "Clauses",
+      "type": "array"
+    },
+    "Model": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "type": "boolean"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Model"
+    },
+    "uniqueness_by": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Uniqueness By"
+    },
+    "true_count": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "True Count"
+    },
+    "contradiction_var": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Contradiction Var"
+    },
+    "contradiction_scc": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Contradiction Scc"
+    },
+    "unsat_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Unsat Reason"
+    },
+    "sat_certificate": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sat Certificate"
+    },
+    "unsat_certificate": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Unsat Certificate"
+    }
+  },
+  "required": [
+    "propositions",
+    "clauses"
+  ],
+  "title": "CertifiedBinaryClauseLogicSpec",
+  "type": "object"
+}

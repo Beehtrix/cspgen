@@ -1,0 +1,28 @@
+{
+  "entity_names": [
+    "HoodSealed",
+    "VacuumReady",
+    "ChillerOn",
+    "LampWarm",
+    "ValvePrime",
+    "RotorBalanced",
+    "LaserLocked",
+    "StageHomed",
+    "SensorZero",
+    "PumpPrimed",
+    "TrapCold",
+    "DrainOpen",
+    "ShieldDown",
+    "InterlockSafe",
+    "FlowSteady",
+    "BufferFresh",
+    "CoilCool",
+    "FilterClean",
+    "DialSet",
+    "ProbeDry",
+    "DeckLevel",
+    "ChamberDark",
+    "LogActive",
+    "AlarmQuiet"
+  ]
+}

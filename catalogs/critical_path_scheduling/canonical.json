@@ -1,0 +1,1148 @@
+[
+  {
+    "theory": "critical_path_scheduling",
+    "entities": [
+      "A",
+      "B",
+      "C"
+    ],
+    "dependencies": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "B",
+        "C"
+      ]
+    ],
+    "durations": {
+      "A": 3,
+      "B": 4,
+      "C": 2
+    },
+    "deadline": 9,
+    "semantics": {
+      "dependency_direction": "finish_to_start",
+      "deadline_inclusive": true,
+      "unlimited_parallelism": true
+    },
+    "critical_path_length": 9,
+    "critical_path": [
+      "A",
+      "B",
+      "C"
+    ],
+    "Order": [
+      "A",
+      "B",
+      "C"
+    ],
+    "sat_certificate": {
+      "type": "schedule",
+      "schedule": {
+        "A": 0,
+        "B": 3,
+        "C": 7
+      },
+      "makespan": 9
+    },
+    "unsat_certificate": null,
+    "sat": true,
+    "twin_path": null,
+    "name": "linear_chain_3",
+    "n": 3,
+    "unsat_twin": {
+      "theory": "critical_path_scheduling",
+      "entities": [
+        "A",
+        "B",
+        "C"
+      ],
+      "dependencies": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ]
+      ],
+      "durations": {
+        "A": 3,
+        "B": 4,
+        "C": 2
+      },
+      "deadline": 8,
+      "semantics": {
+        "dependency_direction": "finish_to_start",
+        "deadline_inclusive": true,
+        "unlimited_parallelism": true
+      }
+    },
+    "solver_agreement": "NetworkX x BF x Z3"
+  },
+  {
+    "theory": "critical_path_scheduling",
+    "entities": [
+      "A",
+      "B",
+      "C"
+    ],
+    "dependencies": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "B",
+        "C"
+      ]
+    ],
+    "durations": {
+      "A": 1,
+      "B": 1,
+      "C": 1
+    },
+    "deadline": 3,
+    "semantics": {
+      "dependency_direction": "finish_to_start",
+      "deadline_inclusive": true,
+      "unlimited_parallelism": true
+    },
+    "critical_path_length": 3,
+    "critical_path": [
+      "A",
+      "B",
+      "C"
+    ],
+    "Order": [
+      "A",
+      "B",
+      "C"
+    ],
+    "sat_certificate": {
+      "type": "schedule",
+      "schedule": {
+        "A": 0,
+        "B": 1,
+        "C": 2
+      },
+      "makespan": 3
+    },
+    "unsat_certificate": null,
+    "sat": true,
+    "twin_path": null,
+    "name": "unit_weights_chain",
+    "n": 3,
+    "unsat_twin": {
+      "theory": "critical_path_scheduling",
+      "entities": [
+        "A",
+        "B",
+        "C"
+      ],
+      "dependencies": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ]
+      ],
+      "durations": {
+        "A": 1,
+        "B": 1,
+        "C": 1
+      },
+      "deadline": 2,
+      "semantics": {
+        "dependency_direction": "finish_to_start",
+        "deadline_inclusive": true,
+        "unlimited_parallelism": true
+      }
+    },
+    "solver_agreement": "NetworkX x BF x Z3"
+  },
+  {
+    "theory": "critical_path_scheduling",
+    "entities": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "dependencies": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "B",
+        "C"
+      ],
+      [
+        "C",
+        "D"
+      ]
+    ],
+    "durations": {
+      "A": 1,
+      "B": 2,
+      "C": 3,
+      "D": 1
+    },
+    "deadline": 7,
+    "semantics": {
+      "dependency_direction": "finish_to_start",
+      "deadline_inclusive": true,
+      "unlimited_parallelism": true
+    },
+    "critical_path_length": 7,
+    "critical_path": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "Order": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "sat_certificate": {
+      "type": "schedule",
+      "schedule": {
+        "A": 0,
+        "B": 1,
+        "C": 3,
+        "D": 6
+      },
+      "makespan": 7
+    },
+    "unsat_certificate": null,
+    "sat": true,
+    "twin_path": null,
+    "name": "linear_chain_4",
+    "n": 4,
+    "unsat_twin": {
+      "theory": "critical_path_scheduling",
+      "entities": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "dependencies": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "D"
+        ]
+      ],
+      "durations": {
+        "A": 1,
+        "B": 2,
+        "C": 3,
+        "D": 1
+      },
+      "deadline": 6,
+      "semantics": {
+        "dependency_direction": "finish_to_start",
+        "deadline_inclusive": true,
+        "unlimited_parallelism": true
+      }
+    },
+    "solver_agreement": "NetworkX x BF x Z3"
+  },
+  {
+    "theory": "critical_path_scheduling",
+    "entities": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "dependencies": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "A",
+        "C"
+      ],
+      [
+        "B",
+        "D"
+      ],
+      [
+        "C",
+        "D"
+      ]
+    ],
+    "durations": {
+      "A": 2,
+      "B": 5,
+      "C": 1,
+      "D": 2
+    },
+    "deadline": 9,
+    "semantics": {
+      "dependency_direction": "finish_to_start",
+      "deadline_inclusive": true,
+      "unlimited_parallelism": true
+    },
+    "critical_path_length": 9,
+    "critical_path": [
+      "A",
+      "B",
+      "D"
+    ],
+    "Order": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "sat_certificate": {
+      "type": "schedule",
+      "schedule": {
+        "A": 0,
+        "B": 2,
+        "C": 2,
+        "D": 7
+      },
+      "makespan": 9
+    },
+    "unsat_certificate": null,
+    "sat": true,
+    "twin_path": null,
+    "name": "diamond",
+    "n": 4,
+    "unsat_twin": {
+      "theory": "critical_path_scheduling",
+      "entities": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "dependencies": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "D"
+        ],
+        [
+          "C",
+          "D"
+        ]
+      ],
+      "durations": {
+        "A": 2,
+        "B": 5,
+        "C": 1,
+        "D": 2
+      },
+      "deadline": 8,
+      "semantics": {
+        "dependency_direction": "finish_to_start",
+        "deadline_inclusive": true,
+        "unlimited_parallelism": true
+      }
+    },
+    "solver_agreement": "NetworkX x BF x Z3"
+  },
+  {
+    "theory": "critical_path_scheduling",
+    "entities": [
+      "A1",
+      "A2",
+      "B1",
+      "B2"
+    ],
+    "dependencies": [
+      [
+        "A1",
+        "A2"
+      ],
+      [
+        "B1",
+        "B2"
+      ]
+    ],
+    "durations": {
+      "A1": 3,
+      "A2": 4,
+      "B1": 2,
+      "B2": 1
+    },
+    "deadline": 7,
+    "semantics": {
+      "dependency_direction": "finish_to_start",
+      "deadline_inclusive": true,
+      "unlimited_parallelism": true
+    },
+    "critical_path_length": 7,
+    "critical_path": [
+      "A1",
+      "A2"
+    ],
+    "Order": [
+      "A1",
+      "B1",
+      "A2",
+      "B2"
+    ],
+    "sat_certificate": {
+      "type": "schedule",
+      "schedule": {
+        "A1": 0,
+        "A2": 3,
+        "B1": 0,
+        "B2": 2
+      },
+      "makespan": 7
+    },
+    "unsat_certificate": null,
+    "sat": true,
+    "twin_path": null,
+    "name": "parallel_chains",
+    "n": 4,
+    "unsat_twin": {
+      "theory": "critical_path_scheduling",
+      "entities": [
+        "A1",
+        "A2",
+        "B1",
+        "B2"
+      ],
+      "dependencies": [
+        [
+          "A1",
+          "A2"
+        ],
+        [
+          "B1",
+          "B2"
+        ]
+      ],
+      "durations": {
+        "A1": 3,
+        "A2": 4,
+        "B1": 2,
+        "B2": 1
+      },
+      "deadline": 6,
+      "semantics": {
+        "dependency_direction": "finish_to_start",
+        "deadline_inclusive": true,
+        "unlimited_parallelism": true
+      }
+    },
+    "solver_agreement": "NetworkX x BF x Z3"
+  },
+  {
+    "theory": "critical_path_scheduling",
+    "entities": [
+      "A",
+      "B",
+      "M",
+      "C",
+      "D"
+    ],
+    "dependencies": [
+      [
+        "A",
+        "M"
+      ],
+      [
+        "B",
+        "M"
+      ],
+      [
+        "M",
+        "C"
+      ],
+      [
+        "M",
+        "D"
+      ]
+    ],
+    "durations": {
+      "A": 2,
+      "B": 5,
+      "M": 3,
+      "C": 4,
+      "D": 1
+    },
+    "deadline": 12,
+    "semantics": {
+      "dependency_direction": "finish_to_start",
+      "deadline_inclusive": true,
+      "unlimited_parallelism": true
+    },
+    "critical_path_length": 12,
+    "critical_path": [
+      "B",
+      "M",
+      "C"
+    ],
+    "Order": [
+      "A",
+      "B",
+      "M",
+      "C",
+      "D"
+    ],
+    "sat_certificate": {
+      "type": "schedule",
+      "schedule": {
+        "A": 0,
+        "B": 0,
+        "M": 5,
+        "C": 8,
+        "D": 8
+      },
+      "makespan": 12
+    },
+    "unsat_certificate": null,
+    "sat": true,
+    "twin_path": null,
+    "name": "hourglass_5",
+    "n": 5,
+    "unsat_twin": {
+      "theory": "critical_path_scheduling",
+      "entities": [
+        "A",
+        "B",
+        "M",
+        "C",
+        "D"
+      ],
+      "dependencies": [
+        [
+          "A",
+          "M"
+        ],
+        [
+          "B",
+          "M"
+        ],
+        [
+          "M",
+          "C"
+        ],
+        [
+          "M",
+          "D"
+        ]
+      ],
+      "durations": {
+        "A": 2,
+        "B": 5,
+        "M": 3,
+        "C": 4,
+        "D": 1
+      },
+      "deadline": 11,
+      "semantics": {
+        "dependency_direction": "finish_to_start",
+        "deadline_inclusive": true,
+        "unlimited_parallelism": true
+      }
+    },
+    "solver_agreement": "NetworkX x BF x Z3"
+  },
+  {
+    "theory": "critical_path_scheduling",
+    "entities": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "dependencies": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "B",
+        "C"
+      ],
+      [
+        "C",
+        "E"
+      ],
+      [
+        "A",
+        "D"
+      ],
+      [
+        "D",
+        "E"
+      ]
+    ],
+    "durations": {
+      "A": 2,
+      "B": 3,
+      "C": 4,
+      "D": 6,
+      "E": 2
+    },
+    "deadline": 11,
+    "semantics": {
+      "dependency_direction": "finish_to_start",
+      "deadline_inclusive": true,
+      "unlimited_parallelism": true
+    },
+    "critical_path_length": 11,
+    "critical_path": [
+      "A",
+      "B",
+      "C",
+      "E"
+    ],
+    "Order": [
+      "A",
+      "B",
+      "D",
+      "C",
+      "E"
+    ],
+    "sat_certificate": {
+      "type": "schedule",
+      "schedule": {
+        "A": 0,
+        "B": 2,
+        "C": 5,
+        "D": 2,
+        "E": 9
+      },
+      "makespan": 11
+    },
+    "unsat_certificate": null,
+    "sat": true,
+    "twin_path": null,
+    "name": "bypass_diamond_5",
+    "n": 5,
+    "unsat_twin": {
+      "theory": "critical_path_scheduling",
+      "entities": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "dependencies": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "E"
+        ],
+        [
+          "A",
+          "D"
+        ],
+        [
+          "D",
+          "E"
+        ]
+      ],
+      "durations": {
+        "A": 2,
+        "B": 3,
+        "C": 4,
+        "D": 6,
+        "E": 2
+      },
+      "deadline": 10,
+      "semantics": {
+        "dependency_direction": "finish_to_start",
+        "deadline_inclusive": true,
+        "unlimited_parallelism": true
+      }
+    },
+    "solver_agreement": "NetworkX x BF x Z3"
+  },
+  {
+    "theory": "critical_path_scheduling",
+    "entities": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "dependencies": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "A",
+        "C"
+      ],
+      [
+        "B",
+        "D"
+      ],
+      [
+        "C",
+        "D"
+      ],
+      [
+        "B",
+        "E"
+      ],
+      [
+        "C",
+        "E"
+      ],
+      [
+        "D",
+        "F"
+      ],
+      [
+        "E",
+        "F"
+      ]
+    ],
+    "durations": {
+      "A": 2,
+      "B": 4,
+      "C": 1,
+      "D": 3,
+      "E": 5,
+      "F": 2
+    },
+    "deadline": 13,
+    "semantics": {
+      "dependency_direction": "finish_to_start",
+      "deadline_inclusive": true,
+      "unlimited_parallelism": true
+    },
+    "critical_path_length": 13,
+    "critical_path": [
+      "A",
+      "B",
+      "E",
+      "F"
+    ],
+    "Order": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "sat_certificate": {
+      "type": "schedule",
+      "schedule": {
+        "A": 0,
+        "B": 2,
+        "C": 2,
+        "D": 6,
+        "E": 6,
+        "F": 11
+      },
+      "makespan": 13
+    },
+    "unsat_certificate": null,
+    "sat": true,
+    "twin_path": null,
+    "name": "double_diamond_6",
+    "n": 6,
+    "unsat_twin": {
+      "theory": "critical_path_scheduling",
+      "entities": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "dependencies": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "D"
+        ],
+        [
+          "C",
+          "D"
+        ],
+        [
+          "B",
+          "E"
+        ],
+        [
+          "C",
+          "E"
+        ],
+        [
+          "D",
+          "F"
+        ],
+        [
+          "E",
+          "F"
+        ]
+      ],
+      "durations": {
+        "A": 2,
+        "B": 4,
+        "C": 1,
+        "D": 3,
+        "E": 5,
+        "F": 2
+      },
+      "deadline": 12,
+      "semantics": {
+        "dependency_direction": "finish_to_start",
+        "deadline_inclusive": true,
+        "unlimited_parallelism": true
+      }
+    },
+    "solver_agreement": "NetworkX x BF x Z3"
+  },
+  {
+    "theory": "critical_path_scheduling",
+    "entities": [
+      "A1",
+      "A2",
+      "A3",
+      "B1",
+      "B2",
+      "B3"
+    ],
+    "dependencies": [
+      [
+        "A1",
+        "A2"
+      ],
+      [
+        "A2",
+        "A3"
+      ],
+      [
+        "B1",
+        "B2"
+      ],
+      [
+        "B2",
+        "B3"
+      ],
+      [
+        "A1",
+        "B1"
+      ],
+      [
+        "A2",
+        "B2"
+      ],
+      [
+        "A3",
+        "B3"
+      ]
+    ],
+    "durations": {
+      "A1": 2,
+      "A2": 5,
+      "A3": 1,
+      "B1": 3,
+      "B2": 4,
+      "B3": 3
+    },
+    "deadline": 14,
+    "semantics": {
+      "dependency_direction": "finish_to_start",
+      "deadline_inclusive": true,
+      "unlimited_parallelism": true
+    },
+    "critical_path_length": 14,
+    "critical_path": [
+      "A1",
+      "A2",
+      "B2",
+      "B3"
+    ],
+    "Order": [
+      "A1",
+      "A2",
+      "B1",
+      "A3",
+      "B2",
+      "B3"
+    ],
+    "sat_certificate": {
+      "type": "schedule",
+      "schedule": {
+        "A1": 0,
+        "A2": 2,
+        "A3": 7,
+        "B1": 2,
+        "B2": 7,
+        "B3": 11
+      },
+      "makespan": 14
+    },
+    "unsat_certificate": null,
+    "sat": true,
+    "twin_path": null,
+    "name": "ladder_6",
+    "n": 6,
+    "unsat_twin": {
+      "theory": "critical_path_scheduling",
+      "entities": [
+        "A1",
+        "A2",
+        "A3",
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "dependencies": [
+        [
+          "A1",
+          "A2"
+        ],
+        [
+          "A2",
+          "A3"
+        ],
+        [
+          "B1",
+          "B2"
+        ],
+        [
+          "B2",
+          "B3"
+        ],
+        [
+          "A1",
+          "B1"
+        ],
+        [
+          "A2",
+          "B2"
+        ],
+        [
+          "A3",
+          "B3"
+        ]
+      ],
+      "durations": {
+        "A1": 2,
+        "A2": 5,
+        "A3": 1,
+        "B1": 3,
+        "B2": 4,
+        "B3": 3
+      },
+      "deadline": 13,
+      "semantics": {
+        "dependency_direction": "finish_to_start",
+        "deadline_inclusive": true,
+        "unlimited_parallelism": true
+      }
+    },
+    "solver_agreement": "NetworkX x BF x Z3"
+  },
+  {
+    "theory": "critical_path_scheduling",
+    "entities": [
+      "S",
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C",
+      "T"
+    ],
+    "dependencies": [
+      [
+        "S",
+        "A1"
+      ],
+      [
+        "A1",
+        "A2"
+      ],
+      [
+        "A2",
+        "T"
+      ],
+      [
+        "S",
+        "B1"
+      ],
+      [
+        "B1",
+        "B2"
+      ],
+      [
+        "B2",
+        "T"
+      ],
+      [
+        "S",
+        "C"
+      ],
+      [
+        "C",
+        "T"
+      ]
+    ],
+    "durations": {
+      "S": 2,
+      "A1": 3,
+      "A2": 5,
+      "B1": 4,
+      "B2": 2,
+      "C": 7,
+      "T": 1
+    },
+    "deadline": 11,
+    "semantics": {
+      "dependency_direction": "finish_to_start",
+      "deadline_inclusive": true,
+      "unlimited_parallelism": true
+    },
+    "critical_path_length": 11,
+    "critical_path": [
+      "S",
+      "A1",
+      "A2",
+      "T"
+    ],
+    "Order": [
+      "S",
+      "A1",
+      "B1",
+      "C",
+      "A2",
+      "B2",
+      "T"
+    ],
+    "sat_certificate": {
+      "type": "schedule",
+      "schedule": {
+        "S": 0,
+        "A1": 2,
+        "A2": 5,
+        "B1": 2,
+        "B2": 6,
+        "C": 2,
+        "T": 10
+      },
+      "makespan": 11
+    },
+    "unsat_certificate": null,
+    "sat": true,
+    "twin_path": null,
+    "name": "fork_join_7",
+    "n": 7,
+    "unsat_twin": {
+      "theory": "critical_path_scheduling",
+      "entities": [
+        "S",
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "C",
+        "T"
+      ],
+      "dependencies": [
+        [
+          "S",
+          "A1"
+        ],
+        [
+          "A1",
+          "A2"
+        ],
+        [
+          "A2",
+          "T"
+        ],
+        [
+          "S",
+          "B1"
+        ],
+        [
+          "B1",
+          "B2"
+        ],
+        [
+          "B2",
+          "T"
+        ],
+        [
+          "S",
+          "C"
+        ],
+        [
+          "C",
+          "T"
+        ]
+      ],
+      "durations": {
+        "S": 2,
+        "A1": 3,
+        "A2": 5,
+        "B1": 4,
+        "B2": 2,
+        "C": 7,
+        "T": 1
+      },
+      "deadline": 10,
+      "semantics": {
+        "dependency_direction": "finish_to_start",
+        "deadline_inclusive": true,
+        "unlimited_parallelism": true
+      }
+    },
+    "solver_agreement": "NetworkX x BF x Z3"
+  }
+]

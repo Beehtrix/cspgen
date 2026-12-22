@@ -1,0 +1,28 @@
+{
+  "entity_names": [
+    "BerthAssign",
+    "CraneHoist",
+    "GantryLift",
+    "FlatbedLoad",
+    "RailShunt",
+    "ConvoyForm",
+    "GateDispatch",
+    "YardStage",
+    "PalletWrap",
+    "ForkliftRun",
+    "ChassisMount",
+    "TractorLink",
+    "AxleWeigh",
+    "TollClear",
+    "WaybillStamp",
+    "SidingSwitch",
+    "RampAlign",
+    "ChockSecure",
+    "FleetRoll",
+    "HubRelay",
+    "BayTransfer",
+    "DockUnload",
+    "SortSweep",
+    "ShiftSignoff"
+  ]
+}

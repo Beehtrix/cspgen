@@ -1,0 +1,5 @@
+Five relay beacons named NorthWatch, SouthGate, EastPier, WestRidge, and CentralSpire form the harbor signal grid. A direct cable links NorthWatch to SouthGate, another joins SouthGate to EastPier, a third runs between EastPier and WestRidge, and a fourth connects WestRidge to CentralSpire.
+
+Fog settles over the breakwater while technicians inspect the signal lines from the harbor tower. Each cable needs at least one active watchpost at its endpoints so no signal stretch goes unmonitored during the night shift.
+
+Harbor staffing permits equipping at most 2 of the five beacons with watch crews, and every cable connecting NorthWatch to SouthGate, SouthGate to EastPier, EastPier to WestRidge, or WestRidge to CentralSpire stays guarded only when at least one endpoint of that link is staffed.

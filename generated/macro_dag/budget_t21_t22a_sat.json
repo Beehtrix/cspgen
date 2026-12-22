@@ -1,0 +1,140 @@
+{
+  "format": "macro_dag",
+  "sat": true,
+  "twin_path": "budget_t21_t22a_unsat.json",
+  "edges": [
+    {
+      "from": "u1:T2.1.Longest_path_hops",
+      "to": "u2:T2.2a.deadline",
+      "scale": -1,
+      "offset": 12,
+      "causal_primitive": "BUDGET_CONSUMPTION"
+    }
+  ],
+  "unit_specs": {
+    "u2:T2.2a": {
+      "theory": "critical_path_scheduling",
+      "entities": [
+        "step_0",
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5",
+        "step_6"
+      ],
+      "dependencies": [
+        [
+          "step_1",
+          "step_3"
+        ],
+        [
+          "step_2",
+          "step_4"
+        ],
+        [
+          "step_4",
+          "step_5"
+        ],
+        [
+          "step_6",
+          "step_4"
+        ]
+      ],
+      "durations": {
+        "step_0": 2,
+        "step_1": 2,
+        "step_2": 1,
+        "step_3": 2,
+        "step_4": 1,
+        "step_5": 3,
+        "step_6": 3
+      },
+      "deadline": 7,
+      "sat": true
+    },
+    "u1:T2.1": {
+      "theory": "step_precedence",
+      "entities": [
+        "step_0",
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5"
+      ],
+      "dependencies": [
+        [
+          "step_5",
+          "step_4"
+        ],
+        [
+          "step_4",
+          "step_0"
+        ],
+        [
+          "step_0",
+          "step_1"
+        ],
+        [
+          "step_1",
+          "step_3"
+        ],
+        [
+          "step_3",
+          "step_2"
+        ]
+      ],
+      "sat": true
+    }
+  },
+  "formal_records": {
+    "u1:T2.1": {
+      "is_dag": true,
+      "N_ord": 1,
+      "Order": [
+        "step_5",
+        "step_4",
+        "step_0",
+        "step_1",
+        "step_3",
+        "step_2"
+      ],
+      "longest_path_hops": 5,
+      "sat_certificate": "SAT",
+      "unsat_certificate": null
+    },
+    "u2:T2.2a": {
+      "sat": true,
+      "critical_path_length": 7,
+      "critical_path": [
+        "step_6",
+        "step_4",
+        "step_5"
+      ],
+      "Order": [
+        "step_0",
+        "step_1",
+        "step_2",
+        "step_6",
+        "step_3",
+        "step_4",
+        "step_5"
+      ],
+      "sat_certificate": {
+        "type": "schedule",
+        "schedule": {
+          "step_0": 0,
+          "step_1": 0,
+          "step_2": 0,
+          "step_3": 2,
+          "step_4": 3,
+          "step_5": 4,
+          "step_6": 0
+        },
+        "makespan": 7
+      },
+      "unsat_certificate": null
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "unsat_pattern": "upstream_induced",
+  "unsat_target_unit": "u3:T2.2b",
+  "edges": [
+    {
+      "from": "u1:T2.2a.Critical_path",
+      "to": "u3:T2.2b.entities",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "CRITICAL_SUBSET"
+    },
+    {
+      "from": "u2:T1.1.Vertex_cover_size",
+      "to": "u3:T2.2b.workers",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "CAPACITY_ALLOCATION"
+    },
+    {
+      "from": "u2:T1.1.Vertex_cover_size",
+      "to": "u4:T1.2b.budget",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "CAPACITY_ALLOCATION"
+    }
+  ],
+  "units": {
+    "u1:T2.2a": {
+      "fixed_spec": {
+        "theory": "critical_path_scheduling",
+        "entities": ["step_0", "step_1", "step_2", "step_3", "step_4", "step_5"],
+        "dependencies": [
+          ["step_0", "step_1"],
+          ["step_1", "step_2"],
+          ["step_2", "step_3"],
+          ["step_4", "step_5"]
+        ],
+        "durations": {
+          "step_0": 2,
+          "step_1": 2,
+          "step_2": 2,
+          "step_3": 2,
+          "step_4": 1,
+          "step_5": 1
+        },
+        "deadline": 8
+      },
+      "fixed_spec_unsat": {
+        "theory": "critical_path_scheduling",
+        "entities": ["step_0", "step_1", "step_2", "step_3", "step_4", "step_5"],
+        "dependencies": [
+          ["step_0", "step_1"],
+          ["step_1", "step_2"],
+          ["step_2", "step_3"],
+          ["step_4", "step_5"]
+        ],
+        "durations": {
+          "step_0": 2,
+          "step_1": 2,
+          "step_2": 2,
+          "step_3": 2,
+          "step_4": 1,
+          "step_5": 1
+        },
+        "deadline": 8
+      }
+    },
+    "u2:T1.1": {
+      "synthesizer_params": {}
+    },
+    "u3:T2.2b": {
+      "fixed_spec": {
+        "theory": "parallel_workflow_cover",
+        "entities": ["step_0", "step_1", "step_2", "step_3", "step_4", "step_5"],
+        "dependencies": [
+          ["step_0", "step_1"],
+          ["step_4", "step_5"]
+        ],
+        "workers": 4
+      },
+      "fixed_spec_unsat": {
+        "theory": "parallel_workflow_cover",
+        "entities": ["step_0", "step_1", "step_2", "step_3", "step_4", "step_5"],
+        "dependencies": [
+          ["step_0", "step_1"],
+          ["step_4", "step_5"]
+        ],
+        "workers": 4
+      }
+    },
+    "u4:T1.2b": {
+      "synthesizer_params": {
+        "target_cut_weight": 2
+      }
+    }
+  }
+}

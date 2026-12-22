@@ -1,0 +1,12 @@
+{
+  "theory": "step_precedence",
+  "entities": ["plant_seed", "harvest_grain", "grind_flour"],
+  "dependencies": [
+    ["plant_seed", "harvest_grain"],
+    ["harvest_grain", "grind_flour"]
+  ],
+  "_description": "Canonical regression pin for the step_precedence theory. Dependency graph is the path plant_seed->harvest_grain->grind_flour (a linear chain, total order). Expected: N_ord=1, critical_path_length=2, unique ordering=['plant_seed','harvest_grain','grind_flour']. If the solver returns any other value, the topological sort or ordering-count logic is wrong.",
+  "_unsat_twin": "Add back-edge ['grind_flour','plant_seed'] to close the cycle plant_seed->harvest_grain->grind_flour->plant_seed. nx.find_cycle must return a cycle of length 3.",
+  "_prose_evaluation": false,
+  "_prose_evaluation_note": "Canonical puzzle (plant->harvest->grind) is in LLM training data. A prose pass does not distinguish encoding from recall. Use for solver regression only."
+}

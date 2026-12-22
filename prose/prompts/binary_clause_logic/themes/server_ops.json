@@ -1,0 +1,28 @@
+{
+  "entity_names": [
+    "TlsActive",
+    "QuorumMet",
+    "DiskHealthy",
+    "LinkUp",
+    "CpuNominal",
+    "RamClear",
+    "QueueEmpty",
+    "LeaseHeld",
+    "PrimaryUp",
+    "ReplicaWarm",
+    "MeshReady",
+    "CertValid",
+    "AuditOn",
+    "RateNormal",
+    "PortBound",
+    "SocketOpen",
+    "FlagSet",
+    "LockFree",
+    "DrainDone",
+    "SyncFresh",
+    "ProbeGreen",
+    "BootClean",
+    "TrapArmed",
+    "GuardEnabled"
+  ]
+}

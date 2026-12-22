@@ -1,0 +1,62 @@
+{
+  "unsat_pattern": "upstream_induced",
+  "unsat_target_unit": "u2:T2.2b",
+  "edges": [
+    {
+      "from": "u1:T3.1.True_count",
+      "to": "u2:T2.2b.workers",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "POPULATION_CAPACITY"
+    },
+    {
+      "from": "u2:T2.2b.Antichain_size",
+      "to": "u3:T1.1.k",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "CAPACITY_ALLOCATION"
+    },
+    {
+      "from": "u3:T1.1.Vertex_cover_size",
+      "to": "u4:T1.2b.budget",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "CAPACITY_ALLOCATION"
+    }
+  ],
+  "units": {
+    "u1:T3.1": {
+      "fixed_spec": {
+        "theory": "binary_clause_logic",
+        "propositions": ["prop_0", "prop_1", "prop_2", "prop_3"],
+        "clauses": [
+          {"type": "assertion", "lit": {"var": "prop_0", "negated": false}},
+          {"type": "implication", "ante": {"var": "prop_0", "negated": false}, "cons": {"var": "prop_1", "negated": false}},
+          {"type": "implication", "ante": {"var": "prop_1", "negated": false}, "cons": {"var": "prop_2", "negated": false}},
+          {"type": "assertion", "lit": {"var": "prop_3", "negated": true}}
+        ]
+      },
+      "fixed_spec_unsat": {
+        "theory": "binary_clause_logic",
+        "propositions": ["prop_0", "prop_1", "prop_2", "prop_3"],
+        "clauses": [
+          {"type": "assertion", "lit": {"var": "prop_0", "negated": false}},
+          {"type": "implication", "ante": {"var": "prop_0", "negated": false}, "cons": {"var": "prop_1", "negated": false}},
+          {"type": "assertion", "lit": {"var": "prop_2", "negated": true}},
+          {"type": "assertion", "lit": {"var": "prop_3", "negated": true}}
+        ]
+      }
+    },
+    "u2:T2.2b": {
+      "synthesizer_params": {}
+    },
+    "u3:T1.1": {
+      "synthesizer_params": {}
+    },
+    "u4:T1.2b": {
+      "synthesizer_params": {
+        "target_cut_weight": 3
+      }
+    }
+  }
+}

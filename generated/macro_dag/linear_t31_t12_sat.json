@@ -1,0 +1,127 @@
+{
+  "format": "macro_dag",
+  "sat": true,
+  "twin_path": "linear_t31_t12_unsat.json",
+  "edges": [
+    {
+      "from": "u1:T3.1.True_count",
+      "to": "u2:T1.2.capacity",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "CAPACITY_ALLOCATION"
+    }
+  ],
+  "unit_specs": {
+    "u2:T1.2": {
+      "theory": "pair_exclusion",
+      "objects": [
+        "E",
+        "A",
+        "B",
+        "C",
+        "D",
+        "F",
+        "G"
+      ],
+      "escort": "E",
+      "start": {
+        "E": "L",
+        "A": "L",
+        "B": "L",
+        "C": "L",
+        "D": "L",
+        "F": "L",
+        "G": "L"
+      },
+      "goal": {
+        "E": "R",
+        "A": "R",
+        "B": "R",
+        "C": "R",
+        "D": "R",
+        "F": "R",
+        "G": "R"
+      },
+      "predation": [
+        [
+          "A",
+          "F"
+        ],
+        [
+          "B",
+          "G"
+        ],
+        [
+          "C",
+          "G"
+        ],
+        [
+          "D",
+          "G"
+        ]
+      ],
+      "capacity": 2,
+      "sat": true
+    },
+    "u1:T3.1": {
+      "theory": "binary_clause_logic",
+      "propositions": [
+        "prop_0",
+        "prop_1",
+        "prop_2"
+      ],
+      "clauses": [
+        {
+          "type": "assertion",
+          "lit": {
+            "var": "prop_0",
+            "negated": false
+          }
+        },
+        {
+          "type": "assertion",
+          "lit": {
+            "var": "prop_1",
+            "negated": false
+          }
+        },
+        {
+          "type": "assertion",
+          "lit": {
+            "var": "prop_2",
+            "negated": true
+          }
+        }
+      ]
+    }
+  },
+  "formal_records": {
+    "u1:T3.1": {
+      "Model": {
+        "prop_0": true,
+        "prop_1": true,
+        "prop_2": false
+      },
+      "true_count": 2,
+      "uniqueness_by": "generator_admission",
+      "contradiction_var": null,
+      "contradiction_scc": null,
+      "unsat_reason": null,
+      "sat_certificate": {
+        "type": "truth_assignment",
+        "assignment": {
+          "prop_0": true,
+          "prop_1": true,
+          "prop_2": false
+        }
+      },
+      "unsat_certificate": null
+    },
+    "u2:T1.2": {
+      "tau": 2,
+      "L_min": 7,
+      "N_paths": 84,
+      "sat_certificate": "SAT"
+    }
+  }
+}

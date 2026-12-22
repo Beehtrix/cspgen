@@ -1,0 +1,4268 @@
+[
+  {
+    "Model": {
+      "a": [
+        true,
+        false
+      ],
+      "b": [
+        true,
+        true
+      ],
+      "c": [
+        false,
+        true
+      ]
+    },
+    "clauses": [
+      {
+        "lit": {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        "type": "assertion"
+      },
+      {
+        "literals": [
+          {
+            "negated": true,
+            "step": 0,
+            "var": "a"
+          },
+          {
+            "negated": false,
+            "step": 0,
+            "var": "b"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 0,
+          "var": "b"
+        },
+        "cons": {
+          "negated": true,
+          "step": 0,
+          "var": "c"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 0,
+          "var": "b"
+        },
+        "cons": {
+          "negated": true,
+          "step": 1,
+          "var": "a"
+        },
+        "type": "implication"
+      },
+      {
+        "literals": [
+          {
+            "negated": false,
+            "step": 0,
+            "var": "c"
+          },
+          {
+            "negated": false,
+            "step": 1,
+            "var": "b"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": true,
+          "step": 0,
+          "var": "c"
+        },
+        "cons": {
+          "negated": false,
+          "step": 1,
+          "var": "c"
+        },
+        "type": "implication"
+      }
+    ],
+    "contradiction_scc": null,
+    "contradiction_step": null,
+    "contradiction_var": null,
+    "horizon": 1,
+    "n": 3,
+    "name": "temporal_pin_3_h1_sat",
+    "propositions": [
+      "a",
+      "b",
+      "c"
+    ],
+    "sat": true,
+    "sat_certificate": {
+      "assignment": {
+        "a": [
+          true,
+          false
+        ],
+        "b": [
+          true,
+          true
+        ],
+        "c": [
+          false,
+          true
+        ]
+      },
+      "type": "truth_assignment"
+    },
+    "semantics": {
+      "horizon_steps_inclusive": true,
+      "implication_direction": "ante_implies_cons",
+      "stepless_quantification": "forall_steps_0_to_horizon"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "temporal_clause_logic",
+    "true_count": 4,
+    "twin_path": null,
+    "uniqueness_by": "generator_admission",
+    "unsat_certificate": null,
+    "unsat_reason": null
+  },
+  {
+    "Model": null,
+    "clauses": [
+      {
+        "lit": {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        "type": "assertion"
+      },
+      {
+        "literals": [
+          {
+            "negated": true,
+            "step": 0,
+            "var": "a"
+          },
+          {
+            "negated": false,
+            "step": 0,
+            "var": "b"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 0,
+          "var": "b"
+        },
+        "cons": {
+          "negated": true,
+          "step": 0,
+          "var": "c"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 0,
+          "var": "b"
+        },
+        "cons": {
+          "negated": true,
+          "step": 1,
+          "var": "a"
+        },
+        "type": "implication"
+      },
+      {
+        "literals": [
+          {
+            "negated": false,
+            "step": 0,
+            "var": "c"
+          },
+          {
+            "negated": false,
+            "step": 1,
+            "var": "b"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": true,
+          "step": 0,
+          "var": "c"
+        },
+        "cons": {
+          "negated": false,
+          "step": 1,
+          "var": "c"
+        },
+        "type": "implication"
+      },
+      {
+        "lit": {
+          "negated": false,
+          "step": 1,
+          "var": "a"
+        },
+        "type": "assertion"
+      }
+    ],
+    "contradiction_scc": [
+      {
+        "negated": false,
+        "step": 0,
+        "var": "a"
+      },
+      {
+        "negated": true,
+        "step": 0,
+        "var": "a"
+      },
+      {
+        "negated": false,
+        "step": 1,
+        "var": "a"
+      },
+      {
+        "negated": true,
+        "step": 1,
+        "var": "a"
+      },
+      {
+        "negated": false,
+        "step": 0,
+        "var": "b"
+      },
+      {
+        "negated": true,
+        "step": 0,
+        "var": "b"
+      }
+    ],
+    "contradiction_step": 0,
+    "contradiction_var": "a",
+    "horizon": 1,
+    "n": 3,
+    "name": "temporal_pin_3_h1_unsat",
+    "propositions": [
+      "a",
+      "b",
+      "c"
+    ],
+    "sat": false,
+    "sat_certificate": null,
+    "semantics": {
+      "horizon_steps_inclusive": true,
+      "implication_direction": "ante_implies_cons",
+      "stepless_quantification": "forall_steps_0_to_horizon"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "temporal_clause_logic",
+    "true_count": null,
+    "twin_path": null,
+    "uniqueness_by": null,
+    "unsat_certificate": {
+      "proof": "variable 'a' at step 0 and its negation are in the same SCC",
+      "scc": [
+        {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        {
+          "negated": true,
+          "step": 0,
+          "var": "a"
+        },
+        {
+          "negated": false,
+          "step": 1,
+          "var": "a"
+        },
+        {
+          "negated": true,
+          "step": 1,
+          "var": "a"
+        },
+        {
+          "negated": false,
+          "step": 0,
+          "var": "b"
+        },
+        {
+          "negated": true,
+          "step": 0,
+          "var": "b"
+        }
+      ],
+      "step": 0,
+      "type": "contradiction",
+      "var": "a"
+    },
+    "unsat_reason": "contradiction"
+  },
+  {
+    "Model": {
+      "a": [
+        true,
+        true,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        true
+      ]
+    },
+    "clauses": [
+      {
+        "lit": {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        "type": "assertion"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "var": "a"
+        },
+        "cons": {
+          "negated": false,
+          "var": "b"
+        },
+        "type": "implication"
+      },
+      {
+        "literals": [
+          {
+            "negated": true,
+            "step": 0,
+            "var": "b"
+          },
+          {
+            "negated": false,
+            "step": 1,
+            "var": "a"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 1,
+          "var": "a"
+        },
+        "cons": {
+          "negated": false,
+          "step": 2,
+          "var": "a"
+        },
+        "type": "implication"
+      }
+    ],
+    "contradiction_scc": null,
+    "contradiction_step": null,
+    "contradiction_var": null,
+    "horizon": 2,
+    "n": 2,
+    "name": "stepless_invariant_2_h2_sat",
+    "propositions": [
+      "a",
+      "b"
+    ],
+    "sat": true,
+    "sat_certificate": {
+      "assignment": {
+        "a": [
+          true,
+          true,
+          true
+        ],
+        "b": [
+          true,
+          true,
+          true
+        ]
+      },
+      "type": "truth_assignment"
+    },
+    "semantics": {
+      "horizon_steps_inclusive": true,
+      "implication_direction": "ante_implies_cons",
+      "stepless_quantification": "forall_steps_0_to_horizon"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "temporal_clause_logic",
+    "true_count": 6,
+    "twin_path": null,
+    "uniqueness_by": "generator_admission",
+    "unsat_certificate": null,
+    "unsat_reason": null
+  },
+  {
+    "Model": null,
+    "clauses": [
+      {
+        "lit": {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        "type": "assertion"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "var": "a"
+        },
+        "cons": {
+          "negated": false,
+          "var": "b"
+        },
+        "type": "implication"
+      },
+      {
+        "literals": [
+          {
+            "negated": true,
+            "step": 0,
+            "var": "b"
+          },
+          {
+            "negated": false,
+            "step": 1,
+            "var": "a"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 1,
+          "var": "a"
+        },
+        "cons": {
+          "negated": false,
+          "step": 2,
+          "var": "a"
+        },
+        "type": "implication"
+      },
+      {
+        "lit": {
+          "negated": true,
+          "step": 2,
+          "var": "a"
+        },
+        "type": "assertion"
+      }
+    ],
+    "contradiction_scc": [
+      {
+        "negated": false,
+        "step": 0,
+        "var": "a"
+      },
+      {
+        "negated": true,
+        "step": 0,
+        "var": "a"
+      },
+      {
+        "negated": false,
+        "step": 1,
+        "var": "a"
+      },
+      {
+        "negated": true,
+        "step": 1,
+        "var": "a"
+      },
+      {
+        "negated": false,
+        "step": 2,
+        "var": "a"
+      },
+      {
+        "negated": true,
+        "step": 2,
+        "var": "a"
+      },
+      {
+        "negated": false,
+        "step": 0,
+        "var": "b"
+      },
+      {
+        "negated": true,
+        "step": 0,
+        "var": "b"
+      }
+    ],
+    "contradiction_step": 0,
+    "contradiction_var": "a",
+    "horizon": 2,
+    "n": 2,
+    "name": "stepless_invariant_2_h2_unsat",
+    "propositions": [
+      "a",
+      "b"
+    ],
+    "sat": false,
+    "sat_certificate": null,
+    "semantics": {
+      "horizon_steps_inclusive": true,
+      "implication_direction": "ante_implies_cons",
+      "stepless_quantification": "forall_steps_0_to_horizon"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "temporal_clause_logic",
+    "true_count": null,
+    "twin_path": null,
+    "uniqueness_by": null,
+    "unsat_certificate": {
+      "proof": "variable 'a' at step 0 and its negation are in the same SCC",
+      "scc": [
+        {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        {
+          "negated": true,
+          "step": 0,
+          "var": "a"
+        },
+        {
+          "negated": false,
+          "step": 1,
+          "var": "a"
+        },
+        {
+          "negated": true,
+          "step": 1,
+          "var": "a"
+        },
+        {
+          "negated": false,
+          "step": 2,
+          "var": "a"
+        },
+        {
+          "negated": true,
+          "step": 2,
+          "var": "a"
+        },
+        {
+          "negated": false,
+          "step": 0,
+          "var": "b"
+        },
+        {
+          "negated": true,
+          "step": 0,
+          "var": "b"
+        }
+      ],
+      "step": 0,
+      "type": "contradiction",
+      "var": "a"
+    },
+    "unsat_reason": "contradiction"
+  },
+  {
+    "Model": {
+      "a": [
+        true,
+        false,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        false
+      ],
+      "c": [
+        true,
+        false,
+        true
+      ]
+    },
+    "clauses": [
+      {
+        "lit": {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        "type": "assertion"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        "cons": {
+          "negated": true,
+          "step": 0,
+          "var": "b"
+        },
+        "type": "implication"
+      },
+      {
+        "literals": [
+          {
+            "negated": false,
+            "step": 0,
+            "var": "b"
+          },
+          {
+            "negated": false,
+            "step": 0,
+            "var": "c"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "literals": [
+          {
+            "negated": true,
+            "step": 0,
+            "var": "c"
+          },
+          {
+            "negated": true,
+            "step": 1,
+            "var": "a"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": true,
+          "step": 1,
+          "var": "a"
+        },
+        "cons": {
+          "negated": false,
+          "step": 1,
+          "var": "b"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 1,
+          "var": "b"
+        },
+        "cons": {
+          "negated": true,
+          "step": 1,
+          "var": "c"
+        },
+        "type": "implication"
+      },
+      {
+        "literals": [
+          {
+            "negated": false,
+            "step": 1,
+            "var": "a"
+          },
+          {
+            "negated": false,
+            "step": 2,
+            "var": "a"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 2,
+          "var": "a"
+        },
+        "cons": {
+          "negated": true,
+          "step": 2,
+          "var": "b"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": true,
+          "step": 2,
+          "var": "b"
+        },
+        "cons": {
+          "negated": false,
+          "step": 2,
+          "var": "c"
+        },
+        "type": "implication"
+      }
+    ],
+    "contradiction_scc": null,
+    "contradiction_step": null,
+    "contradiction_var": null,
+    "horizon": 2,
+    "n": 3,
+    "name": "cross_step_disjunction_3_h2_sat",
+    "propositions": [
+      "a",
+      "b",
+      "c"
+    ],
+    "sat": true,
+    "sat_certificate": {
+      "assignment": {
+        "a": [
+          true,
+          false,
+          true
+        ],
+        "b": [
+          false,
+          true,
+          false
+        ],
+        "c": [
+          true,
+          false,
+          true
+        ]
+      },
+      "type": "truth_assignment"
+    },
+    "semantics": {
+      "horizon_steps_inclusive": true,
+      "implication_direction": "ante_implies_cons",
+      "stepless_quantification": "forall_steps_0_to_horizon"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "temporal_clause_logic",
+    "true_count": 5,
+    "twin_path": null,
+    "uniqueness_by": "generator_admission",
+    "unsat_certificate": null,
+    "unsat_reason": null
+  },
+  {
+    "Model": null,
+    "clauses": [
+      {
+        "lit": {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        "type": "assertion"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        "cons": {
+          "negated": true,
+          "step": 0,
+          "var": "b"
+        },
+        "type": "implication"
+      },
+      {
+        "literals": [
+          {
+            "negated": false,
+            "step": 0,
+            "var": "b"
+          },
+          {
+            "negated": false,
+            "step": 0,
+            "var": "c"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "literals": [
+          {
+            "negated": true,
+            "step": 0,
+            "var": "c"
+          },
+          {
+            "negated": true,
+            "step": 1,
+            "var": "a"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": true,
+          "step": 1,
+          "var": "a"
+        },
+        "cons": {
+          "negated": false,
+          "step": 1,
+          "var": "b"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 1,
+          "var": "b"
+        },
+        "cons": {
+          "negated": true,
+          "step": 1,
+          "var": "c"
+        },
+        "type": "implication"
+      },
+      {
+        "literals": [
+          {
+            "negated": false,
+            "step": 1,
+            "var": "a"
+          },
+          {
+            "negated": false,
+            "step": 2,
+            "var": "a"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 2,
+          "var": "a"
+        },
+        "cons": {
+          "negated": true,
+          "step": 2,
+          "var": "b"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": true,
+          "step": 2,
+          "var": "b"
+        },
+        "cons": {
+          "negated": false,
+          "step": 2,
+          "var": "c"
+        },
+        "type": "implication"
+      },
+      {
+        "lit": {
+          "negated": true,
+          "step": 2,
+          "var": "a"
+        },
+        "type": "assertion"
+      }
+    ],
+    "contradiction_scc": [
+      {
+        "negated": false,
+        "step": 0,
+        "var": "a"
+      },
+      {
+        "negated": true,
+        "step": 0,
+        "var": "a"
+      },
+      {
+        "negated": false,
+        "step": 1,
+        "var": "a"
+      },
+      {
+        "negated": true,
+        "step": 1,
+        "var": "a"
+      },
+      {
+        "negated": false,
+        "step": 2,
+        "var": "a"
+      },
+      {
+        "negated": true,
+        "step": 2,
+        "var": "a"
+      },
+      {
+        "negated": false,
+        "step": 0,
+        "var": "b"
+      },
+      {
+        "negated": true,
+        "step": 0,
+        "var": "b"
+      },
+      {
+        "negated": false,
+        "step": 0,
+        "var": "c"
+      },
+      {
+        "negated": true,
+        "step": 0,
+        "var": "c"
+      }
+    ],
+    "contradiction_step": 0,
+    "contradiction_var": "a",
+    "horizon": 2,
+    "n": 3,
+    "name": "cross_step_disjunction_3_h2_unsat",
+    "propositions": [
+      "a",
+      "b",
+      "c"
+    ],
+    "sat": false,
+    "sat_certificate": null,
+    "semantics": {
+      "horizon_steps_inclusive": true,
+      "implication_direction": "ante_implies_cons",
+      "stepless_quantification": "forall_steps_0_to_horizon"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "temporal_clause_logic",
+    "true_count": null,
+    "twin_path": null,
+    "uniqueness_by": null,
+    "unsat_certificate": {
+      "proof": "variable 'a' at step 0 and its negation are in the same SCC",
+      "scc": [
+        {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        {
+          "negated": true,
+          "step": 0,
+          "var": "a"
+        },
+        {
+          "negated": false,
+          "step": 1,
+          "var": "a"
+        },
+        {
+          "negated": true,
+          "step": 1,
+          "var": "a"
+        },
+        {
+          "negated": false,
+          "step": 2,
+          "var": "a"
+        },
+        {
+          "negated": true,
+          "step": 2,
+          "var": "a"
+        },
+        {
+          "negated": false,
+          "step": 0,
+          "var": "b"
+        },
+        {
+          "negated": true,
+          "step": 0,
+          "var": "b"
+        },
+        {
+          "negated": false,
+          "step": 0,
+          "var": "c"
+        },
+        {
+          "negated": true,
+          "step": 0,
+          "var": "c"
+        }
+      ],
+      "step": 0,
+      "type": "contradiction",
+      "var": "a"
+    },
+    "unsat_reason": "contradiction"
+  },
+  {
+    "Model": {
+      "a": [
+        true,
+        false,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true
+      ]
+    },
+    "clauses": [
+      {
+        "lit": {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        "type": "assertion"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        "cons": {
+          "negated": false,
+          "step": 1,
+          "var": "b"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 1,
+          "var": "b"
+        },
+        "cons": {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        "type": "implication"
+      },
+      {
+        "literals": [
+          {
+            "negated": true,
+            "step": 1,
+            "var": "b"
+          },
+          {
+            "negated": true,
+            "step": 1,
+            "var": "a"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": true,
+          "step": 1,
+          "var": "a"
+        },
+        "cons": {
+          "negated": true,
+          "step": 0,
+          "var": "b"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": true,
+          "step": 1,
+          "var": "a"
+        },
+        "cons": {
+          "negated": false,
+          "step": 2,
+          "var": "a"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 2,
+          "var": "a"
+        },
+        "cons": {
+          "negated": false,
+          "step": 2,
+          "var": "b"
+        },
+        "type": "implication"
+      }
+    ],
+    "contradiction_scc": null,
+    "contradiction_step": null,
+    "contradiction_var": null,
+    "horizon": 2,
+    "n": 2,
+    "name": "mutual_temporal_dep_2_h2_sat",
+    "propositions": [
+      "a",
+      "b"
+    ],
+    "sat": true,
+    "sat_certificate": {
+      "assignment": {
+        "a": [
+          true,
+          false,
+          true
+        ],
+        "b": [
+          false,
+          true,
+          true
+        ]
+      },
+      "type": "truth_assignment"
+    },
+    "semantics": {
+      "horizon_steps_inclusive": true,
+      "implication_direction": "ante_implies_cons",
+      "stepless_quantification": "forall_steps_0_to_horizon"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "temporal_clause_logic",
+    "true_count": 4,
+    "twin_path": null,
+    "uniqueness_by": "generator_admission",
+    "unsat_certificate": null,
+    "unsat_reason": null
+  },
+  {
+    "Model": null,
+    "clauses": [
+      {
+        "lit": {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        "type": "assertion"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        "cons": {
+          "negated": false,
+          "step": 1,
+          "var": "b"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 1,
+          "var": "b"
+        },
+        "cons": {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        "type": "implication"
+      },
+      {
+        "literals": [
+          {
+            "negated": true,
+            "step": 1,
+            "var": "b"
+          },
+          {
+            "negated": true,
+            "step": 1,
+            "var": "a"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": true,
+          "step": 1,
+          "var": "a"
+        },
+        "cons": {
+          "negated": true,
+          "step": 0,
+          "var": "b"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": true,
+          "step": 1,
+          "var": "a"
+        },
+        "cons": {
+          "negated": false,
+          "step": 2,
+          "var": "a"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 2,
+          "var": "a"
+        },
+        "cons": {
+          "negated": false,
+          "step": 2,
+          "var": "b"
+        },
+        "type": "implication"
+      },
+      {
+        "lit": {
+          "negated": true,
+          "step": 2,
+          "var": "a"
+        },
+        "type": "assertion"
+      }
+    ],
+    "contradiction_scc": [
+      {
+        "negated": false,
+        "step": 0,
+        "var": "a"
+      },
+      {
+        "negated": true,
+        "step": 0,
+        "var": "a"
+      },
+      {
+        "negated": false,
+        "step": 1,
+        "var": "a"
+      },
+      {
+        "negated": true,
+        "step": 1,
+        "var": "a"
+      },
+      {
+        "negated": false,
+        "step": 2,
+        "var": "a"
+      },
+      {
+        "negated": true,
+        "step": 2,
+        "var": "a"
+      },
+      {
+        "negated": false,
+        "step": 1,
+        "var": "b"
+      },
+      {
+        "negated": true,
+        "step": 1,
+        "var": "b"
+      }
+    ],
+    "contradiction_step": 0,
+    "contradiction_var": "a",
+    "horizon": 2,
+    "n": 2,
+    "name": "mutual_temporal_dep_2_h2_unsat",
+    "propositions": [
+      "a",
+      "b"
+    ],
+    "sat": false,
+    "sat_certificate": null,
+    "semantics": {
+      "horizon_steps_inclusive": true,
+      "implication_direction": "ante_implies_cons",
+      "stepless_quantification": "forall_steps_0_to_horizon"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "temporal_clause_logic",
+    "true_count": null,
+    "twin_path": null,
+    "uniqueness_by": null,
+    "unsat_certificate": {
+      "proof": "variable 'a' at step 0 and its negation are in the same SCC",
+      "scc": [
+        {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        {
+          "negated": true,
+          "step": 0,
+          "var": "a"
+        },
+        {
+          "negated": false,
+          "step": 1,
+          "var": "a"
+        },
+        {
+          "negated": true,
+          "step": 1,
+          "var": "a"
+        },
+        {
+          "negated": false,
+          "step": 2,
+          "var": "a"
+        },
+        {
+          "negated": true,
+          "step": 2,
+          "var": "a"
+        },
+        {
+          "negated": false,
+          "step": 1,
+          "var": "b"
+        },
+        {
+          "negated": true,
+          "step": 1,
+          "var": "b"
+        }
+      ],
+      "step": 0,
+      "type": "contradiction",
+      "var": "a"
+    },
+    "unsat_reason": "contradiction"
+  },
+  {
+    "Model": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "c": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "d": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "clauses": [
+      {
+        "lit": {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        "type": "assertion"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "var": "a"
+        },
+        "cons": {
+          "negated": false,
+          "var": "b"
+        },
+        "type": "implication"
+      },
+      {
+        "literals": [
+          {
+            "negated": true,
+            "var": "b"
+          },
+          {
+            "negated": true,
+            "var": "c"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": true,
+          "var": "c"
+        },
+        "cons": {
+          "negated": false,
+          "var": "d"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 0,
+          "var": "d"
+        },
+        "cons": {
+          "negated": false,
+          "step": 1,
+          "var": "a"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 1,
+          "var": "d"
+        },
+        "cons": {
+          "negated": false,
+          "step": 2,
+          "var": "a"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 2,
+          "var": "d"
+        },
+        "cons": {
+          "negated": false,
+          "step": 3,
+          "var": "a"
+        },
+        "type": "implication"
+      }
+    ],
+    "contradiction_scc": null,
+    "contradiction_step": null,
+    "contradiction_var": null,
+    "horizon": 3,
+    "n": 4,
+    "name": "longer_horizon_4_h3_sat",
+    "propositions": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "sat": true,
+    "sat_certificate": {
+      "assignment": {
+        "a": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "b": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "c": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "d": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "type": "truth_assignment"
+    },
+    "semantics": {
+      "horizon_steps_inclusive": true,
+      "implication_direction": "ante_implies_cons",
+      "stepless_quantification": "forall_steps_0_to_horizon"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "temporal_clause_logic",
+    "true_count": 12,
+    "twin_path": null,
+    "uniqueness_by": "generator_admission",
+    "unsat_certificate": null,
+    "unsat_reason": null
+  },
+  {
+    "Model": null,
+    "clauses": [
+      {
+        "lit": {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        "type": "assertion"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "var": "a"
+        },
+        "cons": {
+          "negated": false,
+          "var": "b"
+        },
+        "type": "implication"
+      },
+      {
+        "literals": [
+          {
+            "negated": true,
+            "var": "b"
+          },
+          {
+            "negated": true,
+            "var": "c"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": true,
+          "var": "c"
+        },
+        "cons": {
+          "negated": false,
+          "var": "d"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 0,
+          "var": "d"
+        },
+        "cons": {
+          "negated": false,
+          "step": 1,
+          "var": "a"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 1,
+          "var": "d"
+        },
+        "cons": {
+          "negated": false,
+          "step": 2,
+          "var": "a"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 2,
+          "var": "d"
+        },
+        "cons": {
+          "negated": false,
+          "step": 3,
+          "var": "a"
+        },
+        "type": "implication"
+      },
+      {
+        "lit": {
+          "negated": true,
+          "step": 3,
+          "var": "a"
+        },
+        "type": "assertion"
+      }
+    ],
+    "contradiction_scc": [
+      {
+        "negated": false,
+        "step": 0,
+        "var": "a"
+      },
+      {
+        "negated": true,
+        "step": 0,
+        "var": "a"
+      },
+      {
+        "negated": false,
+        "step": 1,
+        "var": "a"
+      },
+      {
+        "negated": true,
+        "step": 1,
+        "var": "a"
+      },
+      {
+        "negated": false,
+        "step": 2,
+        "var": "a"
+      },
+      {
+        "negated": true,
+        "step": 2,
+        "var": "a"
+      },
+      {
+        "negated": false,
+        "step": 3,
+        "var": "a"
+      },
+      {
+        "negated": true,
+        "step": 3,
+        "var": "a"
+      },
+      {
+        "negated": false,
+        "step": 0,
+        "var": "b"
+      },
+      {
+        "negated": true,
+        "step": 0,
+        "var": "b"
+      },
+      {
+        "negated": false,
+        "step": 1,
+        "var": "b"
+      },
+      {
+        "negated": true,
+        "step": 1,
+        "var": "b"
+      },
+      {
+        "negated": false,
+        "step": 2,
+        "var": "b"
+      },
+      {
+        "negated": true,
+        "step": 2,
+        "var": "b"
+      },
+      {
+        "negated": false,
+        "step": 0,
+        "var": "c"
+      },
+      {
+        "negated": true,
+        "step": 0,
+        "var": "c"
+      },
+      {
+        "negated": false,
+        "step": 1,
+        "var": "c"
+      },
+      {
+        "negated": true,
+        "step": 1,
+        "var": "c"
+      },
+      {
+        "negated": false,
+        "step": 2,
+        "var": "c"
+      },
+      {
+        "negated": true,
+        "step": 2,
+        "var": "c"
+      },
+      {
+        "negated": false,
+        "step": 0,
+        "var": "d"
+      },
+      {
+        "negated": true,
+        "step": 0,
+        "var": "d"
+      },
+      {
+        "negated": false,
+        "step": 1,
+        "var": "d"
+      },
+      {
+        "negated": true,
+        "step": 1,
+        "var": "d"
+      },
+      {
+        "negated": false,
+        "step": 2,
+        "var": "d"
+      },
+      {
+        "negated": true,
+        "step": 2,
+        "var": "d"
+      }
+    ],
+    "contradiction_step": 0,
+    "contradiction_var": "a",
+    "horizon": 3,
+    "n": 4,
+    "name": "longer_horizon_4_h3_unsat",
+    "propositions": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "sat": false,
+    "sat_certificate": null,
+    "semantics": {
+      "horizon_steps_inclusive": true,
+      "implication_direction": "ante_implies_cons",
+      "stepless_quantification": "forall_steps_0_to_horizon"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "temporal_clause_logic",
+    "true_count": null,
+    "twin_path": null,
+    "uniqueness_by": null,
+    "unsat_certificate": {
+      "proof": "variable 'a' at step 0 and its negation are in the same SCC",
+      "scc": [
+        {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        {
+          "negated": true,
+          "step": 0,
+          "var": "a"
+        },
+        {
+          "negated": false,
+          "step": 1,
+          "var": "a"
+        },
+        {
+          "negated": true,
+          "step": 1,
+          "var": "a"
+        },
+        {
+          "negated": false,
+          "step": 2,
+          "var": "a"
+        },
+        {
+          "negated": true,
+          "step": 2,
+          "var": "a"
+        },
+        {
+          "negated": false,
+          "step": 3,
+          "var": "a"
+        },
+        {
+          "negated": true,
+          "step": 3,
+          "var": "a"
+        },
+        {
+          "negated": false,
+          "step": 0,
+          "var": "b"
+        },
+        {
+          "negated": true,
+          "step": 0,
+          "var": "b"
+        },
+        {
+          "negated": false,
+          "step": 1,
+          "var": "b"
+        },
+        {
+          "negated": true,
+          "step": 1,
+          "var": "b"
+        },
+        {
+          "negated": false,
+          "step": 2,
+          "var": "b"
+        },
+        {
+          "negated": true,
+          "step": 2,
+          "var": "b"
+        },
+        {
+          "negated": false,
+          "step": 0,
+          "var": "c"
+        },
+        {
+          "negated": true,
+          "step": 0,
+          "var": "c"
+        },
+        {
+          "negated": false,
+          "step": 1,
+          "var": "c"
+        },
+        {
+          "negated": true,
+          "step": 1,
+          "var": "c"
+        },
+        {
+          "negated": false,
+          "step": 2,
+          "var": "c"
+        },
+        {
+          "negated": true,
+          "step": 2,
+          "var": "c"
+        },
+        {
+          "negated": false,
+          "step": 0,
+          "var": "d"
+        },
+        {
+          "negated": true,
+          "step": 0,
+          "var": "d"
+        },
+        {
+          "negated": false,
+          "step": 1,
+          "var": "d"
+        },
+        {
+          "negated": true,
+          "step": 1,
+          "var": "d"
+        },
+        {
+          "negated": false,
+          "step": 2,
+          "var": "d"
+        },
+        {
+          "negated": true,
+          "step": 2,
+          "var": "d"
+        }
+      ],
+      "step": 0,
+      "type": "contradiction",
+      "var": "a"
+    },
+    "unsat_reason": "contradiction"
+  },
+  {
+    "Model": {
+      "a": [
+        true,
+        false
+      ],
+      "b": [
+        false,
+        true
+      ]
+    },
+    "clauses": [
+      {
+        "lit": {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        "type": "assertion"
+      },
+      {
+        "literals": [
+          {
+            "negated": true,
+            "step": 0,
+            "var": "a"
+          },
+          {
+            "negated": true,
+            "step": 0,
+            "var": "b"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": true,
+          "step": 0,
+          "var": "b"
+        },
+        "cons": {
+          "negated": true,
+          "step": 1,
+          "var": "a"
+        },
+        "type": "implication"
+      },
+      {
+        "literals": [
+          {
+            "negated": false,
+            "step": 1,
+            "var": "a"
+          },
+          {
+            "negated": false,
+            "step": 1,
+            "var": "b"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 1,
+          "var": "b"
+        },
+        "cons": {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        "type": "implication"
+      }
+    ],
+    "contradiction_scc": null,
+    "contradiction_step": null,
+    "contradiction_var": null,
+    "horizon": 1,
+    "n": 2,
+    "name": "alternating_pair_2_h1_sat",
+    "propositions": [
+      "a",
+      "b"
+    ],
+    "sat": true,
+    "sat_certificate": {
+      "assignment": {
+        "a": [
+          true,
+          false
+        ],
+        "b": [
+          false,
+          true
+        ]
+      },
+      "type": "truth_assignment"
+    },
+    "semantics": {
+      "horizon_steps_inclusive": true,
+      "implication_direction": "ante_implies_cons",
+      "stepless_quantification": "forall_steps_0_to_horizon"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "temporal_clause_logic",
+    "true_count": 2,
+    "twin_path": null,
+    "uniqueness_by": "generator_admission",
+    "unsat_certificate": null,
+    "unsat_reason": null
+  },
+  {
+    "Model": null,
+    "clauses": [
+      {
+        "lit": {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        "type": "assertion"
+      },
+      {
+        "literals": [
+          {
+            "negated": true,
+            "step": 0,
+            "var": "a"
+          },
+          {
+            "negated": true,
+            "step": 0,
+            "var": "b"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": true,
+          "step": 0,
+          "var": "b"
+        },
+        "cons": {
+          "negated": true,
+          "step": 1,
+          "var": "a"
+        },
+        "type": "implication"
+      },
+      {
+        "literals": [
+          {
+            "negated": false,
+            "step": 1,
+            "var": "a"
+          },
+          {
+            "negated": false,
+            "step": 1,
+            "var": "b"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 1,
+          "var": "b"
+        },
+        "cons": {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        "type": "implication"
+      },
+      {
+        "lit": {
+          "negated": false,
+          "step": 1,
+          "var": "a"
+        },
+        "type": "assertion"
+      }
+    ],
+    "contradiction_scc": [
+      {
+        "negated": false,
+        "step": 0,
+        "var": "a"
+      },
+      {
+        "negated": true,
+        "step": 0,
+        "var": "a"
+      },
+      {
+        "negated": false,
+        "step": 1,
+        "var": "a"
+      },
+      {
+        "negated": true,
+        "step": 1,
+        "var": "a"
+      },
+      {
+        "negated": false,
+        "step": 0,
+        "var": "b"
+      },
+      {
+        "negated": true,
+        "step": 0,
+        "var": "b"
+      },
+      {
+        "negated": false,
+        "step": 1,
+        "var": "b"
+      },
+      {
+        "negated": true,
+        "step": 1,
+        "var": "b"
+      }
+    ],
+    "contradiction_step": 0,
+    "contradiction_var": "a",
+    "horizon": 1,
+    "n": 2,
+    "name": "alternating_pair_2_h1_unsat",
+    "propositions": [
+      "a",
+      "b"
+    ],
+    "sat": false,
+    "sat_certificate": null,
+    "semantics": {
+      "horizon_steps_inclusive": true,
+      "implication_direction": "ante_implies_cons",
+      "stepless_quantification": "forall_steps_0_to_horizon"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "temporal_clause_logic",
+    "true_count": null,
+    "twin_path": null,
+    "uniqueness_by": null,
+    "unsat_certificate": {
+      "proof": "variable 'a' at step 0 and its negation are in the same SCC",
+      "scc": [
+        {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        {
+          "negated": true,
+          "step": 0,
+          "var": "a"
+        },
+        {
+          "negated": false,
+          "step": 1,
+          "var": "a"
+        },
+        {
+          "negated": true,
+          "step": 1,
+          "var": "a"
+        },
+        {
+          "negated": false,
+          "step": 0,
+          "var": "b"
+        },
+        {
+          "negated": true,
+          "step": 0,
+          "var": "b"
+        },
+        {
+          "negated": false,
+          "step": 1,
+          "var": "b"
+        },
+        {
+          "negated": true,
+          "step": 1,
+          "var": "b"
+        }
+      ],
+      "step": 0,
+      "type": "contradiction",
+      "var": "a"
+    },
+    "unsat_reason": "contradiction"
+  },
+  {
+    "Model": {
+      "a": [
+        false,
+        true
+      ],
+      "b": [
+        true,
+        false
+      ],
+      "c": [
+        true,
+        true
+      ],
+      "d": [
+        false,
+        false
+      ]
+    },
+    "clauses": [
+      {
+        "lit": {
+          "negated": true,
+          "step": 0,
+          "var": "d"
+        },
+        "type": "assertion"
+      },
+      {
+        "literals": [
+          {
+            "negated": false,
+            "step": 0,
+            "var": "d"
+          },
+          {
+            "negated": false,
+            "step": 0,
+            "var": "b"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 0,
+          "var": "b"
+        },
+        "cons": {
+          "negated": false,
+          "step": 0,
+          "var": "c"
+        },
+        "type": "implication"
+      },
+      {
+        "literals": [
+          {
+            "negated": true,
+            "step": 0,
+            "var": "c"
+          },
+          {
+            "negated": true,
+            "step": 0,
+            "var": "a"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": true,
+          "step": 0,
+          "var": "a"
+        },
+        "cons": {
+          "negated": false,
+          "step": 1,
+          "var": "a"
+        },
+        "type": "implication"
+      },
+      {
+        "literals": [
+          {
+            "negated": true,
+            "step": 1,
+            "var": "a"
+          },
+          {
+            "negated": true,
+            "step": 1,
+            "var": "b"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": true,
+          "step": 1,
+          "var": "b"
+        },
+        "cons": {
+          "negated": false,
+          "step": 1,
+          "var": "c"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 1,
+          "var": "c"
+        },
+        "cons": {
+          "negated": true,
+          "step": 1,
+          "var": "d"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 1,
+          "var": "d"
+        },
+        "cons": {
+          "negated": false,
+          "step": 0,
+          "var": "d"
+        },
+        "type": "implication"
+      }
+    ],
+    "contradiction_scc": null,
+    "contradiction_step": null,
+    "contradiction_var": null,
+    "horizon": 1,
+    "n": 4,
+    "name": "parallel_gate_4_h1_sat",
+    "propositions": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "sat": true,
+    "sat_certificate": {
+      "assignment": {
+        "a": [
+          false,
+          true
+        ],
+        "b": [
+          true,
+          false
+        ],
+        "c": [
+          true,
+          true
+        ],
+        "d": [
+          false,
+          false
+        ]
+      },
+      "type": "truth_assignment"
+    },
+    "semantics": {
+      "horizon_steps_inclusive": true,
+      "implication_direction": "ante_implies_cons",
+      "stepless_quantification": "forall_steps_0_to_horizon"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "temporal_clause_logic",
+    "true_count": 4,
+    "twin_path": null,
+    "uniqueness_by": "generator_admission",
+    "unsat_certificate": null,
+    "unsat_reason": null
+  },
+  {
+    "Model": null,
+    "clauses": [
+      {
+        "lit": {
+          "negated": true,
+          "step": 0,
+          "var": "d"
+        },
+        "type": "assertion"
+      },
+      {
+        "literals": [
+          {
+            "negated": false,
+            "step": 0,
+            "var": "d"
+          },
+          {
+            "negated": false,
+            "step": 0,
+            "var": "b"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 0,
+          "var": "b"
+        },
+        "cons": {
+          "negated": false,
+          "step": 0,
+          "var": "c"
+        },
+        "type": "implication"
+      },
+      {
+        "literals": [
+          {
+            "negated": true,
+            "step": 0,
+            "var": "c"
+          },
+          {
+            "negated": true,
+            "step": 0,
+            "var": "a"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": true,
+          "step": 0,
+          "var": "a"
+        },
+        "cons": {
+          "negated": false,
+          "step": 1,
+          "var": "a"
+        },
+        "type": "implication"
+      },
+      {
+        "literals": [
+          {
+            "negated": true,
+            "step": 1,
+            "var": "a"
+          },
+          {
+            "negated": true,
+            "step": 1,
+            "var": "b"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": true,
+          "step": 1,
+          "var": "b"
+        },
+        "cons": {
+          "negated": false,
+          "step": 1,
+          "var": "c"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 1,
+          "var": "c"
+        },
+        "cons": {
+          "negated": true,
+          "step": 1,
+          "var": "d"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 1,
+          "var": "d"
+        },
+        "cons": {
+          "negated": false,
+          "step": 0,
+          "var": "d"
+        },
+        "type": "implication"
+      },
+      {
+        "lit": {
+          "negated": true,
+          "step": 1,
+          "var": "a"
+        },
+        "type": "assertion"
+      }
+    ],
+    "contradiction_scc": [
+      {
+        "negated": false,
+        "step": 0,
+        "var": "a"
+      },
+      {
+        "negated": true,
+        "step": 0,
+        "var": "a"
+      },
+      {
+        "negated": false,
+        "step": 1,
+        "var": "a"
+      },
+      {
+        "negated": true,
+        "step": 1,
+        "var": "a"
+      },
+      {
+        "negated": false,
+        "step": 0,
+        "var": "b"
+      },
+      {
+        "negated": true,
+        "step": 0,
+        "var": "b"
+      },
+      {
+        "negated": false,
+        "step": 0,
+        "var": "c"
+      },
+      {
+        "negated": true,
+        "step": 0,
+        "var": "c"
+      },
+      {
+        "negated": false,
+        "step": 0,
+        "var": "d"
+      },
+      {
+        "negated": true,
+        "step": 0,
+        "var": "d"
+      }
+    ],
+    "contradiction_step": 0,
+    "contradiction_var": "a",
+    "horizon": 1,
+    "n": 4,
+    "name": "parallel_gate_4_h1_unsat",
+    "propositions": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "sat": false,
+    "sat_certificate": null,
+    "semantics": {
+      "horizon_steps_inclusive": true,
+      "implication_direction": "ante_implies_cons",
+      "stepless_quantification": "forall_steps_0_to_horizon"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "temporal_clause_logic",
+    "true_count": null,
+    "twin_path": null,
+    "uniqueness_by": null,
+    "unsat_certificate": {
+      "proof": "variable 'a' at step 0 and its negation are in the same SCC",
+      "scc": [
+        {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        {
+          "negated": true,
+          "step": 0,
+          "var": "a"
+        },
+        {
+          "negated": false,
+          "step": 1,
+          "var": "a"
+        },
+        {
+          "negated": true,
+          "step": 1,
+          "var": "a"
+        },
+        {
+          "negated": false,
+          "step": 0,
+          "var": "b"
+        },
+        {
+          "negated": true,
+          "step": 0,
+          "var": "b"
+        },
+        {
+          "negated": false,
+          "step": 0,
+          "var": "c"
+        },
+        {
+          "negated": true,
+          "step": 0,
+          "var": "c"
+        },
+        {
+          "negated": false,
+          "step": 0,
+          "var": "d"
+        },
+        {
+          "negated": true,
+          "step": 0,
+          "var": "d"
+        }
+      ],
+      "step": 0,
+      "type": "contradiction",
+      "var": "a"
+    },
+    "unsat_reason": "contradiction"
+  },
+  {
+    "Model": {
+      "a": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "b": [
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    "clauses": [
+      {
+        "lit": {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        "type": "assertion"
+      },
+      {
+        "literals": [
+          {
+            "negated": false,
+            "var": "a"
+          },
+          {
+            "negated": false,
+            "var": "b"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "var": "a"
+        },
+        "cons": {
+          "negated": true,
+          "var": "b"
+        },
+        "type": "implication"
+      },
+      {
+        "literals": [
+          {
+            "negated": true,
+            "step": 0,
+            "var": "a"
+          },
+          {
+            "negated": true,
+            "step": 1,
+            "var": "a"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "literals": [
+          {
+            "negated": false,
+            "step": 1,
+            "var": "a"
+          },
+          {
+            "negated": false,
+            "step": 2,
+            "var": "a"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 2,
+          "var": "a"
+        },
+        "cons": {
+          "negated": true,
+          "step": 3,
+          "var": "a"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 3,
+          "var": "a"
+        },
+        "cons": {
+          "negated": true,
+          "step": 0,
+          "var": "a"
+        },
+        "type": "implication"
+      }
+    ],
+    "contradiction_scc": null,
+    "contradiction_step": null,
+    "contradiction_var": null,
+    "horizon": 3,
+    "n": 2,
+    "name": "oscillating_pair_2_h3_sat",
+    "propositions": [
+      "a",
+      "b"
+    ],
+    "sat": true,
+    "sat_certificate": {
+      "assignment": {
+        "a": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "b": [
+          false,
+          true,
+          false,
+          true
+        ]
+      },
+      "type": "truth_assignment"
+    },
+    "semantics": {
+      "horizon_steps_inclusive": true,
+      "implication_direction": "ante_implies_cons",
+      "stepless_quantification": "forall_steps_0_to_horizon"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "temporal_clause_logic",
+    "true_count": 4,
+    "twin_path": null,
+    "uniqueness_by": "generator_admission",
+    "unsat_certificate": null,
+    "unsat_reason": null
+  },
+  {
+    "Model": null,
+    "clauses": [
+      {
+        "lit": {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        "type": "assertion"
+      },
+      {
+        "literals": [
+          {
+            "negated": false,
+            "var": "a"
+          },
+          {
+            "negated": false,
+            "var": "b"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "var": "a"
+        },
+        "cons": {
+          "negated": true,
+          "var": "b"
+        },
+        "type": "implication"
+      },
+      {
+        "literals": [
+          {
+            "negated": true,
+            "step": 0,
+            "var": "a"
+          },
+          {
+            "negated": true,
+            "step": 1,
+            "var": "a"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "literals": [
+          {
+            "negated": false,
+            "step": 1,
+            "var": "a"
+          },
+          {
+            "negated": false,
+            "step": 2,
+            "var": "a"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 2,
+          "var": "a"
+        },
+        "cons": {
+          "negated": true,
+          "step": 3,
+          "var": "a"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 3,
+          "var": "a"
+        },
+        "cons": {
+          "negated": true,
+          "step": 0,
+          "var": "a"
+        },
+        "type": "implication"
+      },
+      {
+        "lit": {
+          "negated": false,
+          "step": 3,
+          "var": "a"
+        },
+        "type": "assertion"
+      }
+    ],
+    "contradiction_scc": [
+      {
+        "negated": false,
+        "step": 0,
+        "var": "a"
+      },
+      {
+        "negated": true,
+        "step": 0,
+        "var": "a"
+      },
+      {
+        "negated": false,
+        "step": 1,
+        "var": "a"
+      },
+      {
+        "negated": true,
+        "step": 1,
+        "var": "a"
+      },
+      {
+        "negated": false,
+        "step": 2,
+        "var": "a"
+      },
+      {
+        "negated": true,
+        "step": 2,
+        "var": "a"
+      },
+      {
+        "negated": false,
+        "step": 3,
+        "var": "a"
+      },
+      {
+        "negated": true,
+        "step": 3,
+        "var": "a"
+      },
+      {
+        "negated": false,
+        "step": 0,
+        "var": "b"
+      },
+      {
+        "negated": true,
+        "step": 0,
+        "var": "b"
+      },
+      {
+        "negated": false,
+        "step": 1,
+        "var": "b"
+      },
+      {
+        "negated": true,
+        "step": 1,
+        "var": "b"
+      },
+      {
+        "negated": false,
+        "step": 2,
+        "var": "b"
+      },
+      {
+        "negated": true,
+        "step": 2,
+        "var": "b"
+      },
+      {
+        "negated": false,
+        "step": 3,
+        "var": "b"
+      },
+      {
+        "negated": true,
+        "step": 3,
+        "var": "b"
+      }
+    ],
+    "contradiction_step": 0,
+    "contradiction_var": "a",
+    "horizon": 3,
+    "n": 2,
+    "name": "oscillating_pair_2_h3_unsat",
+    "propositions": [
+      "a",
+      "b"
+    ],
+    "sat": false,
+    "sat_certificate": null,
+    "semantics": {
+      "horizon_steps_inclusive": true,
+      "implication_direction": "ante_implies_cons",
+      "stepless_quantification": "forall_steps_0_to_horizon"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "temporal_clause_logic",
+    "true_count": null,
+    "twin_path": null,
+    "uniqueness_by": null,
+    "unsat_certificate": {
+      "proof": "variable 'a' at step 0 and its negation are in the same SCC",
+      "scc": [
+        {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        {
+          "negated": true,
+          "step": 0,
+          "var": "a"
+        },
+        {
+          "negated": false,
+          "step": 1,
+          "var": "a"
+        },
+        {
+          "negated": true,
+          "step": 1,
+          "var": "a"
+        },
+        {
+          "negated": false,
+          "step": 2,
+          "var": "a"
+        },
+        {
+          "negated": true,
+          "step": 2,
+          "var": "a"
+        },
+        {
+          "negated": false,
+          "step": 3,
+          "var": "a"
+        },
+        {
+          "negated": true,
+          "step": 3,
+          "var": "a"
+        },
+        {
+          "negated": false,
+          "step": 0,
+          "var": "b"
+        },
+        {
+          "negated": true,
+          "step": 0,
+          "var": "b"
+        },
+        {
+          "negated": false,
+          "step": 1,
+          "var": "b"
+        },
+        {
+          "negated": true,
+          "step": 1,
+          "var": "b"
+        },
+        {
+          "negated": false,
+          "step": 2,
+          "var": "b"
+        },
+        {
+          "negated": true,
+          "step": 2,
+          "var": "b"
+        },
+        {
+          "negated": false,
+          "step": 3,
+          "var": "b"
+        },
+        {
+          "negated": true,
+          "step": 3,
+          "var": "b"
+        }
+      ],
+      "step": 0,
+      "type": "contradiction",
+      "var": "a"
+    },
+    "unsat_reason": "contradiction"
+  },
+  {
+    "Model": {
+      "a": [
+        true,
+        false,
+        false,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        false,
+        false
+      ],
+      "c": [
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    "clauses": [
+      {
+        "lit": {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        "type": "assertion"
+      },
+      {
+        "literals": [
+          {
+            "negated": true,
+            "step": 0,
+            "var": "a"
+          },
+          {
+            "negated": true,
+            "step": 0,
+            "var": "b"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": true,
+          "step": 0,
+          "var": "b"
+        },
+        "cons": {
+          "negated": true,
+          "step": 0,
+          "var": "c"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        "cons": {
+          "negated": false,
+          "step": 1,
+          "var": "b"
+        },
+        "type": "implication"
+      },
+      {
+        "literals": [
+          {
+            "negated": true,
+            "step": 1,
+            "var": "b"
+          },
+          {
+            "negated": true,
+            "step": 1,
+            "var": "a"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": true,
+          "step": 1,
+          "var": "a"
+        },
+        "cons": {
+          "negated": true,
+          "step": 1,
+          "var": "c"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 1,
+          "var": "b"
+        },
+        "cons": {
+          "negated": false,
+          "step": 2,
+          "var": "c"
+        },
+        "type": "implication"
+      },
+      {
+        "literals": [
+          {
+            "negated": true,
+            "step": 2,
+            "var": "c"
+          },
+          {
+            "negated": true,
+            "step": 2,
+            "var": "b"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": true,
+          "step": 2,
+          "var": "b"
+        },
+        "cons": {
+          "negated": true,
+          "step": 2,
+          "var": "a"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 2,
+          "var": "c"
+        },
+        "cons": {
+          "negated": false,
+          "step": 3,
+          "var": "a"
+        },
+        "type": "implication"
+      },
+      {
+        "literals": [
+          {
+            "negated": true,
+            "step": 3,
+            "var": "a"
+          },
+          {
+            "negated": true,
+            "step": 3,
+            "var": "c"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": true,
+          "step": 3,
+          "var": "c"
+        },
+        "cons": {
+          "negated": true,
+          "step": 3,
+          "var": "b"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 3,
+          "var": "a"
+        },
+        "cons": {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        "type": "implication"
+      }
+    ],
+    "contradiction_scc": null,
+    "contradiction_step": null,
+    "contradiction_var": null,
+    "horizon": 3,
+    "n": 3,
+    "name": "cyclic_shift_3_h3_sat",
+    "propositions": [
+      "a",
+      "b",
+      "c"
+    ],
+    "sat": true,
+    "sat_certificate": {
+      "assignment": {
+        "a": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "b": [
+          false,
+          true,
+          false,
+          false
+        ],
+        "c": [
+          false,
+          false,
+          true,
+          false
+        ]
+      },
+      "type": "truth_assignment"
+    },
+    "semantics": {
+      "horizon_steps_inclusive": true,
+      "implication_direction": "ante_implies_cons",
+      "stepless_quantification": "forall_steps_0_to_horizon"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "temporal_clause_logic",
+    "true_count": 4,
+    "twin_path": null,
+    "uniqueness_by": "generator_admission",
+    "unsat_certificate": null,
+    "unsat_reason": null
+  },
+  {
+    "Model": null,
+    "clauses": [
+      {
+        "lit": {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        "type": "assertion"
+      },
+      {
+        "literals": [
+          {
+            "negated": true,
+            "step": 0,
+            "var": "a"
+          },
+          {
+            "negated": true,
+            "step": 0,
+            "var": "b"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": true,
+          "step": 0,
+          "var": "b"
+        },
+        "cons": {
+          "negated": true,
+          "step": 0,
+          "var": "c"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        "cons": {
+          "negated": false,
+          "step": 1,
+          "var": "b"
+        },
+        "type": "implication"
+      },
+      {
+        "literals": [
+          {
+            "negated": true,
+            "step": 1,
+            "var": "b"
+          },
+          {
+            "negated": true,
+            "step": 1,
+            "var": "a"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": true,
+          "step": 1,
+          "var": "a"
+        },
+        "cons": {
+          "negated": true,
+          "step": 1,
+          "var": "c"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 1,
+          "var": "b"
+        },
+        "cons": {
+          "negated": false,
+          "step": 2,
+          "var": "c"
+        },
+        "type": "implication"
+      },
+      {
+        "literals": [
+          {
+            "negated": true,
+            "step": 2,
+            "var": "c"
+          },
+          {
+            "negated": true,
+            "step": 2,
+            "var": "b"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": true,
+          "step": 2,
+          "var": "b"
+        },
+        "cons": {
+          "negated": true,
+          "step": 2,
+          "var": "a"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 2,
+          "var": "c"
+        },
+        "cons": {
+          "negated": false,
+          "step": 3,
+          "var": "a"
+        },
+        "type": "implication"
+      },
+      {
+        "literals": [
+          {
+            "negated": true,
+            "step": 3,
+            "var": "a"
+          },
+          {
+            "negated": true,
+            "step": 3,
+            "var": "c"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": true,
+          "step": 3,
+          "var": "c"
+        },
+        "cons": {
+          "negated": true,
+          "step": 3,
+          "var": "b"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 3,
+          "var": "a"
+        },
+        "cons": {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        "type": "implication"
+      },
+      {
+        "lit": {
+          "negated": true,
+          "step": 3,
+          "var": "a"
+        },
+        "type": "assertion"
+      }
+    ],
+    "contradiction_scc": [
+      {
+        "negated": false,
+        "step": 0,
+        "var": "a"
+      },
+      {
+        "negated": true,
+        "step": 0,
+        "var": "a"
+      },
+      {
+        "negated": false,
+        "step": 3,
+        "var": "a"
+      },
+      {
+        "negated": true,
+        "step": 3,
+        "var": "a"
+      },
+      {
+        "negated": false,
+        "step": 1,
+        "var": "b"
+      },
+      {
+        "negated": true,
+        "step": 1,
+        "var": "b"
+      },
+      {
+        "negated": false,
+        "step": 2,
+        "var": "c"
+      },
+      {
+        "negated": true,
+        "step": 2,
+        "var": "c"
+      }
+    ],
+    "contradiction_step": 0,
+    "contradiction_var": "a",
+    "horizon": 3,
+    "n": 3,
+    "name": "cyclic_shift_3_h3_unsat",
+    "propositions": [
+      "a",
+      "b",
+      "c"
+    ],
+    "sat": false,
+    "sat_certificate": null,
+    "semantics": {
+      "horizon_steps_inclusive": true,
+      "implication_direction": "ante_implies_cons",
+      "stepless_quantification": "forall_steps_0_to_horizon"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "temporal_clause_logic",
+    "true_count": null,
+    "twin_path": null,
+    "uniqueness_by": null,
+    "unsat_certificate": {
+      "proof": "variable 'a' at step 0 and its negation are in the same SCC",
+      "scc": [
+        {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        {
+          "negated": true,
+          "step": 0,
+          "var": "a"
+        },
+        {
+          "negated": false,
+          "step": 3,
+          "var": "a"
+        },
+        {
+          "negated": true,
+          "step": 3,
+          "var": "a"
+        },
+        {
+          "negated": false,
+          "step": 1,
+          "var": "b"
+        },
+        {
+          "negated": true,
+          "step": 1,
+          "var": "b"
+        },
+        {
+          "negated": false,
+          "step": 2,
+          "var": "c"
+        },
+        {
+          "negated": true,
+          "step": 2,
+          "var": "c"
+        }
+      ],
+      "step": 0,
+      "type": "contradiction",
+      "var": "a"
+    },
+    "unsat_reason": "contradiction"
+  },
+  {
+    "Model": {
+      "a": [
+        false,
+        true,
+        true
+      ],
+      "b": [
+        true,
+        false,
+        false
+      ],
+      "c": [
+        true,
+        true,
+        false
+      ],
+      "d": [
+        false,
+        true,
+        true
+      ]
+    },
+    "clauses": [
+      {
+        "lit": {
+          "negated": true,
+          "step": 0,
+          "var": "a"
+        },
+        "type": "assertion"
+      },
+      {
+        "literals": [
+          {
+            "negated": false,
+            "var": "a"
+          },
+          {
+            "negated": false,
+            "var": "b"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "var": "a"
+        },
+        "cons": {
+          "negated": false,
+          "var": "d"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 0,
+          "var": "b"
+        },
+        "cons": {
+          "negated": false,
+          "step": 0,
+          "var": "c"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 0,
+          "var": "c"
+        },
+        "cons": {
+          "negated": true,
+          "step": 0,
+          "var": "d"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": true,
+          "step": 0,
+          "var": "d"
+        },
+        "cons": {
+          "negated": false,
+          "step": 1,
+          "var": "a"
+        },
+        "type": "implication"
+      },
+      {
+        "literals": [
+          {
+            "negated": true,
+            "step": 1,
+            "var": "a"
+          },
+          {
+            "negated": true,
+            "step": 1,
+            "var": "b"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": true,
+          "step": 1,
+          "var": "b"
+        },
+        "cons": {
+          "negated": false,
+          "step": 1,
+          "var": "c"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 1,
+          "var": "c"
+        },
+        "cons": {
+          "negated": false,
+          "step": 2,
+          "var": "a"
+        },
+        "type": "implication"
+      },
+      {
+        "literals": [
+          {
+            "negated": true,
+            "step": 2,
+            "var": "a"
+          },
+          {
+            "negated": true,
+            "step": 2,
+            "var": "b"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": true,
+          "step": 2,
+          "var": "b"
+        },
+        "cons": {
+          "negated": true,
+          "step": 2,
+          "var": "c"
+        },
+        "type": "implication"
+      }
+    ],
+    "contradiction_scc": null,
+    "contradiction_step": null,
+    "contradiction_var": null,
+    "horizon": 2,
+    "n": 4,
+    "name": "stepless_cascade_4_h2_sat",
+    "propositions": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "sat": true,
+    "sat_certificate": {
+      "assignment": {
+        "a": [
+          false,
+          true,
+          true
+        ],
+        "b": [
+          true,
+          false,
+          false
+        ],
+        "c": [
+          true,
+          true,
+          false
+        ],
+        "d": [
+          false,
+          true,
+          true
+        ]
+      },
+      "type": "truth_assignment"
+    },
+    "semantics": {
+      "horizon_steps_inclusive": true,
+      "implication_direction": "ante_implies_cons",
+      "stepless_quantification": "forall_steps_0_to_horizon"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "temporal_clause_logic",
+    "true_count": 7,
+    "twin_path": null,
+    "uniqueness_by": "generator_admission",
+    "unsat_certificate": null,
+    "unsat_reason": null
+  },
+  {
+    "Model": null,
+    "clauses": [
+      {
+        "lit": {
+          "negated": true,
+          "step": 0,
+          "var": "a"
+        },
+        "type": "assertion"
+      },
+      {
+        "literals": [
+          {
+            "negated": false,
+            "var": "a"
+          },
+          {
+            "negated": false,
+            "var": "b"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "var": "a"
+        },
+        "cons": {
+          "negated": false,
+          "var": "d"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 0,
+          "var": "b"
+        },
+        "cons": {
+          "negated": false,
+          "step": 0,
+          "var": "c"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 0,
+          "var": "c"
+        },
+        "cons": {
+          "negated": true,
+          "step": 0,
+          "var": "d"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": true,
+          "step": 0,
+          "var": "d"
+        },
+        "cons": {
+          "negated": false,
+          "step": 1,
+          "var": "a"
+        },
+        "type": "implication"
+      },
+      {
+        "literals": [
+          {
+            "negated": true,
+            "step": 1,
+            "var": "a"
+          },
+          {
+            "negated": true,
+            "step": 1,
+            "var": "b"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": true,
+          "step": 1,
+          "var": "b"
+        },
+        "cons": {
+          "negated": false,
+          "step": 1,
+          "var": "c"
+        },
+        "type": "implication"
+      },
+      {
+        "ante": {
+          "negated": false,
+          "step": 1,
+          "var": "c"
+        },
+        "cons": {
+          "negated": false,
+          "step": 2,
+          "var": "a"
+        },
+        "type": "implication"
+      },
+      {
+        "literals": [
+          {
+            "negated": true,
+            "step": 2,
+            "var": "a"
+          },
+          {
+            "negated": true,
+            "step": 2,
+            "var": "b"
+          }
+        ],
+        "type": "disjunction"
+      },
+      {
+        "ante": {
+          "negated": true,
+          "step": 2,
+          "var": "b"
+        },
+        "cons": {
+          "negated": true,
+          "step": 2,
+          "var": "c"
+        },
+        "type": "implication"
+      },
+      {
+        "lit": {
+          "negated": true,
+          "step": 2,
+          "var": "a"
+        },
+        "type": "assertion"
+      }
+    ],
+    "contradiction_scc": [
+      {
+        "negated": false,
+        "step": 0,
+        "var": "a"
+      },
+      {
+        "negated": true,
+        "step": 0,
+        "var": "a"
+      },
+      {
+        "negated": false,
+        "step": 1,
+        "var": "a"
+      },
+      {
+        "negated": true,
+        "step": 1,
+        "var": "a"
+      },
+      {
+        "negated": false,
+        "step": 2,
+        "var": "a"
+      },
+      {
+        "negated": true,
+        "step": 2,
+        "var": "a"
+      },
+      {
+        "negated": false,
+        "step": 0,
+        "var": "b"
+      },
+      {
+        "negated": true,
+        "step": 0,
+        "var": "b"
+      },
+      {
+        "negated": false,
+        "step": 1,
+        "var": "b"
+      },
+      {
+        "negated": true,
+        "step": 1,
+        "var": "b"
+      },
+      {
+        "negated": false,
+        "step": 2,
+        "var": "b"
+      },
+      {
+        "negated": true,
+        "step": 2,
+        "var": "b"
+      },
+      {
+        "negated": false,
+        "step": 0,
+        "var": "c"
+      },
+      {
+        "negated": true,
+        "step": 0,
+        "var": "c"
+      },
+      {
+        "negated": false,
+        "step": 1,
+        "var": "c"
+      },
+      {
+        "negated": true,
+        "step": 1,
+        "var": "c"
+      },
+      {
+        "negated": false,
+        "step": 0,
+        "var": "d"
+      },
+      {
+        "negated": true,
+        "step": 0,
+        "var": "d"
+      }
+    ],
+    "contradiction_step": 0,
+    "contradiction_var": "a",
+    "horizon": 2,
+    "n": 4,
+    "name": "stepless_cascade_4_h2_unsat",
+    "propositions": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "sat": false,
+    "sat_certificate": null,
+    "semantics": {
+      "horizon_steps_inclusive": true,
+      "implication_direction": "ante_implies_cons",
+      "stepless_quantification": "forall_steps_0_to_horizon"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "temporal_clause_logic",
+    "true_count": null,
+    "twin_path": null,
+    "uniqueness_by": null,
+    "unsat_certificate": {
+      "proof": "variable 'a' at step 0 and its negation are in the same SCC",
+      "scc": [
+        {
+          "negated": false,
+          "step": 0,
+          "var": "a"
+        },
+        {
+          "negated": true,
+          "step": 0,
+          "var": "a"
+        },
+        {
+          "negated": false,
+          "step": 1,
+          "var": "a"
+        },
+        {
+          "negated": true,
+          "step": 1,
+          "var": "a"
+        },
+        {
+          "negated": false,
+          "step": 2,
+          "var": "a"
+        },
+        {
+          "negated": true,
+          "step": 2,
+          "var": "a"
+        },
+        {
+          "negated": false,
+          "step": 0,
+          "var": "b"
+        },
+        {
+          "negated": true,
+          "step": 0,
+          "var": "b"
+        },
+        {
+          "negated": false,
+          "step": 1,
+          "var": "b"
+        },
+        {
+          "negated": true,
+          "step": 1,
+          "var": "b"
+        },
+        {
+          "negated": false,
+          "step": 2,
+          "var": "b"
+        },
+        {
+          "negated": true,
+          "step": 2,
+          "var": "b"
+        },
+        {
+          "negated": false,
+          "step": 0,
+          "var": "c"
+        },
+        {
+          "negated": true,
+          "step": 0,
+          "var": "c"
+        },
+        {
+          "negated": false,
+          "step": 1,
+          "var": "c"
+        },
+        {
+          "negated": true,
+          "step": 1,
+          "var": "c"
+        },
+        {
+          "negated": false,
+          "step": 0,
+          "var": "d"
+        },
+        {
+          "negated": true,
+          "step": 0,
+          "var": "d"
+        }
+      ],
+      "step": 0,
+      "type": "contradiction",
+      "var": "a"
+    },
+    "unsat_reason": "contradiction"
+  }
+]

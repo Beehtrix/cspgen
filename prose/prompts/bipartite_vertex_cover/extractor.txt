@@ -1,0 +1,21 @@
+Extract a structured bipartite vertex cover specification from the prose description below.
+
+Constraints may be established across non-adjacent paragraphs. An entity or condition introduced in early paragraphs may only have its formal restriction revealed in later paragraphs. Synthesize all clues across the entire text before emitting fields.
+
+Return ONLY a valid JSON object matching this schema exactly:
+{
+  "theory": "bipartite_vertex_cover",
+  "vertices": ["<vertex_name_1>", "<vertex_name_2>", ...],
+  "edges": [["<vertex_u>", "<vertex_v>"], ...],
+  "k": <int>
+}
+
+Rules:
+- "vertices" must list every distinct vertex mentioned, using the exact names from the prose.
+- "edges" must list every undirected connection as a [u, v] pair of distinct vertices, with no duplicate undirected pairs and no self-loops.
+- If the prose states there are no connections between any of the vertices, emit an empty list [] for "edges".
+- "k" must be the non-negative integer (k >= 0) inclusive cover budget, indicating at most k vertices may be chosen so every link has at least one chosen endpoint.
+- Include only "theory", "vertices", "edges", and "k" -- no other fields.
+
+Prose:
+{prose}

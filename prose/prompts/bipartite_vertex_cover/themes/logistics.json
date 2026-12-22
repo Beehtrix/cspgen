@@ -1,0 +1,28 @@
+{
+  "entity_names": [
+    "NorthPier",
+    "SouthQuay",
+    "EastWharf",
+    "WestSlip",
+    "InnerBasin",
+    "OuterJetty",
+    "CenterLock",
+    "TidalGate",
+    "DryDock",
+    "CoalLanding",
+    "GrainSilo",
+    "TimberYard",
+    "CustomHouse",
+    "PilotStation",
+    "SignalTower",
+    "AnchorPoint",
+    "ChannelBuoy",
+    "BreakwaterTip",
+    "DredgeReach",
+    "TurnBasin",
+    "BargeHaven",
+    "FuelDepo",
+    "CraneGantry",
+    "CoastPoint"
+  ]
+}

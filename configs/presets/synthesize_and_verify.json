@@ -1,0 +1,14 @@
+{
+  "name": "synthesize-and-verify",
+  "description": "Synthesize one puzzle then immediately cross-verify it against all three solvers. Edit synthesize args to target a different (tau, n, tier). $PREV_OUTPUT passes the exact output path from synthesize to verify — do not replace it with a glob.",
+  "steps": [
+    {
+      "stage": "synthesize",
+      "args": {"tau": 2, "n": 9, "lmin": "11,15", "npaths": "1,6", "tighten": true}
+    },
+    {
+      "stage": "verify",
+      "args": {"files": "$PREV_OUTPUT"}
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "entity_names": [
+    "TeakParcel",
+    "BronzeLot",
+    "GraniteSet",
+    "PotashLoad",
+    "ResinBatch",
+    "CoffeeLot",
+    "CocoaLoad",
+    "QuartzSet",
+    "GraphiteBatch",
+    "PumiceLot",
+    "FeldsparLoad",
+    "BasaltSet",
+    "NickelBatch",
+    "CobaltLot",
+    "GypsumLoad",
+    "ChalkSet",
+    "AmberBatch",
+    "OchreLot",
+    "SulfurLoad",
+    "BoraxSet",
+    "KaolinBatch",
+    "MicaLot",
+    "TalcLoad",
+    "AlumSet"
+  ]
+}

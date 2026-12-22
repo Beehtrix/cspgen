@@ -1,0 +1,174 @@
+{
+  "format": "macro_dag",
+  "sat": false,
+  "twin_path": "linear_t32_t11_sat.json",
+  "edges": [
+    {
+      "from": "u1:T3.2.True_count",
+      "to": "u2:T1.1.k",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "POPULATION_CAPACITY"
+    }
+  ],
+  "unit_specs": {
+    "u2:T1.1": {
+      "theory": "bipartite_vertex_cover",
+      "vertices": [
+        "v1",
+        "v5",
+        "v0",
+        "v4",
+        "v3",
+        "v2"
+      ],
+      "edges": [
+        [
+          "v0",
+          "v3"
+        ],
+        [
+          "v1",
+          "v4"
+        ],
+        [
+          "v2",
+          "v5"
+        ]
+      ],
+      "k": 2
+    },
+    "u1:T3.2": {
+      "theory": "temporal_clause_logic",
+      "propositions": [
+        "prop_0",
+        "prop_1"
+      ],
+      "horizon": 1,
+      "clauses": [
+        {
+          "type": "assertion",
+          "lit": {
+            "var": "prop_0",
+            "negated": false,
+            "step": 0
+          }
+        },
+        {
+          "type": "disjunction",
+          "literals": [
+            {
+              "var": "prop_0",
+              "negated": true,
+              "step": 0
+            },
+            {
+              "var": "prop_1",
+              "negated": false,
+              "step": 0
+            }
+          ]
+        },
+        {
+          "type": "implication",
+          "ante": {
+            "var": "prop_1",
+            "negated": false,
+            "step": 0
+          },
+          "cons": {
+            "var": "prop_0",
+            "negated": true,
+            "step": 1
+          }
+        },
+        {
+          "type": "implication",
+          "ante": {
+            "var": "prop_0",
+            "negated": false,
+            "step": 0
+          },
+          "cons": {
+            "var": "prop_1",
+            "negated": true,
+            "step": 1
+          }
+        }
+      ]
+    }
+  },
+  "formal_records": {
+    "u1:T3.2": {
+      "Model": {
+        "prop_0": [
+          true,
+          false
+        ],
+        "prop_1": [
+          true,
+          false
+        ]
+      },
+      "true_count": 2,
+      "uniqueness_by": "generator_admission",
+      "contradiction_var": null,
+      "contradiction_step": null,
+      "contradiction_scc": null,
+      "unsat_reason": null,
+      "sat_certificate": {
+        "type": "truth_assignment",
+        "assignment": {
+          "prop_0": [
+            true,
+            false
+          ],
+          "prop_1": [
+            true,
+            false
+          ]
+        }
+      },
+      "unsat_certificate": null
+    },
+    "u2:T1.1": {
+      "tau": 3,
+      "Vertex_cover": null,
+      "Max_matching": [
+        [
+          "v2",
+          "v5"
+        ],
+        [
+          "v3",
+          "v0"
+        ],
+        [
+          "v4",
+          "v1"
+        ]
+      ],
+      "sat_certificate": null,
+      "unsat_certificate": {
+        "type": "matching",
+        "matching": [
+          [
+            "v2",
+            "v5"
+          ],
+          [
+            "v3",
+            "v0"
+          ],
+          [
+            "v4",
+            "v1"
+          ]
+        ],
+        "tau": 3,
+        "proof": "Koenig's theorem: min vertex cover size equals max matching size tau=3 > k=2",
+        "argument": "The 3 edges in the maximum matching form a Koenig certificate: no vertex cover of size < 3 can cover all matching edges since they are vertex-disjoint."
+      }
+    }
+  }
+}

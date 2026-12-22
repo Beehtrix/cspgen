@@ -1,0 +1,2114 @@
+[
+  {
+    "bipartition": [
+      [
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ]
+    ],
+    "budget": 1.0,
+    "conflicts": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "cover": [
+      "b"
+    ],
+    "cut_partition": null,
+    "cut_weight": 1.0,
+    "entities": [
+      "a",
+      "b",
+      "c"
+    ],
+    "flow_dict": {
+      "a": {},
+      "b": {
+        "a": 1.0,
+        "c": 0.0
+      },
+      "c": {}
+    },
+    "n": 3,
+    "name": "path_3_unit_sat",
+    "sat": true,
+    "sat_certificate": {
+      "cover": [
+        "b"
+      ],
+      "cover_weight": 1.0,
+      "proof": "Min weighted cover: tau_w(G) = 1.0 <= budget = 1.0",
+      "type": "min_cover"
+    },
+    "semantics": {
+      "budget_inclusive": true,
+      "conflicts_undirected": true,
+      "cover_requirement": "at_least_one_endpoint_per_conflict"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "weighted_exclusion",
+    "twin_path": null,
+    "unsat_certificate": null,
+    "weights": {
+      "a": 1.0,
+      "b": 1.0,
+      "c": 1.0
+    }
+  },
+  {
+    "bipartition": [
+      [
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ]
+    ],
+    "budget": 0.0,
+    "conflicts": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "cover": null,
+    "cut_partition": [
+      [],
+      [
+        "a",
+        "b",
+        "c"
+      ]
+    ],
+    "cut_weight": 1.0,
+    "entities": [
+      "a",
+      "b",
+      "c"
+    ],
+    "flow_dict": {
+      "a": {},
+      "b": {
+        "a": 1.0,
+        "c": 0.0
+      },
+      "c": {}
+    },
+    "n": 3,
+    "name": "path_3_unit_unsat",
+    "sat": false,
+    "sat_certificate": null,
+    "semantics": {
+      "budget_inclusive": true,
+      "conflicts_undirected": true,
+      "cover_requirement": "at_least_one_endpoint_per_conflict"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "weighted_exclusion",
+    "twin_path": null,
+    "unsat_certificate": {
+      "argument": "The minimum weighted vertex cover has weight 1.0, which exceeds the budget 0.0. By Max-Flow Min-Cut duality on the flow network, no weighted cover of total weight <= 0.0 exists.",
+      "bipartition": [
+        [
+          "b"
+        ],
+        [
+          "a",
+          "c"
+        ]
+      ],
+      "cut_partition": [
+        [],
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ],
+      "cut_weight": 1.0,
+      "flow_dict": {
+        "a": {},
+        "b": {
+          "a": 1.0,
+          "c": 0.0
+        },
+        "c": {}
+      },
+      "proof": "Max-Flow Min-Cut: tau_w(G) = 1.0 > budget = 0.0",
+      "type": "min_cut"
+    },
+    "weights": {
+      "a": 1.0,
+      "b": 1.0,
+      "c": 1.0
+    }
+  },
+  {
+    "bipartition": [
+      [
+        "a",
+        "b",
+        "d"
+      ],
+      [
+        "c"
+      ]
+    ],
+    "budget": 1.0,
+    "conflicts": [
+      [
+        "c",
+        "a"
+      ],
+      [
+        "c",
+        "b"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "cover": [
+      "c"
+    ],
+    "cut_partition": null,
+    "cut_weight": 1.0,
+    "entities": [
+      "c",
+      "a",
+      "b",
+      "d"
+    ],
+    "flow_dict": {
+      "a": {
+        "c": 0.0
+      },
+      "b": {
+        "c": 0.0
+      },
+      "c": {},
+      "d": {
+        "c": 1.0
+      }
+    },
+    "n": 4,
+    "name": "star_k1_3_unit_sat",
+    "sat": true,
+    "sat_certificate": {
+      "cover": [
+        "c"
+      ],
+      "cover_weight": 1.0,
+      "proof": "Min weighted cover: tau_w(G) = 1.0 <= budget = 1.0",
+      "type": "min_cover"
+    },
+    "semantics": {
+      "budget_inclusive": true,
+      "conflicts_undirected": true,
+      "cover_requirement": "at_least_one_endpoint_per_conflict"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "weighted_exclusion",
+    "twin_path": null,
+    "unsat_certificate": null,
+    "weights": {
+      "a": 1.0,
+      "b": 1.0,
+      "c": 1.0,
+      "d": 1.0
+    }
+  },
+  {
+    "bipartition": [
+      [
+        "a",
+        "b",
+        "d"
+      ],
+      [
+        "c"
+      ]
+    ],
+    "budget": 0.0,
+    "conflicts": [
+      [
+        "c",
+        "a"
+      ],
+      [
+        "c",
+        "b"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "cover": null,
+    "cut_partition": [
+      [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      []
+    ],
+    "cut_weight": 1.0,
+    "entities": [
+      "c",
+      "a",
+      "b",
+      "d"
+    ],
+    "flow_dict": {
+      "a": {
+        "c": 0.0
+      },
+      "b": {
+        "c": 0.0
+      },
+      "c": {},
+      "d": {
+        "c": 1.0
+      }
+    },
+    "n": 4,
+    "name": "star_k1_3_unit_unsat",
+    "sat": false,
+    "sat_certificate": null,
+    "semantics": {
+      "budget_inclusive": true,
+      "conflicts_undirected": true,
+      "cover_requirement": "at_least_one_endpoint_per_conflict"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "weighted_exclusion",
+    "twin_path": null,
+    "unsat_certificate": {
+      "argument": "The minimum weighted vertex cover has weight 1.0, which exceeds the budget 0.0. By Max-Flow Min-Cut duality on the flow network, no weighted cover of total weight <= 0.0 exists.",
+      "bipartition": [
+        [
+          "a",
+          "b",
+          "d"
+        ],
+        [
+          "c"
+        ]
+      ],
+      "cut_partition": [
+        [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        []
+      ],
+      "cut_weight": 1.0,
+      "flow_dict": {
+        "a": {
+          "c": 0.0
+        },
+        "b": {
+          "c": 0.0
+        },
+        "c": {},
+        "d": {
+          "c": 1.0
+        }
+      },
+      "proof": "Max-Flow Min-Cut: tau_w(G) = 1.0 > budget = 0.0",
+      "type": "min_cut"
+    },
+    "weights": {
+      "a": 1.0,
+      "b": 1.0,
+      "c": 1.0,
+      "d": 1.0
+    }
+  },
+  {
+    "bipartition": [
+      [
+        "c",
+        "d"
+      ],
+      [
+        "a",
+        "b"
+      ]
+    ],
+    "budget": 2.0,
+    "conflicts": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ]
+    ],
+    "cover": [
+      "a",
+      "b"
+    ],
+    "cut_partition": null,
+    "cut_weight": 2.0,
+    "entities": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "flow_dict": {
+      "a": {},
+      "b": {},
+      "c": {
+        "a": 0.0,
+        "b": 1.0
+      },
+      "d": {
+        "a": 1.0,
+        "b": 0.0
+      }
+    },
+    "n": 4,
+    "name": "k22_unit_sat",
+    "sat": true,
+    "sat_certificate": {
+      "cover": [
+        "a",
+        "b"
+      ],
+      "cover_weight": 2.0,
+      "proof": "Min weighted cover: tau_w(G) = 2.0 <= budget = 2.0",
+      "type": "min_cover"
+    },
+    "semantics": {
+      "budget_inclusive": true,
+      "conflicts_undirected": true,
+      "cover_requirement": "at_least_one_endpoint_per_conflict"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "weighted_exclusion",
+    "twin_path": null,
+    "unsat_certificate": null,
+    "weights": {
+      "a": 1.0,
+      "b": 1.0,
+      "c": 1.0,
+      "d": 1.0
+    }
+  },
+  {
+    "bipartition": [
+      [
+        "c",
+        "d"
+      ],
+      [
+        "a",
+        "b"
+      ]
+    ],
+    "budget": 1.0,
+    "conflicts": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ]
+    ],
+    "cover": null,
+    "cut_partition": [
+      [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      []
+    ],
+    "cut_weight": 2.0,
+    "entities": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "flow_dict": {
+      "a": {},
+      "b": {},
+      "c": {
+        "a": 0.0,
+        "b": 1.0
+      },
+      "d": {
+        "a": 1.0,
+        "b": 0.0
+      }
+    },
+    "n": 4,
+    "name": "k22_unit_unsat",
+    "sat": false,
+    "sat_certificate": null,
+    "semantics": {
+      "budget_inclusive": true,
+      "conflicts_undirected": true,
+      "cover_requirement": "at_least_one_endpoint_per_conflict"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "weighted_exclusion",
+    "twin_path": null,
+    "unsat_certificate": {
+      "argument": "The minimum weighted vertex cover has weight 2.0, which exceeds the budget 1.0. By Max-Flow Min-Cut duality on the flow network, no weighted cover of total weight <= 1.0 exists.",
+      "bipartition": [
+        [
+          "c",
+          "d"
+        ],
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "cut_partition": [
+        [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        []
+      ],
+      "cut_weight": 2.0,
+      "flow_dict": {
+        "a": {},
+        "b": {},
+        "c": {
+          "a": 0.0,
+          "b": 1.0
+        },
+        "d": {
+          "a": 1.0,
+          "b": 0.0
+        }
+      },
+      "proof": "Max-Flow Min-Cut: tau_w(G) = 2.0 > budget = 1.0",
+      "type": "min_cut"
+    },
+    "weights": {
+      "a": 1.0,
+      "b": 1.0,
+      "c": 1.0,
+      "d": 1.0
+    }
+  },
+  {
+    "bipartition": [
+      [
+        "c",
+        "d"
+      ],
+      [
+        "a",
+        "b"
+      ]
+    ],
+    "budget": 2.0,
+    "conflicts": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ]
+    ],
+    "cover": [
+      "c",
+      "d"
+    ],
+    "cut_partition": null,
+    "cut_weight": 2.0,
+    "entities": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "flow_dict": {
+      "a": {},
+      "b": {},
+      "c": {
+        "a": 1.0,
+        "b": 0.0
+      },
+      "d": {
+        "a": 1.0,
+        "b": 0.0
+      }
+    },
+    "n": 4,
+    "name": "k22_weighted_sat",
+    "sat": true,
+    "sat_certificate": {
+      "cover": [
+        "c",
+        "d"
+      ],
+      "cover_weight": 2.0,
+      "proof": "Min weighted cover: tau_w(G) = 2.0 <= budget = 2.0",
+      "type": "min_cover"
+    },
+    "semantics": {
+      "budget_inclusive": true,
+      "conflicts_undirected": true,
+      "cover_requirement": "at_least_one_endpoint_per_conflict"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "weighted_exclusion",
+    "twin_path": null,
+    "unsat_certificate": null,
+    "weights": {
+      "a": 3.0,
+      "b": 3.0,
+      "c": 1.0,
+      "d": 1.0
+    }
+  },
+  {
+    "bipartition": [
+      [
+        "c",
+        "d"
+      ],
+      [
+        "a",
+        "b"
+      ]
+    ],
+    "budget": 1.0,
+    "conflicts": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ]
+    ],
+    "cover": null,
+    "cut_partition": [
+      [],
+      [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    ],
+    "cut_weight": 2.0,
+    "entities": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "flow_dict": {
+      "a": {},
+      "b": {},
+      "c": {
+        "a": 1.0,
+        "b": 0.0
+      },
+      "d": {
+        "a": 1.0,
+        "b": 0.0
+      }
+    },
+    "n": 4,
+    "name": "k22_weighted_unsat",
+    "sat": false,
+    "sat_certificate": null,
+    "semantics": {
+      "budget_inclusive": true,
+      "conflicts_undirected": true,
+      "cover_requirement": "at_least_one_endpoint_per_conflict"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "weighted_exclusion",
+    "twin_path": null,
+    "unsat_certificate": {
+      "argument": "The minimum weighted vertex cover has weight 2.0, which exceeds the budget 1.0. By Max-Flow Min-Cut duality on the flow network, no weighted cover of total weight <= 1.0 exists.",
+      "bipartition": [
+        [
+          "c",
+          "d"
+        ],
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "cut_partition": [
+        [],
+        [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      ],
+      "cut_weight": 2.0,
+      "flow_dict": {
+        "a": {},
+        "b": {},
+        "c": {
+          "a": 1.0,
+          "b": 0.0
+        },
+        "d": {
+          "a": 1.0,
+          "b": 0.0
+        }
+      },
+      "proof": "Max-Flow Min-Cut: tau_w(G) = 2.0 > budget = 1.0",
+      "type": "min_cut"
+    },
+    "weights": {
+      "a": 3.0,
+      "b": 3.0,
+      "c": 1.0,
+      "d": 1.0
+    }
+  },
+  {
+    "bipartition": [
+      [
+        "b",
+        "d"
+      ],
+      [
+        "a",
+        "c"
+      ]
+    ],
+    "budget": 2.0,
+    "conflicts": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "cover": [
+      "a",
+      "c"
+    ],
+    "cut_partition": null,
+    "cut_weight": 2.0,
+    "entities": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "flow_dict": {
+      "a": {},
+      "b": {
+        "a": 1.0
+      },
+      "c": {},
+      "d": {
+        "c": 1.0
+      }
+    },
+    "n": 4,
+    "name": "disjoint_k2_pair_unit_sat",
+    "sat": true,
+    "sat_certificate": {
+      "cover": [
+        "a",
+        "c"
+      ],
+      "cover_weight": 2.0,
+      "proof": "Min weighted cover: tau_w(G) = 2.0 <= budget = 2.0",
+      "type": "min_cover"
+    },
+    "semantics": {
+      "budget_inclusive": true,
+      "conflicts_undirected": true,
+      "cover_requirement": "at_least_one_endpoint_per_conflict"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "weighted_exclusion",
+    "twin_path": null,
+    "unsat_certificate": null,
+    "weights": {
+      "a": 1.0,
+      "b": 1.0,
+      "c": 1.0,
+      "d": 1.0
+    }
+  },
+  {
+    "bipartition": [
+      [
+        "b",
+        "d"
+      ],
+      [
+        "a",
+        "c"
+      ]
+    ],
+    "budget": 1.0,
+    "conflicts": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "cover": null,
+    "cut_partition": [
+      [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      []
+    ],
+    "cut_weight": 2.0,
+    "entities": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "flow_dict": {
+      "a": {},
+      "b": {
+        "a": 1.0
+      },
+      "c": {},
+      "d": {
+        "c": 1.0
+      }
+    },
+    "n": 4,
+    "name": "disjoint_k2_pair_unit_unsat",
+    "sat": false,
+    "sat_certificate": null,
+    "semantics": {
+      "budget_inclusive": true,
+      "conflicts_undirected": true,
+      "cover_requirement": "at_least_one_endpoint_per_conflict"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "weighted_exclusion",
+    "twin_path": null,
+    "unsat_certificate": {
+      "argument": "The minimum weighted vertex cover has weight 2.0, which exceeds the budget 1.0. By Max-Flow Min-Cut duality on the flow network, no weighted cover of total weight <= 1.0 exists.",
+      "bipartition": [
+        [
+          "b",
+          "d"
+        ],
+        [
+          "a",
+          "c"
+        ]
+      ],
+      "cut_partition": [
+        [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        []
+      ],
+      "cut_weight": 2.0,
+      "flow_dict": {
+        "a": {},
+        "b": {
+          "a": 1.0
+        },
+        "c": {},
+        "d": {
+          "c": 1.0
+        }
+      },
+      "proof": "Max-Flow Min-Cut: tau_w(G) = 2.0 > budget = 1.0",
+      "type": "min_cut"
+    },
+    "weights": {
+      "a": 1.0,
+      "b": 1.0,
+      "c": 1.0,
+      "d": 1.0
+    }
+  },
+  {
+    "bipartition": [
+      [
+        "b",
+        "d"
+      ],
+      [
+        "a",
+        "c"
+      ]
+    ],
+    "budget": 2.0,
+    "conflicts": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "cover": [
+      "b",
+      "c"
+    ],
+    "cut_partition": null,
+    "cut_weight": 2.0,
+    "entities": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "flow_dict": {
+      "a": {},
+      "b": {
+        "a": 1.0,
+        "c": 0.0
+      },
+      "c": {},
+      "d": {
+        "c": 1.0
+      }
+    },
+    "n": 4,
+    "name": "path_4_weighted_bridge_sat",
+    "sat": true,
+    "sat_certificate": {
+      "cover": [
+        "b",
+        "c"
+      ],
+      "cover_weight": 2.0,
+      "proof": "Min weighted cover: tau_w(G) = 2.0 <= budget = 2.0",
+      "type": "min_cover"
+    },
+    "semantics": {
+      "budget_inclusive": true,
+      "conflicts_undirected": true,
+      "cover_requirement": "at_least_one_endpoint_per_conflict"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "weighted_exclusion",
+    "twin_path": null,
+    "unsat_certificate": null,
+    "weights": {
+      "a": 3.0,
+      "b": 1.0,
+      "c": 1.0,
+      "d": 3.0
+    }
+  },
+  {
+    "bipartition": [
+      [
+        "b",
+        "d"
+      ],
+      [
+        "a",
+        "c"
+      ]
+    ],
+    "budget": 1.0,
+    "conflicts": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "cover": null,
+    "cut_partition": [
+      [
+        "c",
+        "d"
+      ],
+      [
+        "a",
+        "b"
+      ]
+    ],
+    "cut_weight": 2.0,
+    "entities": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "flow_dict": {
+      "a": {},
+      "b": {
+        "a": 1.0,
+        "c": 0.0
+      },
+      "c": {},
+      "d": {
+        "c": 1.0
+      }
+    },
+    "n": 4,
+    "name": "path_4_weighted_bridge_unsat",
+    "sat": false,
+    "sat_certificate": null,
+    "semantics": {
+      "budget_inclusive": true,
+      "conflicts_undirected": true,
+      "cover_requirement": "at_least_one_endpoint_per_conflict"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "weighted_exclusion",
+    "twin_path": null,
+    "unsat_certificate": {
+      "argument": "The minimum weighted vertex cover has weight 2.0, which exceeds the budget 1.0. By Max-Flow Min-Cut duality on the flow network, no weighted cover of total weight <= 1.0 exists.",
+      "bipartition": [
+        [
+          "b",
+          "d"
+        ],
+        [
+          "a",
+          "c"
+        ]
+      ],
+      "cut_partition": [
+        [
+          "c",
+          "d"
+        ],
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "cut_weight": 2.0,
+      "flow_dict": {
+        "a": {},
+        "b": {
+          "a": 1.0,
+          "c": 0.0
+        },
+        "c": {},
+        "d": {
+          "c": 1.0
+        }
+      },
+      "proof": "Max-Flow Min-Cut: tau_w(G) = 2.0 > budget = 1.0",
+      "type": "min_cut"
+    },
+    "weights": {
+      "a": 3.0,
+      "b": 1.0,
+      "c": 1.0,
+      "d": 3.0
+    }
+  },
+  {
+    "bipartition": [
+      [
+        "c",
+        "d",
+        "e"
+      ],
+      [
+        "a",
+        "b"
+      ]
+    ],
+    "budget": 2.0,
+    "conflicts": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "a",
+        "e"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "b",
+        "e"
+      ]
+    ],
+    "cover": [
+      "a",
+      "b"
+    ],
+    "cut_partition": null,
+    "cut_weight": 2.0,
+    "entities": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "flow_dict": {
+      "a": {},
+      "b": {},
+      "c": {
+        "a": 0.0,
+        "b": 0.0
+      },
+      "d": {
+        "a": 0.0,
+        "b": 1.0
+      },
+      "e": {
+        "a": 1.0,
+        "b": 0.0
+      }
+    },
+    "n": 5,
+    "name": "k23_unit_sat",
+    "sat": true,
+    "sat_certificate": {
+      "cover": [
+        "a",
+        "b"
+      ],
+      "cover_weight": 2.0,
+      "proof": "Min weighted cover: tau_w(G) = 2.0 <= budget = 2.0",
+      "type": "min_cover"
+    },
+    "semantics": {
+      "budget_inclusive": true,
+      "conflicts_undirected": true,
+      "cover_requirement": "at_least_one_endpoint_per_conflict"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "weighted_exclusion",
+    "twin_path": null,
+    "unsat_certificate": null,
+    "weights": {
+      "a": 1.0,
+      "b": 1.0,
+      "c": 1.0,
+      "d": 1.0,
+      "e": 1.0
+    }
+  },
+  {
+    "bipartition": [
+      [
+        "c",
+        "d",
+        "e"
+      ],
+      [
+        "a",
+        "b"
+      ]
+    ],
+    "budget": 1.0,
+    "conflicts": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "a",
+        "e"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "b",
+        "e"
+      ]
+    ],
+    "cover": null,
+    "cut_partition": [
+      [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+      ],
+      []
+    ],
+    "cut_weight": 2.0,
+    "entities": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "flow_dict": {
+      "a": {},
+      "b": {},
+      "c": {
+        "a": 0.0,
+        "b": 0.0
+      },
+      "d": {
+        "a": 0.0,
+        "b": 1.0
+      },
+      "e": {
+        "a": 1.0,
+        "b": 0.0
+      }
+    },
+    "n": 5,
+    "name": "k23_unit_unsat",
+    "sat": false,
+    "sat_certificate": null,
+    "semantics": {
+      "budget_inclusive": true,
+      "conflicts_undirected": true,
+      "cover_requirement": "at_least_one_endpoint_per_conflict"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "weighted_exclusion",
+    "twin_path": null,
+    "unsat_certificate": {
+      "argument": "The minimum weighted vertex cover has weight 2.0, which exceeds the budget 1.0. By Max-Flow Min-Cut duality on the flow network, no weighted cover of total weight <= 1.0 exists.",
+      "bipartition": [
+        [
+          "c",
+          "d",
+          "e"
+        ],
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "cut_partition": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e"
+        ],
+        []
+      ],
+      "cut_weight": 2.0,
+      "flow_dict": {
+        "a": {},
+        "b": {},
+        "c": {
+          "a": 0.0,
+          "b": 0.0
+        },
+        "d": {
+          "a": 0.0,
+          "b": 1.0
+        },
+        "e": {
+          "a": 1.0,
+          "b": 0.0
+        }
+      },
+      "proof": "Max-Flow Min-Cut: tau_w(G) = 2.0 > budget = 1.0",
+      "type": "min_cut"
+    },
+    "weights": {
+      "a": 1.0,
+      "b": 1.0,
+      "c": 1.0,
+      "d": 1.0,
+      "e": 1.0
+    }
+  },
+  {
+    "bipartition": [
+      [
+        "b",
+        "d",
+        "f"
+      ],
+      [
+        "a",
+        "c",
+        "e"
+      ]
+    ],
+    "budget": 3.0,
+    "conflicts": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "c",
+        "d"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "c",
+        "f"
+      ]
+    ],
+    "cover": [
+      "b",
+      "c"
+    ],
+    "cut_partition": null,
+    "cut_weight": 3.0,
+    "entities": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ],
+    "flow_dict": {
+      "a": {},
+      "b": {
+        "a": 1.5,
+        "c": 0.0,
+        "e": 0.0
+      },
+      "c": {},
+      "d": {
+        "c": 0.0
+      },
+      "e": {},
+      "f": {
+        "c": 1.5
+      }
+    },
+    "n": 6,
+    "name": "weighted_bridge_6_sat",
+    "sat": true,
+    "sat_certificate": {
+      "cover": [
+        "b",
+        "c"
+      ],
+      "cover_weight": 3.0,
+      "proof": "Min weighted cover: tau_w(G) = 3.0 <= budget = 3.0",
+      "type": "min_cover"
+    },
+    "semantics": {
+      "budget_inclusive": true,
+      "conflicts_undirected": true,
+      "cover_requirement": "at_least_one_endpoint_per_conflict"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "weighted_exclusion",
+    "twin_path": null,
+    "unsat_certificate": null,
+    "weights": {
+      "a": 3.0,
+      "b": 1.5,
+      "c": 1.5,
+      "d": 3.0,
+      "e": 2.5,
+      "f": 2.5
+    }
+  },
+  {
+    "bipartition": [
+      [
+        "b",
+        "d",
+        "f"
+      ],
+      [
+        "a",
+        "c",
+        "e"
+      ]
+    ],
+    "budget": 2.0,
+    "conflicts": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "c",
+        "d"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "c",
+        "f"
+      ]
+    ],
+    "cover": null,
+    "cut_partition": [
+      [
+        "c",
+        "d",
+        "f"
+      ],
+      [
+        "a",
+        "b",
+        "e"
+      ]
+    ],
+    "cut_weight": 3.0,
+    "entities": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ],
+    "flow_dict": {
+      "a": {},
+      "b": {
+        "a": 1.5,
+        "c": 0.0,
+        "e": 0.0
+      },
+      "c": {},
+      "d": {
+        "c": 0.0
+      },
+      "e": {},
+      "f": {
+        "c": 1.5
+      }
+    },
+    "n": 6,
+    "name": "weighted_bridge_6_unsat",
+    "sat": false,
+    "sat_certificate": null,
+    "semantics": {
+      "budget_inclusive": true,
+      "conflicts_undirected": true,
+      "cover_requirement": "at_least_one_endpoint_per_conflict"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "weighted_exclusion",
+    "twin_path": null,
+    "unsat_certificate": {
+      "argument": "The minimum weighted vertex cover has weight 3.0, which exceeds the budget 2.0. By Max-Flow Min-Cut duality on the flow network, no weighted cover of total weight <= 2.0 exists.",
+      "bipartition": [
+        [
+          "b",
+          "d",
+          "f"
+        ],
+        [
+          "a",
+          "c",
+          "e"
+        ]
+      ],
+      "cut_partition": [
+        [
+          "c",
+          "d",
+          "f"
+        ],
+        [
+          "a",
+          "b",
+          "e"
+        ]
+      ],
+      "cut_weight": 3.0,
+      "flow_dict": {
+        "a": {},
+        "b": {
+          "a": 1.5,
+          "c": 0.0,
+          "e": 0.0
+        },
+        "c": {},
+        "d": {
+          "c": 0.0
+        },
+        "e": {},
+        "f": {
+          "c": 1.5
+        }
+      },
+      "proof": "Max-Flow Min-Cut: tau_w(G) = 3.0 > budget = 2.0",
+      "type": "min_cut"
+    },
+    "weights": {
+      "a": 3.0,
+      "b": 1.5,
+      "c": 1.5,
+      "d": 3.0,
+      "e": 2.5,
+      "f": 2.5
+    }
+  },
+  {
+    "bipartition": [
+      [
+        "d",
+        "e",
+        "f"
+      ],
+      [
+        "a",
+        "b",
+        "c"
+      ]
+    ],
+    "budget": 4.5,
+    "conflicts": [
+      [
+        "a",
+        "d"
+      ],
+      [
+        "a",
+        "e"
+      ],
+      [
+        "a",
+        "f"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "c",
+        "d"
+      ],
+      [
+        "b",
+        "e"
+      ]
+    ],
+    "cover": [
+      "a",
+      "d",
+      "e"
+    ],
+    "cut_partition": null,
+    "cut_weight": 4.5,
+    "entities": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ],
+    "flow_dict": {
+      "a": {},
+      "b": {},
+      "c": {},
+      "d": {
+        "a": 0.0,
+        "b": 1.5,
+        "c": 0.0
+      },
+      "e": {
+        "a": 0.0,
+        "b": 1.0
+      },
+      "f": {
+        "a": 2.0
+      }
+    },
+    "n": 6,
+    "name": "weighted_double_star_6_sat",
+    "sat": true,
+    "sat_certificate": {
+      "cover": [
+        "a",
+        "d",
+        "e"
+      ],
+      "cover_weight": 4.5,
+      "proof": "Min weighted cover: tau_w(G) = 4.5 <= budget = 4.5",
+      "type": "min_cover"
+    },
+    "semantics": {
+      "budget_inclusive": true,
+      "conflicts_undirected": true,
+      "cover_requirement": "at_least_one_endpoint_per_conflict"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "weighted_exclusion",
+    "twin_path": null,
+    "unsat_certificate": null,
+    "weights": {
+      "a": 2.0,
+      "b": 3.0,
+      "c": 3.0,
+      "d": 1.5,
+      "e": 1.0,
+      "f": 3.0
+    }
+  },
+  {
+    "bipartition": [
+      [
+        "d",
+        "e",
+        "f"
+      ],
+      [
+        "a",
+        "b",
+        "c"
+      ]
+    ],
+    "budget": 3.5,
+    "conflicts": [
+      [
+        "a",
+        "d"
+      ],
+      [
+        "a",
+        "e"
+      ],
+      [
+        "a",
+        "f"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "c",
+        "d"
+      ],
+      [
+        "b",
+        "e"
+      ]
+    ],
+    "cover": null,
+    "cut_partition": [
+      [
+        "a",
+        "f"
+      ],
+      [
+        "b",
+        "c",
+        "d",
+        "e"
+      ]
+    ],
+    "cut_weight": 4.5,
+    "entities": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ],
+    "flow_dict": {
+      "a": {},
+      "b": {},
+      "c": {},
+      "d": {
+        "a": 0.0,
+        "b": 1.5,
+        "c": 0.0
+      },
+      "e": {
+        "a": 0.0,
+        "b": 1.0
+      },
+      "f": {
+        "a": 2.0
+      }
+    },
+    "n": 6,
+    "name": "weighted_double_star_6_unsat",
+    "sat": false,
+    "sat_certificate": null,
+    "semantics": {
+      "budget_inclusive": true,
+      "conflicts_undirected": true,
+      "cover_requirement": "at_least_one_endpoint_per_conflict"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "weighted_exclusion",
+    "twin_path": null,
+    "unsat_certificate": {
+      "argument": "The minimum weighted vertex cover has weight 4.5, which exceeds the budget 3.5. By Max-Flow Min-Cut duality on the flow network, no weighted cover of total weight <= 3.5 exists.",
+      "bipartition": [
+        [
+          "d",
+          "e",
+          "f"
+        ],
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ],
+      "cut_partition": [
+        [
+          "a",
+          "f"
+        ],
+        [
+          "b",
+          "c",
+          "d",
+          "e"
+        ]
+      ],
+      "cut_weight": 4.5,
+      "flow_dict": {
+        "a": {},
+        "b": {},
+        "c": {},
+        "d": {
+          "a": 0.0,
+          "b": 1.5,
+          "c": 0.0
+        },
+        "e": {
+          "a": 0.0,
+          "b": 1.0
+        },
+        "f": {
+          "a": 2.0
+        }
+      },
+      "proof": "Max-Flow Min-Cut: tau_w(G) = 4.5 > budget = 3.5",
+      "type": "min_cut"
+    },
+    "weights": {
+      "a": 2.0,
+      "b": 3.0,
+      "c": 3.0,
+      "d": 1.5,
+      "e": 1.0,
+      "f": 3.0
+    }
+  },
+  {
+    "bipartition": [
+      [
+        "d",
+        "e",
+        "f",
+        "g"
+      ],
+      [
+        "a",
+        "b",
+        "c"
+      ]
+    ],
+    "budget": 4.0,
+    "conflicts": [
+      [
+        "a",
+        "d"
+      ],
+      [
+        "a",
+        "e"
+      ],
+      [
+        "a",
+        "f"
+      ],
+      [
+        "a",
+        "g"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "c",
+        "d"
+      ],
+      [
+        "c",
+        "f"
+      ]
+    ],
+    "cover": [
+      "a",
+      "d",
+      "e",
+      "f"
+    ],
+    "cut_partition": null,
+    "cut_weight": 4.0,
+    "entities": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g"
+    ],
+    "flow_dict": {
+      "a": {},
+      "b": {},
+      "c": {},
+      "d": {
+        "a": 0.0,
+        "b": 1.5,
+        "c": 0.0
+      },
+      "e": {
+        "a": 0.0,
+        "b": 0.5
+      },
+      "f": {
+        "a": 0.0,
+        "c": 0.5
+      },
+      "g": {
+        "a": 1.5
+      }
+    },
+    "n": 7,
+    "name": "weighted_asymmetric_7_sat",
+    "sat": true,
+    "sat_certificate": {
+      "cover": [
+        "a",
+        "d",
+        "e",
+        "f"
+      ],
+      "cover_weight": 4.0,
+      "proof": "Min weighted cover: tau_w(G) = 4.0 <= budget = 4.0",
+      "type": "min_cover"
+    },
+    "semantics": {
+      "budget_inclusive": true,
+      "conflicts_undirected": true,
+      "cover_requirement": "at_least_one_endpoint_per_conflict"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "weighted_exclusion",
+    "twin_path": null,
+    "unsat_certificate": null,
+    "weights": {
+      "a": 1.5,
+      "b": 2.5,
+      "c": 2.5,
+      "d": 1.5,
+      "e": 0.5,
+      "f": 0.5,
+      "g": 3.5
+    }
+  },
+  {
+    "bipartition": [
+      [
+        "d",
+        "e",
+        "f",
+        "g"
+      ],
+      [
+        "a",
+        "b",
+        "c"
+      ]
+    ],
+    "budget": 3.0,
+    "conflicts": [
+      [
+        "a",
+        "d"
+      ],
+      [
+        "a",
+        "e"
+      ],
+      [
+        "a",
+        "f"
+      ],
+      [
+        "a",
+        "g"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "c",
+        "d"
+      ],
+      [
+        "c",
+        "f"
+      ]
+    ],
+    "cover": null,
+    "cut_partition": [
+      [
+        "a",
+        "g"
+      ],
+      [
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ]
+    ],
+    "cut_weight": 4.0,
+    "entities": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g"
+    ],
+    "flow_dict": {
+      "a": {},
+      "b": {},
+      "c": {},
+      "d": {
+        "a": 0.0,
+        "b": 1.5,
+        "c": 0.0
+      },
+      "e": {
+        "a": 0.0,
+        "b": 0.5
+      },
+      "f": {
+        "a": 0.0,
+        "c": 0.5
+      },
+      "g": {
+        "a": 1.5
+      }
+    },
+    "n": 7,
+    "name": "weighted_asymmetric_7_unsat",
+    "sat": false,
+    "sat_certificate": null,
+    "semantics": {
+      "budget_inclusive": true,
+      "conflicts_undirected": true,
+      "cover_requirement": "at_least_one_endpoint_per_conflict"
+    },
+    "solver_agreement": "NetworkX+BF",
+    "theory": "weighted_exclusion",
+    "twin_path": null,
+    "unsat_certificate": {
+      "argument": "The minimum weighted vertex cover has weight 4.0, which exceeds the budget 3.0. By Max-Flow Min-Cut duality on the flow network, no weighted cover of total weight <= 3.0 exists.",
+      "bipartition": [
+        [
+          "d",
+          "e",
+          "f",
+          "g"
+        ],
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ],
+      "cut_partition": [
+        [
+          "a",
+          "g"
+        ],
+        [
+          "b",
+          "c",
+          "d",
+          "e",
+          "f"
+        ]
+      ],
+      "cut_weight": 4.0,
+      "flow_dict": {
+        "a": {},
+        "b": {},
+        "c": {},
+        "d": {
+          "a": 0.0,
+          "b": 1.5,
+          "c": 0.0
+        },
+        "e": {
+          "a": 0.0,
+          "b": 0.5
+        },
+        "f": {
+          "a": 0.0,
+          "c": 0.5
+        },
+        "g": {
+          "a": 1.5
+        }
+      },
+      "proof": "Max-Flow Min-Cut: tau_w(G) = 4.0 > budget = 3.0",
+      "type": "min_cut"
+    },
+    "weights": {
+      "a": 1.5,
+      "b": 2.5,
+      "c": 2.5,
+      "d": 1.5,
+      "e": 0.5,
+      "f": 0.5,
+      "g": 3.5
+    }
+  }
+]

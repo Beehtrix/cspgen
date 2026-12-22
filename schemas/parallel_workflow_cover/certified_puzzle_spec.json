@@ -1,0 +1,280 @@
+{
+  "$defs": {
+    "SatCertificate": {
+      "properties": {
+        "type": {
+          "const": "chain_cover",
+          "title": "Type",
+          "type": "string"
+        },
+        "cover": {
+          "description": "Chain cover partition of entities.",
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "minItems": 1,
+          "title": "Cover",
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "cover"
+      ],
+      "title": "SatCertificate",
+      "type": "object"
+    },
+    "UnsatAntichainCertificate": {
+      "properties": {
+        "type": {
+          "const": "antichain",
+          "title": "Type",
+          "type": "string"
+        },
+        "members": {
+          "description": "Antichain vertices proving infeasibility.",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Members",
+          "type": "array"
+        },
+        "proof": {
+          "description": "One-line proof statement.",
+          "title": "Proof",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "members",
+        "proof"
+      ],
+      "title": "UnsatAntichainCertificate",
+      "type": "object"
+    },
+    "UnsatCycleCertificate": {
+      "properties": {
+        "type": {
+          "const": "cycle",
+          "title": "Type",
+          "type": "string"
+        },
+        "cycle": {
+          "description": "Directed cycle edges [[u,v],...] proving no valid ordering exists.",
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "minItems": 1,
+          "title": "Cycle",
+          "type": "array"
+        },
+        "proof": {
+          "description": "One-line proof statement.",
+          "title": "Proof",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "cycle",
+        "proof"
+      ],
+      "title": "UnsatCycleCertificate",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Enriched spec written by backward_synthesizer.py and the catalog pipeline.\nInherits all ParallelWorkflowCoverSpec fields.\n\nAntichain_size and Antichain_members are present on SAT and UNSAT-budget instances;\nNone only on UNSAT-structural (cycle) instances.\nChain_cover and ordering are None on all UNSAT branches.",
+  "properties": {
+    "theory": {
+      "const": "parallel_workflow_cover",
+      "default": "parallel_workflow_cover",
+      "title": "Theory",
+      "type": "string"
+    },
+    "entities": {
+      "description": "All task names. Must be unique.",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Entities",
+      "type": "array"
+    },
+    "dependencies": {
+      "description": "Ordering constraints as [[before, after], ...]. Both names must be in entities.",
+      "items": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Dependencies",
+      "type": "array"
+    },
+    "workers": {
+      "description": "Worker budget (maximum parallel chains allowed).",
+      "minimum": 1,
+      "title": "Workers",
+      "type": "integer"
+    },
+    "Antichain_size": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Maximum antichain size alpha(G). Present on SAT and UNSAT-budget; None on cycle UNSAT.",
+      "title": "Antichain Size"
+    },
+    "Antichain_members": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Antichain vertices. Present on SAT and UNSAT-budget; None on cycle UNSAT.",
+      "title": "Antichain Members"
+    },
+    "Chain_cover": {
+      "anyOf": [
+        {
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Minimum chain cover partitioning entities. None on all UNSAT branches.",
+      "title": "Chain Cover"
+    },
+    "ordering": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "One valid topological ordering. None on all UNSAT branches.",
+      "title": "Ordering"
+    },
+    "sat_certificate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SatCertificate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Chain-cover certificate proving SAT. None on UNSAT instances."
+    },
+    "unsat_certificate": {
+      "anyOf": [
+        {
+          "discriminator": {
+            "mapping": {
+              "antichain": "#/$defs/UnsatAntichainCertificate",
+              "cycle": "#/$defs/UnsatCycleCertificate"
+            },
+            "propertyName": "type"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/UnsatAntichainCertificate"
+            },
+            {
+              "$ref": "#/$defs/UnsatCycleCertificate"
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Antichain or cycle certificate proving UNSAT. None on SAT instances.",
+      "title": "Unsat Certificate"
+    },
+    "name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Human-readable topology name (catalog only).",
+      "title": "Name"
+    },
+    "n": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Entity count. Equals len(entities).",
+      "title": "N"
+    },
+    "solver_agreement": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Solvers that certified this entry (e.g. 'NetworkX').",
+      "title": "Solver Agreement"
+    }
+  },
+  "required": [
+    "entities",
+    "workers"
+  ],
+  "title": "CertifiedParallelWorkflowCoverSpec",
+  "type": "object"
+}

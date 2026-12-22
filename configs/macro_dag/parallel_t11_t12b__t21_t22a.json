@@ -1,0 +1,44 @@
+{
+  "unsat_pattern": "upstream_induced",
+  "unsat_target_unit": "u2:T1.2b",
+  "edges": [
+    {
+      "from": "u1:T1.1.Vertex_cover_size",
+      "to": "u2:T1.2b.budget",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "CAPACITY_ALLOCATION"
+    },
+    {
+      "from": "u3:T2.1.Longest_path_hops",
+      "to": "u4:T2.2a.deadline",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "TIME_CONSUMPTION"
+    }
+  ],
+  "units": {
+    "u1:T1.1": {
+      "synthesizer_params": {}
+    },
+    "u2:T1.2b": {
+      "synthesizer_params": {
+        "target_cut_weight": 3
+      }
+    },
+    "u3:T2.1": {
+      "synthesizer_params": {
+        "budget": 500
+      }
+    },
+    "u4:T2.2a": {
+      "synthesizer_params": {
+        "target_n": 6,
+        "duration_range": [1, 3],
+        "target_critical_path_min": 5,
+        "target_critical_path_max": 5,
+        "budget": 500
+      }
+    }
+  }
+}

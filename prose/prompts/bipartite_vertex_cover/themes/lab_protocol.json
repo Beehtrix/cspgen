@@ -1,0 +1,28 @@
+{
+  "entity_names": [
+    "OpticBench",
+    "LaserPort",
+    "SensorCell",
+    "FlowManifold",
+    "ColdTrap",
+    "VacuumPort",
+    "DetectorArray",
+    "PumpJunction",
+    "AirlockBay",
+    "FilterNode",
+    "IonChamber",
+    "SpecProbe",
+    "BathWell",
+    "ValveHub",
+    "SampleStage",
+    "FocusLens",
+    "PrismMount",
+    "MirrorGate",
+    "SourceLamp",
+    "DuctHood",
+    "DrainPort",
+    "GaugePort",
+    "RelayNode",
+    "ShieldWall"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "theory": "critical_path_scheduling",
+  "entities": ["A", "B", "C"],
+  "dependencies": [
+    ["A", "B"],
+    ["B", "C"]
+  ],
+  "durations": {
+    "A": 3,
+    "B": 4,
+    "C": 2
+  },
+  "deadline": 9,
+  "_description": "Canonical regression pin for critical_path_scheduling (T2.2a). Linear chain A->B->C, durations w={A:3, B:4, C:2}, deadline=9. critical_path_length=3+4+2=9, critical_path=[A,B,C]. SAT twin: deadline=9 (tightest feasible). UNSAT twin: deadline=8 (CP-1, derivable via make_twin). Analogue of linear_chain_3.json in T2.1.",
+  "_cp_verification": "critical_path_length = w(A) + w(B) + w(C) = 3 + 4 + 2 = 9. Single path A->B->C; no branching. SAT condition: critical_path_length <= deadline -> 9 <= 9, True.",
+  "_unsat_twin": "Decrement deadline from 9 to 8 (= CP - 1). DAG unchanged. critical_path_length=9 > 8 = deadline -> UNSAT. Certificate: deadline_exceeded, critical_path=[A,B,C], critical_path_duration=9.",
+  "_prose_evaluation": false,
+  "_prose_evaluation_note": "Abstract step names A/B/C have no real-world meaning. A prose pass cannot distinguish encoding from recall. Use for solver regression only."
+}

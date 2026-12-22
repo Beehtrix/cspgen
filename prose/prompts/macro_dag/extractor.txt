@@ -1,0 +1,17 @@
+Extract structured sub-problem specifications from the coupled multi-phase puzzle narrative below.
+
+Constraints and bridge values may be established across non-adjacent paragraphs. An entity, proposition, or condition introduced in one paragraph may have its bound or formal restriction revealed in a bridge sentence or later paragraph. Synthesize all clues across the entire narrative before emitting fields.
+
+Expected unit specifications (use these exact top-level keys):
+{unit_instructions}
+
+OUTPUT RULES:
+- Return ONLY a single JSON object whose top-level keys are the exact unit IDs listed above.
+- Each unit object must include its "theory" field, all required fields for that theory, and strictly follow its theory-specific extraction rules above.
+- For "pair_exclusion": "objects" MUST include the escort as well as every passenger, and "start"/"goal" must map every object (including the escort) to "L" or "R" (never "left"/"right").
+- For "temporal_clause_logic": "horizon" is the maximum step index T (steps run 0..T inclusive, so steps 0 through 2 means horizon=2), and stepless literals omit "step" completely.
+- Use exact entity/vertex/proposition names as they appear in the narrative.
+- No explanation, no markdown fences, and no trailing text.
+
+Narrative:
+{prose}

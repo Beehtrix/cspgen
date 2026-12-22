@@ -1,0 +1,44 @@
+{
+  "additionalProperties": true,
+  "description": "Minimal authoring spec. Vertices, edges, and cover budget k.",
+  "properties": {
+    "theory": {
+      "const": "bipartite_vertex_cover",
+      "default": "bipartite_vertex_cover",
+      "title": "Theory",
+      "type": "string"
+    },
+    "vertices": {
+      "description": "All vertex names. Must be unique.",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 2,
+      "title": "Vertices",
+      "type": "array"
+    },
+    "edges": {
+      "description": "Undirected edges as [[u, v], ...]. Both endpoints must be in vertices.",
+      "items": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Edges",
+      "type": "array"
+    },
+    "k": {
+      "description": "Vertex cover budget.",
+      "minimum": 0,
+      "title": "K",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "vertices",
+    "k"
+  ],
+  "title": "BipartiteVertexCoverSpec",
+  "type": "object"
+}

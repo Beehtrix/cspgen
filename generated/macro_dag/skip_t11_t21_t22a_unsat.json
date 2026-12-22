@@ -1,0 +1,414 @@
+{
+  "format": "macro_dag",
+  "sat": false,
+  "twin_path": "skip_t11_t21_t22a_sat.json",
+  "edges": [
+    {
+      "from": "u1:T1.1.Vertex_cover",
+      "to": "u2:T2.1.entities",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "SUBSET_ACTIVATION"
+    },
+    {
+      "from": "u2:T2.1.Longest_path_hops",
+      "to": "u3:T2.2a.deadline",
+      "scale": 2,
+      "offset": 1,
+      "causal_primitive": "TIME_CONSUMPTION"
+    },
+    {
+      "from": "u1:T1.1.Vertex_cover",
+      "to": "u3:T2.2a.entities",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "SUBSET_ACTIVATION"
+    }
+  ],
+  "unit_specs": {
+    "u3:T2.2a": {
+      "theory": "critical_path_scheduling",
+      "entities": [
+        "v7",
+        "v8",
+        "v9",
+        "v10",
+        "v11"
+      ],
+      "dependencies": [
+        [
+          "v7",
+          "v8"
+        ],
+        [
+          "v8",
+          "v9"
+        ],
+        [
+          "v9",
+          "v11"
+        ],
+        [
+          "v7",
+          "v10"
+        ],
+        [
+          "v10",
+          "v11"
+        ]
+      ],
+      "durations": {
+        "v7": 2,
+        "v8": 3,
+        "v9": 1,
+        "v10": 3,
+        "v11": 3
+      },
+      "deadline": 7
+    },
+    "u1:T1.1": {
+      "theory": "bipartite_vertex_cover",
+      "vertices": [
+        "v0",
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v8",
+        "v9",
+        "v10",
+        "v11",
+        "v12"
+      ],
+      "edges": [
+        [
+          "v7",
+          "v0"
+        ],
+        [
+          "v7",
+          "v1"
+        ],
+        [
+          "v8",
+          "v1"
+        ],
+        [
+          "v8",
+          "v2"
+        ],
+        [
+          "v9",
+          "v2"
+        ],
+        [
+          "v9",
+          "v3"
+        ],
+        [
+          "v10",
+          "v3"
+        ],
+        [
+          "v10",
+          "v4"
+        ],
+        [
+          "v11",
+          "v4"
+        ],
+        [
+          "v11",
+          "v5"
+        ]
+      ],
+      "k": 6
+    },
+    "u2:T2.1": {
+      "theory": "step_precedence",
+      "entities": [
+        "v7",
+        "v8",
+        "v9",
+        "v10",
+        "v11"
+      ],
+      "dependencies": [
+        [
+          "v7",
+          "v8"
+        ],
+        [
+          "v8",
+          "v9"
+        ],
+        [
+          "v9",
+          "v11"
+        ],
+        [
+          "v7",
+          "v10"
+        ],
+        [
+          "v10",
+          "v11"
+        ]
+      ]
+    }
+  },
+  "formal_records": {
+    "u1:T1.1": {
+      "tau": 5,
+      "Vertex_cover": [
+        "v10",
+        "v11",
+        "v7",
+        "v8",
+        "v9"
+      ],
+      "Max_matching": [
+        [
+          "v10",
+          "v3"
+        ],
+        [
+          "v11",
+          "v4"
+        ],
+        [
+          "v7",
+          "v0"
+        ],
+        [
+          "v8",
+          "v1"
+        ],
+        [
+          "v9",
+          "v2"
+        ]
+      ],
+      "sat_certificate": "SAT",
+      "unsat_certificate": null
+    },
+    "u2:T2.1": {
+      "is_dag": true,
+      "N_ord": 3,
+      "Order": [
+        "v7",
+        "v8",
+        "v10",
+        "v9",
+        "v11"
+      ],
+      "longest_path_hops": 3,
+      "sat_certificate": "SAT",
+      "unsat_certificate": null
+    },
+    "u3:T2.2a": {
+      "sat": false,
+      "critical_path_length": 9,
+      "critical_path": [
+        "v7",
+        "v8",
+        "v9",
+        "v11"
+      ],
+      "Order": null,
+      "sat_certificate": null,
+      "unsat_certificate": {
+        "type": "deadline_exceeded",
+        "critical_path": [
+          "v7",
+          "v8",
+          "v9",
+          "v11"
+        ],
+        "critical_path_duration": 9,
+        "proof": "critical path duration 9 exceeds deadline 7 -- no schedule can complete on time"
+      }
+    }
+  },
+  "supergraph_unit_specs": {
+    "u2:T2.1": {
+      "theory": "step_precedence",
+      "entities": [
+        "v0",
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v8",
+        "v9",
+        "v10",
+        "v11",
+        "v12"
+      ],
+      "dependencies": [
+        [
+          "v0",
+          "v1"
+        ],
+        [
+          "v1",
+          "v2"
+        ],
+        [
+          "v2",
+          "v3"
+        ],
+        [
+          "v3",
+          "v4"
+        ],
+        [
+          "v4",
+          "v5"
+        ],
+        [
+          "v5",
+          "v6"
+        ],
+        [
+          "v1",
+          "v8"
+        ],
+        [
+          "v4",
+          "v10"
+        ],
+        [
+          "v9",
+          "v6"
+        ],
+        [
+          "v7",
+          "v8"
+        ],
+        [
+          "v8",
+          "v9"
+        ],
+        [
+          "v9",
+          "v11"
+        ],
+        [
+          "v7",
+          "v10"
+        ],
+        [
+          "v10",
+          "v11"
+        ],
+        [
+          "v11",
+          "v12"
+        ]
+      ]
+    },
+    "u3:T2.2a": {
+      "theory": "critical_path_scheduling",
+      "entities": [
+        "v0",
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v8",
+        "v9",
+        "v10",
+        "v11",
+        "v12"
+      ],
+      "dependencies": [
+        [
+          "v0",
+          "v1"
+        ],
+        [
+          "v1",
+          "v2"
+        ],
+        [
+          "v2",
+          "v3"
+        ],
+        [
+          "v3",
+          "v4"
+        ],
+        [
+          "v4",
+          "v5"
+        ],
+        [
+          "v5",
+          "v6"
+        ],
+        [
+          "v2",
+          "v8"
+        ],
+        [
+          "v4",
+          "v10"
+        ],
+        [
+          "v9",
+          "v6"
+        ],
+        [
+          "v7",
+          "v8"
+        ],
+        [
+          "v8",
+          "v9"
+        ],
+        [
+          "v9",
+          "v11"
+        ],
+        [
+          "v7",
+          "v10"
+        ],
+        [
+          "v10",
+          "v11"
+        ],
+        [
+          "v8",
+          "v12"
+        ]
+      ],
+      "durations": {
+        "v0": 2,
+        "v1": 3,
+        "v2": 2,
+        "v3": 3,
+        "v4": 2,
+        "v5": 3,
+        "v6": 2,
+        "v7": 2,
+        "v8": 3,
+        "v9": 1,
+        "v10": 3,
+        "v11": 3,
+        "v12": 3
+      },
+      "deadline": 20
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "entity_names": [
+    "PhenolStock",
+    "EtherStock",
+    "AcetoneBlend",
+    "MethanolBlend",
+    "ChloroformMix",
+    "BenzeneMix",
+    "TolueneLot",
+    "XyleneLot",
+    "AmmoniaPrep",
+    "NitricPrep",
+    "SulfuricDose",
+    "AceticDose",
+    "CitrateBase",
+    "BorateBase",
+    "PhosphatePool",
+    "TrisPool",
+    "GlycineMix",
+    "UreaMix",
+    "GlucoseLot",
+    "SucroseLot",
+    "EthanolBlend",
+    "PropanolBlend",
+    "FormatePrep",
+    "OxalatePrep"
+  ]
+}

@@ -1,0 +1,45 @@
+Extract a structured binary clause logic (2-SAT) specification from the prose description below.
+
+Constraints may be established across non-adjacent paragraphs. An entity or condition introduced in early paragraphs may only have its formal restriction revealed in later paragraphs. Synthesize all clues across the entire text before emitting fields.
+
+Return ONLY a valid JSON object matching this schema exactly:
+{
+  "theory": "binary_clause_logic",
+  "propositions": ["<prop_name_1>", "<prop_name_2>", ...],
+  "clauses": [
+    {
+      "type": "assertion",
+      "lit": {"var": "<prop_name>", "negated": false}
+    },
+    {
+      "type": "implication",
+      "ante": {"var": "<prop_a>", "negated": false},
+      "cons": {"var": "<prop_b>", "negated": true}
+    },
+    {
+      "type": "disjunction",
+      "literals": [
+        {"var": "<prop_a>", "negated": false},
+        {"var": "<prop_b>", "negated": false}
+      ]
+    }
+  ]
+}
+
+Rules:
+- "propositions" must list every distinct tracked proposition mentioned, using the exact names from the prose (without negation prefixes).
+- Each literal is an object {"var": "<prop_name>", "negated": <bool>}, where "var" is an exact name from "propositions".
+- Set "negated": false when the literal states the proposition is true, active, or holds; set "negated": true when the literal states the proposition is false, inactive, or absent.
+- Every element in "clauses" must use one of the three shapes:
+  - "assertion": {"type": "assertion", "lit": <literal>} when a single literal must hold.
+  - "implication": {"type": "implication", "ante": <literal>, "cons": <literal>} when ante implies cons (ante -> cons).
+  - "disjunction": {"type": "disjunction", "literals": [<literal_1>, <literal_2>]} (exactly two literals) when at least one of the two literals must hold.
+- Translate negated or indirect phrasings into equivalent clauses:
+  - Double negation ("never the case that X is false", "no valid configuration leaves X inactive", "fails whenever X is absent") means X must hold ("assertion" with "negated": false); conversely, "never the case that X is true" means "assertion" with "negated": true.
+  - Incompatibility of A with not-B ("never true that A while B is absent", "no valid state combines A with B being inactive", "A together with B absent fails to hold") means not (A and not B), which is equivalent to implication A -> B (or disjunction not A or B).
+  - Incompatibility of not-A and not-B ("never the case that both A is absent and B is absent", "no valid state allows neither A nor B", "leaving both A and B absent fails") means not (not A and not B), which is equivalent to disjunction A or B.
+  - Mutual exclusion ("A and B cannot both hold") is equivalent to disjunction not A or not B (or implication A -> not B).
+- Include only "theory", "propositions", and "clauses" -- no other fields.
+
+Prose:
+{prose}

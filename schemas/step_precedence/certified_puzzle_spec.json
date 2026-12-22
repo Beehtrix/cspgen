@@ -1,0 +1,282 @@
+{
+  "$defs": {
+    "StepPrecedenceSemantics": {
+      "additionalProperties": false,
+      "description": "Explicit operational semantics for step_precedence specs.",
+      "properties": {
+        "dependency_direction": {
+          "const": "prerequisite_before_dependent",
+          "default": "prerequisite_before_dependent",
+          "description": "Each [u, v] edge in dependencies requires u to appear before v in Order.",
+          "title": "Dependency Direction",
+          "type": "string"
+        },
+        "strict_total_order": {
+          "const": true,
+          "default": true,
+          "description": "True: Order must be a strict total permutation of all entities.",
+          "title": "Strict Total Order",
+          "type": "boolean"
+        }
+      },
+      "title": "StepPrecedenceSemantics",
+      "type": "object"
+    },
+    "StepPrecedenceSpec": {
+      "additionalProperties": true,
+      "description": "Minimal authoring spec. Entities and dependency pairs only.",
+      "properties": {
+        "theory": {
+          "const": "step_precedence",
+          "default": "step_precedence",
+          "title": "Theory",
+          "type": "string"
+        },
+        "entities": {
+          "description": "All step names. Must be unique.",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Entities",
+          "type": "array"
+        },
+        "dependencies": {
+          "description": "Ordering constraints as [[before, after], ...]. Both names must be in entities.",
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Dependencies",
+          "type": "array"
+        },
+        "semantics": {
+          "$ref": "#/$defs/StepPrecedenceSemantics",
+          "description": "Explicit operational semantics disambiguating dependency edge direction (prerequisite_before_dependent) and strict total permutation of all entities."
+        }
+      },
+      "required": [
+        "entities"
+      ],
+      "title": "StepPrecedenceSpec",
+      "type": "object"
+    },
+    "UnsatCertificate": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "cycle",
+          "title": "Type",
+          "type": "string"
+        },
+        "cycle": {
+          "description": "Directed edges [[u, v], ...] forming the closing cycle.",
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "minItems": 2,
+          "title": "Cycle",
+          "type": "array"
+        },
+        "proof": {
+          "description": "One-line proof statement.",
+          "title": "Proof",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "cycle",
+        "proof"
+      ],
+      "title": "UnsatCertificate",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Enriched spec written by backward_synthesizer.py and the catalog pipeline.\nInherits all StepPrecedenceSpec fields.",
+  "properties": {
+    "theory": {
+      "const": "step_precedence",
+      "default": "step_precedence",
+      "title": "Theory",
+      "type": "string"
+    },
+    "entities": {
+      "description": "All step names. Must be unique.",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Entities",
+      "type": "array"
+    },
+    "dependencies": {
+      "description": "Ordering constraints as [[before, after], ...]. Both names must be in entities.",
+      "items": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Dependencies",
+      "type": "array"
+    },
+    "semantics": {
+      "$ref": "#/$defs/StepPrecedenceSemantics",
+      "description": "Explicit operational semantics disambiguating dependency edge direction (prerequisite_before_dependent) and strict total permutation of all entities."
+    },
+    "N_ord": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Number of valid topological orderings. Exact int (>= 1) when <= 10,000; the string '>10000' when the cap is exceeded. None on UNSAT instances.",
+      "title": "N Ord"
+    },
+    "Order": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "One valid topological ordering. Same element set as entities. None on UNSAT instances.",
+      "title": "Order"
+    },
+    "longest_path_hops": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Longest-path length in the dependency graph (number of edges on the longest chain). None on UNSAT instances.",
+      "title": "Longest Path Hops"
+    },
+    "sat_certificate": {
+      "anyOf": [
+        {
+          "const": "SAT",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sat Certificate"
+    },
+    "unsat_certificate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/UnsatCertificate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "sat": {
+      "description": "Outcome flag. True when a valid topological ordering exists.",
+      "title": "Sat",
+      "type": "boolean"
+    },
+    "twin_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Filename of the companion twin file. None for catalog entries.",
+      "title": "Twin Path"
+    },
+    "name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Human-readable topology name (catalog only).",
+      "title": "Name"
+    },
+    "n": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Entity count. Equals len(entities).",
+      "title": "N"
+    },
+    "unsat_twin": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StepPrecedenceSpec"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The cyclic spec whose UNSAT certificate is proven (catalog only)."
+    },
+    "solver_agreement": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Solvers that certified this entry (e.g. 'NetworkX', 'NetworkX x graphlib').",
+      "title": "Solver Agreement"
+    }
+  },
+  "required": [
+    "entities",
+    "sat"
+  ],
+  "title": "CertifiedStepPrecedenceSpec",
+  "type": "object"
+}

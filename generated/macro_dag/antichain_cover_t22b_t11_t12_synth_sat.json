@@ -1,0 +1,233 @@
+{
+  "format": "macro_dag",
+  "sat": true,
+  "twin_path": "antichain_cover_t22b_t11_t12_synth_unsat.json",
+  "edges": [
+    {
+      "from": "u1:T2.2b.Antichain_size",
+      "to": "u2:T1.1.k",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "CAPACITY_ALLOCATION"
+    },
+    {
+      "from": "u2:T1.1.Vertex_cover_size",
+      "to": "u3:T1.2.capacity",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "CAPACITY_ALLOCATION"
+    }
+  ],
+  "unit_specs": {
+    "u3:T1.2": {
+      "theory": "pair_exclusion",
+      "objects": [
+        "E",
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o5",
+        "o6"
+      ],
+      "escort": "E",
+      "start": {
+        "E": "L",
+        "o1": "L",
+        "o2": "L",
+        "o3": "L",
+        "o4": "L",
+        "o5": "L",
+        "o6": "L"
+      },
+      "goal": {
+        "E": "R",
+        "o1": "R",
+        "o2": "R",
+        "o3": "R",
+        "o4": "R",
+        "o5": "R",
+        "o6": "R"
+      },
+      "predation": [
+        [
+          "o4",
+          "o3"
+        ],
+        [
+          "o6",
+          "o3"
+        ],
+        [
+          "o4",
+          "o5"
+        ],
+        [
+          "o6",
+          "o5"
+        ],
+        [
+          "o1",
+          "o2"
+        ],
+        [
+          "o1",
+          "o3"
+        ],
+        [
+          "o1",
+          "o5"
+        ],
+        [
+          "o4",
+          "o2"
+        ],
+        [
+          "o6",
+          "o2"
+        ]
+      ],
+      "capacity": 3
+    },
+    "u1:T2.2b": {
+      "theory": "parallel_workflow_cover",
+      "entities": [
+        "task_0",
+        "task_1",
+        "task_2",
+        "task_3",
+        "task_4"
+      ],
+      "dependencies": [
+        [
+          "task_3",
+          "task_0"
+        ],
+        [
+          "task_3",
+          "task_1"
+        ],
+        [
+          "task_3",
+          "task_2"
+        ],
+        [
+          "task_0",
+          "task_4"
+        ]
+      ],
+      "workers": 3
+    },
+    "u2:T1.1": {
+      "theory": "bipartite_vertex_cover",
+      "vertices": [
+        "v3",
+        "v4",
+        "v2",
+        "v5",
+        "v0",
+        "v1"
+      ],
+      "edges": [
+        [
+          "v0",
+          "v3"
+        ],
+        [
+          "v1",
+          "v4"
+        ],
+        [
+          "v2",
+          "v5"
+        ],
+        [
+          "v0",
+          "v4"
+        ],
+        [
+          "v2",
+          "v3"
+        ]
+      ],
+      "k": 3
+    }
+  },
+  "formal_records": {
+    "u1:T2.2b": {
+      "Antichain_size": 3,
+      "Antichain_members": [
+        "task_1",
+        "task_2",
+        "task_4"
+      ],
+      "Chain_cover": [
+        [
+          "task_1"
+        ],
+        [
+          "task_2"
+        ],
+        [
+          "task_3",
+          "task_0",
+          "task_4"
+        ]
+      ],
+      "Order": [
+        "task_3",
+        "task_0",
+        "task_1",
+        "task_2",
+        "task_4"
+      ],
+      "sat_certificate": {
+        "type": "chain_cover",
+        "cover": [
+          [
+            "task_1"
+          ],
+          [
+            "task_2"
+          ],
+          [
+            "task_3",
+            "task_0",
+            "task_4"
+          ]
+        ]
+      },
+      "unsat_certificate": null
+    },
+    "u2:T1.1": {
+      "tau": 3,
+      "Vertex_cover": [
+        "v0",
+        "v1",
+        "v2"
+      ],
+      "Max_matching": [
+        [
+          "v0",
+          "v3"
+        ],
+        [
+          "v1",
+          "v4"
+        ],
+        [
+          "v2",
+          "v5"
+        ]
+      ],
+      "sat_certificate": "SAT",
+      "unsat_certificate": null
+    },
+    "u3:T1.2": {
+      "tau": 3,
+      "L_min": 3,
+      "N_paths": 2,
+      "sat_certificate": "SAT"
+    }
+  }
+}

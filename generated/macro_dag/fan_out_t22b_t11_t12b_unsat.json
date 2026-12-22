@@ -1,0 +1,223 @@
+{
+  "format": "macro_dag",
+  "sat": false,
+  "twin_path": "fan_out_t22b_t11_t12b_sat.json",
+  "edges": [
+    {
+      "from": "u1:T2.2b.Antichain_size",
+      "to": "u2:T1.1.k",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "CAPACITY_ALLOCATION"
+    },
+    {
+      "from": "u1:T2.2b.Antichain_size",
+      "to": "u3:T1.2b.budget",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "CAPACITY_ALLOCATION"
+    }
+  ],
+  "unit_specs": {
+    "u2:T1.1": {
+      "theory": "bipartite_vertex_cover",
+      "vertices": [
+        "v1",
+        "v5",
+        "v0",
+        "v4",
+        "v3",
+        "v2"
+      ],
+      "edges": [
+        [
+          "v0",
+          "v3"
+        ],
+        [
+          "v1",
+          "v4"
+        ],
+        [
+          "v2",
+          "v5"
+        ]
+      ],
+      "k": 2
+    },
+    "u3:T1.2b": {
+      "theory": "weighted_exclusion",
+      "entities": [
+        "R0",
+        "L2",
+        "L0",
+        "L1",
+        "R1",
+        "R2"
+      ],
+      "conflicts": [
+        [
+          "L0",
+          "R2"
+        ],
+        [
+          "L1",
+          "R2"
+        ],
+        [
+          "L2",
+          "R2"
+        ]
+      ],
+      "weights": {
+        "L0": 5.0,
+        "L1": 4.0,
+        "L2": 3.0,
+        "R0": 1.0,
+        "R1": 3.0,
+        "R2": 2.0
+      },
+      "budget": 2,
+      "semantics": {
+        "budget_inclusive": true,
+        "conflicts_undirected": true,
+        "cover_requirement": "at_least_one_endpoint_per_conflict"
+      }
+    },
+    "u1:T2.2b": {
+      "theory": "parallel_workflow_cover",
+      "entities": [
+        "task_0",
+        "task_1",
+        "task_2",
+        "task_3"
+      ],
+      "dependencies": [
+        [
+          "task_2",
+          "task_0"
+        ],
+        [
+          "task_2",
+          "task_1"
+        ],
+        [
+          "task_0",
+          "task_3"
+        ]
+      ],
+      "workers": 3
+    }
+  },
+  "formal_records": {
+    "u1:T2.2b": {
+      "Antichain_size": 2,
+      "Antichain_members": [
+        "task_1",
+        "task_3"
+      ],
+      "Chain_cover": [
+        [
+          "task_1"
+        ],
+        [
+          "task_2",
+          "task_0",
+          "task_3"
+        ]
+      ],
+      "Order": [
+        "task_2",
+        "task_0",
+        "task_1",
+        "task_3"
+      ],
+      "sat_certificate": {
+        "type": "chain_cover",
+        "cover": [
+          [
+            "task_1"
+          ],
+          [
+            "task_2",
+            "task_0",
+            "task_3"
+          ]
+        ]
+      },
+      "unsat_certificate": null
+    },
+    "u2:T1.1": {
+      "tau": 3,
+      "Vertex_cover": null,
+      "Max_matching": [
+        [
+          "v2",
+          "v5"
+        ],
+        [
+          "v3",
+          "v0"
+        ],
+        [
+          "v4",
+          "v1"
+        ]
+      ],
+      "sat_certificate": null,
+      "unsat_certificate": {
+        "type": "matching",
+        "matching": [
+          [
+            "v2",
+            "v5"
+          ],
+          [
+            "v3",
+            "v0"
+          ],
+          [
+            "v4",
+            "v1"
+          ]
+        ],
+        "tau": 3,
+        "proof": "Koenig's theorem: min vertex cover size equals max matching size tau=3 > k=2",
+        "argument": "The 3 edges in the maximum matching form a Koenig certificate: no vertex cover of size < 3 can cover all matching edges since they are vertex-disjoint."
+      }
+    },
+    "u3:T1.2b": {
+      "cut_weight": 2.0,
+      "Cut_weight": 2.0,
+      "cover": [
+        "R2"
+      ],
+      "bipartition": [
+        [
+          "R0",
+          "R1",
+          "R2"
+        ],
+        [
+          "L0",
+          "L1",
+          "L2"
+        ]
+      ],
+      "flow_dict": {
+        "R0": {},
+        "R1": {},
+        "R2": {
+          "L2": 2.0,
+          "L0": 0,
+          "L1": 0
+        },
+        "L0": {},
+        "L1": {},
+        "L2": {}
+      },
+      "sat_certificate": "SAT",
+      "unsat_certificate": null
+    }
+  }
+}

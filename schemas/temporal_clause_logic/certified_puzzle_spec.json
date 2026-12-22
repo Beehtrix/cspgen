@@ -1,0 +1,499 @@
+{
+  "$defs": {
+    "AssertionClause": {
+      "additionalProperties": false,
+      "description": "Unit temporal assertion forcing lit to hold.",
+      "properties": {
+        "type": {
+          "const": "assertion",
+          "title": "Type",
+          "type": "string"
+        },
+        "lit": {
+          "$ref": "#/$defs/ClauseLiteral"
+        }
+      },
+      "required": [
+        "type",
+        "lit"
+      ],
+      "title": "AssertionClause",
+      "type": "object"
+    },
+    "ClauseLiteral": {
+      "additionalProperties": false,
+      "description": "A temporal literal referencing a proposition, polarity, and optional step.",
+      "properties": {
+        "var": {
+          "description": "Proposition name.",
+          "minLength": 1,
+          "title": "Var",
+          "type": "string"
+        },
+        "negated": {
+          "description": "True when the literal is negated.",
+          "title": "Negated",
+          "type": "boolean"
+        },
+        "step": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional discrete time step >= 0; omit for stepless clauses.",
+          "title": "Step"
+        }
+      },
+      "required": [
+        "var",
+        "negated"
+      ],
+      "title": "ClauseLiteral",
+      "type": "object"
+    },
+    "DisjunctionClause": {
+      "additionalProperties": false,
+      "description": "Binary temporal disjunction literals[0] or literals[1].",
+      "properties": {
+        "type": {
+          "const": "disjunction",
+          "title": "Type",
+          "type": "string"
+        },
+        "literals": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/ClauseLiteral"
+            },
+            {
+              "$ref": "#/$defs/ClauseLiteral"
+            }
+          ],
+          "title": "Literals",
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "literals"
+      ],
+      "title": "DisjunctionClause",
+      "type": "object"
+    },
+    "ImplicationClause": {
+      "additionalProperties": false,
+      "description": "Directed temporal implication ante -> cons.",
+      "properties": {
+        "type": {
+          "const": "implication",
+          "title": "Type",
+          "type": "string"
+        },
+        "ante": {
+          "$ref": "#/$defs/ClauseLiteral"
+        },
+        "cons": {
+          "$ref": "#/$defs/ClauseLiteral"
+        }
+      },
+      "required": [
+        "type",
+        "ante",
+        "cons"
+      ],
+      "title": "ImplicationClause",
+      "type": "object"
+    },
+    "TemporalClauseLogicSatCertificate": {
+      "additionalProperties": false,
+      "description": "SAT witness certificate storing per-proposition truth trajectories.",
+      "properties": {
+        "type": {
+          "const": "truth_assignment",
+          "title": "Type",
+          "type": "string"
+        },
+        "assignment": {
+          "additionalProperties": {
+            "items": {
+              "type": "boolean"
+            },
+            "type": "array"
+          },
+          "description": "Mapping from proposition name to boolean list of length horizon + 1.",
+          "title": "Assignment",
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "assignment"
+      ],
+      "title": "TemporalClauseLogicSatCertificate",
+      "type": "object"
+    },
+    "TemporalClauseLogicSemantics": {
+      "additionalProperties": false,
+      "description": "Explicit operational semantics for temporal_clause_logic specs.",
+      "properties": {
+        "horizon_steps_inclusive": {
+          "const": true,
+          "default": true,
+          "description": "True: discrete time steps are 0..horizon inclusive (horizon + 1 total time points).",
+          "title": "Horizon Steps Inclusive",
+          "type": "boolean"
+        },
+        "stepless_quantification": {
+          "const": "forall_steps_0_to_horizon",
+          "default": "forall_steps_0_to_horizon",
+          "description": "Clauses whose literals omit step (step=null) must hold at every time step t in 0..horizon.",
+          "title": "Stepless Quantification",
+          "type": "string"
+        },
+        "implication_direction": {
+          "const": "ante_implies_cons",
+          "default": "ante_implies_cons",
+          "description": "Implication clauses enforce (not ante) or cons.",
+          "title": "Implication Direction",
+          "type": "string"
+        }
+      },
+      "title": "TemporalClauseLogicSemantics",
+      "type": "object"
+    },
+    "TemporalClauseLogicUnsatCertificate": {
+      "additionalProperties": false,
+      "description": "UNSAT certificate storing a contradiction node and its closed SCC.",
+      "properties": {
+        "type": {
+          "const": "contradiction",
+          "title": "Type",
+          "type": "string"
+        },
+        "var": {
+          "description": "Contradictory proposition name.",
+          "minLength": 1,
+          "title": "Var",
+          "type": "string"
+        },
+        "step": {
+          "description": "Contradictory time step >= 0.",
+          "minimum": 0,
+          "title": "Step",
+          "type": "integer"
+        },
+        "scc": {
+          "description": "Maximal strongly connected component containing var(step) and ~var(step).",
+          "items": {
+            "$ref": "#/$defs/TimeStampedLiteral"
+          },
+          "minItems": 2,
+          "title": "Scc",
+          "type": "array"
+        },
+        "proof": {
+          "description": "Human-readable ASCII proof statement.",
+          "minLength": 1,
+          "title": "Proof",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "var",
+        "step",
+        "scc",
+        "proof"
+      ],
+      "title": "TemporalClauseLogicUnsatCertificate",
+      "type": "object"
+    },
+    "TimeStampedLiteral": {
+      "additionalProperties": false,
+      "description": "Concrete time-stamped literal node in an UNSAT contradiction SCC.",
+      "properties": {
+        "var": {
+          "description": "Proposition name.",
+          "minLength": 1,
+          "title": "Var",
+          "type": "string"
+        },
+        "step": {
+          "description": "Discrete time step >= 0.",
+          "minimum": 0,
+          "title": "Step",
+          "type": "integer"
+        },
+        "negated": {
+          "description": "True when the literal is negated.",
+          "title": "Negated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "var",
+        "step",
+        "negated"
+      ],
+      "title": "TimeStampedLiteral",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Enriched spec written by backward_synthesizer.py and the catalog pipeline.\nInherits all TemporalClauseLogicSpec fields.",
+  "properties": {
+    "theory": {
+      "const": "temporal_clause_logic",
+      "default": "temporal_clause_logic",
+      "title": "Theory",
+      "type": "string"
+    },
+    "propositions": {
+      "description": "All proposition names. Must be non-empty unique strings.",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Propositions",
+      "type": "array"
+    },
+    "horizon": {
+      "description": "Discrete time horizon T >= 1 (steps 0..T).",
+      "minimum": 1,
+      "title": "Horizon",
+      "type": "integer"
+    },
+    "clauses": {
+      "description": "Temporal 2-SAT clauses over propositions.",
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "assertion": "#/$defs/AssertionClause",
+            "disjunction": "#/$defs/DisjunctionClause",
+            "implication": "#/$defs/ImplicationClause"
+          },
+          "propertyName": "type"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/ImplicationClause"
+          },
+          {
+            "$ref": "#/$defs/DisjunctionClause"
+          },
+          {
+            "$ref": "#/$defs/AssertionClause"
+          }
+        ]
+      },
+      "minItems": 1,
+      "title": "Clauses",
+      "type": "array"
+    },
+    "semantics": {
+      "$ref": "#/$defs/TemporalClauseLogicSemantics",
+      "description": "Explicit operational semantics disambiguating inclusive 0..horizon steps, universal quantification of stepless clauses, and ante -> cons implication direction."
+    },
+    "Model": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "items": {
+              "type": "boolean"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Satisfying truth trajectory per proposition (length horizon + 1). None on UNSAT.",
+      "title": "Model"
+    },
+    "true_count": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Total count of True time-stamped variables across all propositions and steps. None on UNSAT.",
+      "title": "True Count"
+    },
+    "sat": {
+      "description": "True when the temporal 2-SAT instance is satisfiable.",
+      "title": "Sat",
+      "type": "boolean"
+    },
+    "name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Catalog entry name (catalog only).",
+      "title": "Name"
+    },
+    "twin_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Filename of the companion twin file. None for catalog entries.",
+      "title": "Twin Path"
+    },
+    "uniqueness_by": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Mechanism establishing SAT model uniqueness. None on UNSAT.",
+      "title": "Uniqueness By"
+    },
+    "contradiction_var": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Contradictory proposition name on UNSAT. None on SAT.",
+      "title": "Contradiction Var"
+    },
+    "contradiction_step": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Contradictory time step >= 0 on UNSAT. None on SAT.",
+      "title": "Contradiction Step"
+    },
+    "contradiction_scc": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/TimeStampedLiteral"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Maximal contradiction SCC on UNSAT. None on SAT.",
+      "title": "Contradiction Scc"
+    },
+    "unsat_reason": {
+      "anyOf": [
+        {
+          "const": "contradiction",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "UNSAT reason tag ('contradiction'). None on SAT.",
+      "title": "Unsat Reason"
+    },
+    "sat_certificate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TemporalClauseLogicSatCertificate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Truth-assignment certificate proving SAT. None on UNSAT."
+    },
+    "unsat_certificate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TemporalClauseLogicUnsatCertificate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "SCC contradiction certificate proving UNSAT. None on SAT."
+    },
+    "n": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Proposition count metadata. Equals len(propositions) when present.",
+      "title": "N"
+    },
+    "solver_agreement": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Solvers that certified this entry (e.g. 'NetworkX+BF').",
+      "title": "Solver Agreement"
+    }
+  },
+  "required": [
+    "propositions",
+    "horizon",
+    "clauses",
+    "sat"
+  ],
+  "title": "CertifiedTemporalClauseLogicSpec",
+  "type": "object"
+}

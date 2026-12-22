@@ -1,0 +1,14 @@
+{
+  "domain": "xenoforge",
+  "description": "Xeno-resonance blade synthesis: raw crust extraction through symbiote integration.",
+  "entities": [
+    "extract_xenolith_ore",
+    "plasma_liquefy_matrix",
+    "hyperfold_lattice",
+    "quench_in_cryo_ammonia",
+    "sonic_hone_edge",
+    "inscribe_neural_glyphs",
+    "graft_symbiote_grip",
+    "polarize_sheen_cortex"
+  ]
+}

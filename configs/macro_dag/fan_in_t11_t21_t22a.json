@@ -1,0 +1,87 @@
+{
+  "unsat_pattern": "upstream_induced",
+  "unsat_target_unit": "u3:T2.2a",
+  "edges": [
+    {
+      "from": "u1:T1.1.Vertex_cover",
+      "to": "u3:T2.2a.entities",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "SUBSET_ACTIVATION"
+    },
+    {
+      "from": "u2:T2.1.Longest_path_hops",
+      "to": "u3:T2.2a.deadline",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "TIME_CONSUMPTION"
+    }
+  ],
+  "units": {
+    "u1:T1.1": {
+      "synthesizer_params": {
+        "target_tau": 3,
+        "unique_cover": true
+      }
+    },
+    "u2:T2.1": {
+      "synthesizer_params": {
+        "budget": 500
+      }
+    },
+    "u3:T2.2a": {
+      "fixed_spec": {
+        "theory": "critical_path_scheduling",
+        "entities": ["v0", "v1", "v2", "v3", "v4", "v5", "v6"],
+        "dependencies": [
+          ["v0", "v1"],
+          ["v0", "v4"],
+          ["v3", "v1"],
+          ["v3", "v4"],
+          ["v1", "v2"],
+          ["v1", "v5"],
+          ["v4", "v2"],
+          ["v4", "v5"],
+          ["v3", "v6"],
+          ["v6", "v5"]
+        ],
+        "durations": {
+          "v0": 2,
+          "v1": 1,
+          "v2": 2,
+          "v3": 3,
+          "v4": 2,
+          "v5": 1,
+          "v6": 2
+        },
+        "deadline": 10
+      },
+      "fixed_spec_unsat": {
+        "theory": "critical_path_scheduling",
+        "entities": ["v0", "v1", "v2", "v3", "v4", "v5", "v6"],
+        "dependencies": [
+          ["v0", "v1"],
+          ["v0", "v4"],
+          ["v3", "v1"],
+          ["v3", "v4"],
+          ["v1", "v2"],
+          ["v1", "v5"],
+          ["v4", "v2"],
+          ["v4", "v5"],
+          ["v3", "v6"],
+          ["v6", "v5"]
+        ],
+        "durations": {
+          "v0": 2,
+          "v1": 1,
+          "v2": 2,
+          "v3": 3,
+          "v4": 2,
+          "v5": 1,
+          "v6": 2
+        },
+        "deadline": 10
+      }
+    }
+  }
+}

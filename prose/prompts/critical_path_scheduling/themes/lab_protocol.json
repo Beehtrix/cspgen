@@ -1,0 +1,28 @@
+{
+  "entity_names": [
+    "LysisRun",
+    "ElutionPass",
+    "DialysisLoop",
+    "GradientRun",
+    "CentrifugeSpin",
+    "ThermalRamp",
+    "AnnealHold",
+    "ExtendCycle",
+    "ColumnWash",
+    "DigestPhase",
+    "DenaturePulse",
+    "HybridizeWait",
+    "WashStringency",
+    "ScanAcquire",
+    "ImageCapture",
+    "CalibrateRun",
+    "DesaltStep",
+    "ConcentratePass",
+    "ReadoutPhase",
+    "VerifyRun",
+    "FreezeRamp",
+    "ThawHold",
+    "DryCycle",
+    "SealBatch"
+  ]
+}

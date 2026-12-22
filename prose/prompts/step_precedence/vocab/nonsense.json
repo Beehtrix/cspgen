@@ -1,0 +1,14 @@
+{
+  "domain": "nonsense",
+  "description": "Invented process vocabulary with no real-world equivalence. No physical or causal prior exists between any pair of terms. Use for prose evaluation to ensure the model encodes only the schema's dependency edges and cannot substitute open-world domain knowledge.",
+  "entities": [
+    "quelm_stave",
+    "vreck_loam",
+    "blinth_rove",
+    "groven_sith",
+    "trevok_zeld",
+    "sthanu_polt",
+    "droven_yex",
+    "fluink_corm"
+  ]
+}

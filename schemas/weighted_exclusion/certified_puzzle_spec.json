@@ -1,0 +1,387 @@
+{
+  "$defs": {
+    "MinCutUnsatCertificate": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "min_cut",
+          "title": "Type",
+          "type": "string"
+        },
+        "cut_weight": {
+          "description": "Min cut weight; equals tau_w(G).",
+          "exclusiveMinimum": 0,
+          "title": "Cut Weight",
+          "type": "number"
+        },
+        "bipartition": {
+          "description": "(V_L, V_R) sorted entity name lists.",
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ],
+          "title": "Bipartition",
+          "type": "array"
+        },
+        "cut_partition": {
+          "description": "(S\\{s}, T\\{t}) sorted entity name lists.",
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ],
+          "title": "Cut Partition",
+          "type": "array"
+        },
+        "flow_dict": {
+          "additionalProperties": {
+            "additionalProperties": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "type": "object"
+          },
+          "description": "Entity-to-entity flows (s and t rows stripped).",
+          "title": "Flow Dict",
+          "type": "object"
+        },
+        "proof": {
+          "description": "One-line proof statement.",
+          "title": "Proof",
+          "type": "string"
+        },
+        "argument": {
+          "description": "Detailed argument why no lighter cover exists.",
+          "title": "Argument",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "cut_weight",
+        "bipartition",
+        "cut_partition",
+        "flow_dict",
+        "proof",
+        "argument"
+      ],
+      "title": "MinCutUnsatCertificate",
+      "type": "object"
+    },
+    "WeightedExclusionSatCertificate": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "min_cover",
+          "title": "Type",
+          "type": "string"
+        },
+        "cover": {
+          "description": "Entity names in the minimum weighted cover.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Cover",
+          "type": "array"
+        },
+        "cover_weight": {
+          "description": "Total weight of the cover; equals tau_w(G).",
+          "minimum": 0,
+          "title": "Cover Weight",
+          "type": "number"
+        },
+        "proof": {
+          "description": "One-line proof statement.",
+          "title": "Proof",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "cover",
+        "cover_weight",
+        "proof"
+      ],
+      "title": "WeightedExclusionSatCertificate",
+      "type": "object"
+    },
+    "WeightedExclusionSemantics": {
+      "additionalProperties": false,
+      "description": "Explicit operational semantics for weighted_exclusion specs.",
+      "properties": {
+        "budget_inclusive": {
+          "const": true,
+          "default": true,
+          "description": "True: SAT iff selected vertex cover total weight <= budget.",
+          "title": "Budget Inclusive",
+          "type": "boolean"
+        },
+        "conflicts_undirected": {
+          "const": true,
+          "default": true,
+          "description": "True: each [u, v] pair in conflicts is symmetric / unordered.",
+          "title": "Conflicts Undirected",
+          "type": "boolean"
+        },
+        "cover_requirement": {
+          "const": "at_least_one_endpoint_per_conflict",
+          "default": "at_least_one_endpoint_per_conflict",
+          "description": "For every conflict [u, v], at least one of u or v must be included in the cover.",
+          "title": "Cover Requirement",
+          "type": "string"
+        }
+      },
+      "title": "WeightedExclusionSemantics",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Enriched spec written by backward_synthesizer.py and the catalog pipeline.\nInherits all WeightedExclusionSpec fields.\n\nFor SAT:  cover, bipartition, flow_dict, sat_certificate are present;\n          cut_partition and unsat_certificate are None.\n          Strong duality (|f*| == cover_weight == cut_weight) certifies exact SAT\n          optimality (tau_w(G) = w(cover)) in O(|V|+|E|) without re-running a solver.\nFor UNSAT: bipartition, cut_partition, flow_dict, unsat_certificate are present;\n           cover and sat_certificate are None.\nbipartition and flow_dict are required on both branches.",
+  "properties": {
+    "theory": {
+      "const": "weighted_exclusion",
+      "default": "weighted_exclusion",
+      "title": "Theory",
+      "type": "string"
+    },
+    "entities": {
+      "description": "All entity names. Must be unique.",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 2,
+      "title": "Entities",
+      "type": "array"
+    },
+    "conflicts": {
+      "description": "Undirected conflicts as [[u, v], ...]. Endpoints must be in entities.",
+      "items": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Conflicts",
+      "type": "array"
+    },
+    "weights": {
+      "additionalProperties": {
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "description": "Per-entity weights. All entity names present; all values > 0.",
+      "title": "Weights",
+      "type": "object"
+    },
+    "budget": {
+      "description": "Weight budget W >= 0.",
+      "minimum": 0,
+      "title": "Budget",
+      "type": "number"
+    },
+    "semantics": {
+      "$ref": "#/$defs/WeightedExclusionSemantics",
+      "description": "Explicit operational semantics disambiguating inclusive budget (total weight <= budget), undirected conflicts, and vertex-cover endpoint inclusion."
+    },
+    "cut_weight": {
+      "description": "Min weighted vertex cover weight tau_w(G).",
+      "minimum": 0,
+      "title": "Cut Weight",
+      "type": "number"
+    },
+    "sat": {
+      "description": "True when a weighted cover of total weight <= budget exists.",
+      "title": "Sat",
+      "type": "boolean"
+    },
+    "twin_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Filename of the companion twin file. None for catalog entries.",
+      "title": "Twin Path"
+    },
+    "cover": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Minimum weighted cover. Present on SAT instances; None on UNSAT.",
+      "title": "Cover"
+    },
+    "bipartition": {
+      "description": "(V_L, V_R) sorted. Required on both SAT and UNSAT.",
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      ],
+      "title": "Bipartition",
+      "type": "array"
+    },
+    "cut_partition": {
+      "anyOf": [
+        {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ],
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "(S\\{s}, T\\{t}) sorted. Required on UNSAT instances; None on SAT.",
+      "title": "Cut Partition"
+    },
+    "flow_dict": {
+      "additionalProperties": {
+        "additionalProperties": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "type": "object"
+      },
+      "description": "Entity-to-entity max-flow co-certificate (s and t rows stripped). Required on both SAT and UNSAT.",
+      "title": "Flow Dict",
+      "type": "object"
+    },
+    "sat_certificate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/WeightedExclusionSatCertificate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Cover certificate proving SAT. None on UNSAT instances."
+    },
+    "unsat_certificate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MinCutUnsatCertificate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Min-cut certificate proving UNSAT. None on SAT instances."
+    },
+    "n": {
+      "anyOf": [
+        {
+          "minimum": 2,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Entity count. Equals len(entities).",
+      "title": "N"
+    },
+    "solver_agreement": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Solvers that certified this entry (e.g. 'NetworkX').",
+      "title": "Solver Agreement"
+    },
+    "name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Catalog entry name (catalog only).",
+      "title": "Name"
+    }
+  },
+  "required": [
+    "entities",
+    "weights",
+    "budget",
+    "cut_weight",
+    "sat",
+    "bipartition",
+    "flow_dict"
+  ],
+  "title": "CertifiedWeightedExclusionSpec",
+  "type": "object"
+}

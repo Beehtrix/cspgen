@@ -1,0 +1,29 @@
+{
+  "edges": [
+    {
+      "from": "u1:T2.2b.Antichain_size",
+      "to": "u2:T1.1.k",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "CAPACITY_ALLOCATION"
+    },
+    {
+      "from": "u2:T1.1.Vertex_cover_size",
+      "to": "u3:T1.2.capacity",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "CAPACITY_ALLOCATION"
+    }
+  ],
+  "units": {
+    "u1:T2.2b": {
+      "synthesizer_params": {}
+    },
+    "u2:T1.1": {
+      "synthesizer_params": {}
+    },
+    "u3:T1.2": {
+      "synthesizer_params": {"target_tau": 3, "n_objects": 7}
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "entity_names": [
+    "GateOpen",
+    "DockReady",
+    "SealIntact",
+    "PumpActive",
+    "LightLit",
+    "HornReady",
+    "TideHigh",
+    "WindCalm",
+    "CraneArmed",
+    "RailClear",
+    "LockDry",
+    "BuoyOnline",
+    "RadarSpin",
+    "RadioLive",
+    "ChartValid",
+    "FuelFull",
+    "CrewReady",
+    "LineTaut",
+    "ValveShut",
+    "HatchClosed",
+    "RampDown",
+    "WinchLocked",
+    "GaugeGreen",
+    "PassGranted"
+  ]
+}

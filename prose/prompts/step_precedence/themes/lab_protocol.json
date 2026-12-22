@@ -1,0 +1,28 @@
+{
+  "entity_names": [
+    "GlovePrep",
+    "HoodPurge",
+    "BenchWipe",
+    "PipetteZero",
+    "SampleThaw",
+    "SpinCycle",
+    "DilutionMix",
+    "PhAdjust",
+    "SlideMount",
+    "StainWash",
+    "LaserAlign",
+    "FilterRinse",
+    "IncubateHold",
+    "ColdQuench",
+    "AliquotSplit",
+    "LabelPrint",
+    "SpectraRead",
+    "AssayZero",
+    "ControlSpike",
+    "PlateSeal",
+    "WasteAutoclave",
+    "LogArchive",
+    "CleanShutdown",
+    "ChamberLock"
+  ]
+}

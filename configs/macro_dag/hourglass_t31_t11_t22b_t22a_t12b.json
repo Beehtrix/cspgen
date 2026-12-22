@@ -1,0 +1,147 @@
+{
+  "unsat_pattern": "upstream_induced",
+  "unsat_target_unit": "u3:T2.2b",
+  "edges": [
+    {
+      "from": "u1:T3.1.True_count",
+      "to": "u3:T2.2b.workers",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "POPULATION_CAPACITY"
+    },
+    {
+      "from": "u2:T1.1.Vertex_cover",
+      "to": "u3:T2.2b.entities",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "SUBSET_ACTIVATION"
+    },
+    {
+      "from": "u3:T2.2b.Antichain_members",
+      "to": "u4:T2.2a.entities",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "SUBSET_ACTIVATION"
+    },
+    {
+      "from": "u3:T2.2b.Antichain_size",
+      "to": "u5:T1.2b.budget",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "CAPACITY_ALLOCATION"
+    }
+  ],
+  "units": {
+    "u1:T3.1": {
+      "fixed_spec": {
+        "theory": "binary_clause_logic",
+        "propositions": ["prop_0", "prop_1", "prop_2", "prop_3"],
+        "clauses": [
+          {"type": "assertion", "lit": {"var": "prop_0", "negated": false}},
+          {"type": "implication", "ante": {"var": "prop_0", "negated": false}, "cons": {"var": "prop_1", "negated": false}},
+          {"type": "implication", "ante": {"var": "prop_1", "negated": false}, "cons": {"var": "prop_2", "negated": false}},
+          {"type": "assertion", "lit": {"var": "prop_3", "negated": true}}
+        ]
+      },
+      "fixed_spec_unsat": {
+        "theory": "binary_clause_logic",
+        "propositions": ["prop_0", "prop_1", "prop_2", "prop_3"],
+        "clauses": [
+          {"type": "assertion", "lit": {"var": "prop_0", "negated": false}},
+          {"type": "implication", "ante": {"var": "prop_0", "negated": false}, "cons": {"var": "prop_1", "negated": false}},
+          {"type": "assertion", "lit": {"var": "prop_2", "negated": true}},
+          {"type": "assertion", "lit": {"var": "prop_3", "negated": true}}
+        ]
+      }
+    },
+    "u2:T1.1": {
+      "synthesizer_params": {
+        "target_tau": 4,
+        "unique_cover": true
+      }
+    },
+    "u3:T2.2b": {
+      "fixed_spec": {
+        "theory": "parallel_workflow_cover",
+        "entities": ["v0", "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8"],
+        "dependencies": [
+          ["v0", "v1"],
+          ["v0", "v2"],
+          ["v0", "v5"],
+          ["v4", "v1"],
+          ["v4", "v5"],
+          ["v6", "v7"],
+          ["v7", "v8"]
+        ],
+        "workers": 4
+      },
+      "fixed_spec_unsat": {
+        "theory": "parallel_workflow_cover",
+        "entities": ["v0", "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8"],
+        "dependencies": [
+          ["v0", "v1"],
+          ["v0", "v2"],
+          ["v0", "v5"],
+          ["v4", "v1"],
+          ["v4", "v5"],
+          ["v6", "v7"],
+          ["v7", "v8"]
+        ],
+        "workers": 4
+      }
+    },
+    "u4:T2.2a": {
+      "fixed_spec": {
+        "theory": "critical_path_scheduling",
+        "entities": ["v0", "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8"],
+        "dependencies": [
+          ["v0", "v1"],
+          ["v2", "v3"],
+          ["v4", "v5"],
+          ["v6", "v7"],
+          ["v7", "v8"]
+        ],
+        "durations": {
+          "v0": 2,
+          "v1": 2,
+          "v2": 2,
+          "v3": 2,
+          "v4": 2,
+          "v5": 2,
+          "v6": 2,
+          "v7": 2,
+          "v8": 2
+        },
+        "deadline": 4
+      },
+      "fixed_spec_unsat": {
+        "theory": "critical_path_scheduling",
+        "entities": ["v0", "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8"],
+        "dependencies": [
+          ["v0", "v1"],
+          ["v2", "v3"],
+          ["v4", "v5"],
+          ["v6", "v7"],
+          ["v7", "v8"]
+        ],
+        "durations": {
+          "v0": 2,
+          "v1": 2,
+          "v2": 2,
+          "v3": 2,
+          "v4": 2,
+          "v5": 2,
+          "v6": 2,
+          "v7": 2,
+          "v8": 2
+        },
+        "deadline": 4
+      }
+    },
+    "u5:T1.2b": {
+      "synthesizer_params": {
+        "target_cut_weight": 3
+      }
+    }
+  }
+}

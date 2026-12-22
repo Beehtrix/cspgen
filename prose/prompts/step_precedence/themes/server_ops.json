@@ -1,0 +1,28 @@
+{
+  "entity_names": [
+    "KeyRotate",
+    "CertSign",
+    "SchemaMigrate",
+    "SeedApply",
+    "HealthProbe",
+    "DnsFlip",
+    "CacheWarm",
+    "PoolDrain",
+    "CanaryStart",
+    "MetricsCheck",
+    "LogFlush",
+    "SnapshotTake",
+    "BackupVerify",
+    "FirewallSync",
+    "RouteUpdate",
+    "QuotaBump",
+    "ConfigReload",
+    "SecretMount",
+    "MeshJoin",
+    "LeaseRenew",
+    "ShardRebalance",
+    "QueuePause",
+    "TrafficShift",
+    "AuditCommit"
+  ]
+}

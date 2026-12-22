@@ -1,0 +1,1809 @@
+[
+  {
+    "graph6": "D??",
+    "n": 5,
+    "N": 6,
+    "tau": 0,
+    "capacity": 1,
+    "alcuin": 1,
+    "solvable_at_tau": true,
+    "L_min": 9,
+    "N_paths": 120,
+    "regime": "shuttle",
+    "predicates": {
+      "can_split": false,
+      "is_k1k_star": false,
+      "can_ordered_4cross": false,
+      "is_k32_deadlocked": false,
+      "can_5cross": false
+    },
+    "objects": [
+      "E",
+      "A",
+      "B",
+      "C",
+      "D",
+      "F"
+    ],
+    "predation": [],
+    "witness": [
+      {
+        "step": 1,
+        "cargo": [
+          "A"
+        ],
+        "dir": "L->R"
+      },
+      {
+        "step": 2,
+        "cargo": [],
+        "dir": "R->L"
+      },
+      {
+        "step": 3,
+        "cargo": [
+          "B"
+        ],
+        "dir": "L->R"
+      },
+      {
+        "step": 4,
+        "cargo": [],
+        "dir": "R->L"
+      },
+      {
+        "step": 5,
+        "cargo": [
+          "C"
+        ],
+        "dir": "L->R"
+      },
+      {
+        "step": 6,
+        "cargo": [],
+        "dir": "R->L"
+      },
+      {
+        "step": 7,
+        "cargo": [
+          "D"
+        ],
+        "dir": "L->R"
+      },
+      {
+        "step": 8,
+        "cargo": [],
+        "dir": "R->L"
+      },
+      {
+        "step": 9,
+        "cargo": [
+          "F"
+        ],
+        "dir": "L->R"
+      }
+    ],
+    "optimality_certificate": {
+      "type": "structural",
+      "theorem": "Q7",
+      "preconditions": {
+        "tau": 0,
+        "predation_edge_count": 0
+      },
+      "lower_bound_formula": "2 * n - 1",
+      "proven_lower_bound": 9,
+      "witness_length": 9,
+      "parity": "odd",
+      "claim": "Empty predation -> L_min = 2n-1 (Q7, proved all n)"
+    },
+    "unsolvability_certificate": null,
+    "puzzle_grade": {
+      "tier": "REJECT",
+      "score": 0,
+      "n_backtracking_steps": 0,
+      "unique_solution": false,
+      "rejection_reasons": [
+        "tau_less_than_2",
+        "all_returns_empty",
+        "n_paths_exceeds_64"
+      ]
+    },
+    "theory": "pair_exclusion",
+    "escort": "E",
+    "start": {
+      "E": "L",
+      "A": "L",
+      "B": "L",
+      "C": "L",
+      "D": "L",
+      "F": "L"
+    },
+    "goal": {
+      "E": "R",
+      "A": "R",
+      "B": "R",
+      "C": "R",
+      "D": "R",
+      "F": "R"
+    },
+    "sat_certificate": "SAT",
+    "unsat_certificate": null,
+    "unsat_twin": null,
+    "solver_agreement": "Z3+BFS x NetworkX",
+    "sat": true
+  },
+  {
+    "graph6": "D?_",
+    "n": 5,
+    "N": 6,
+    "tau": 1,
+    "capacity": 1,
+    "alcuin": 1,
+    "solvable_at_tau": true,
+    "L_min": 9,
+    "N_paths": 12,
+    "regime": "shuttle",
+    "predicates": {
+      "can_split": false,
+      "is_k1k_star": false,
+      "can_ordered_4cross": false,
+      "is_k32_deadlocked": false,
+      "can_5cross": false
+    },
+    "objects": [
+      "E",
+      "A",
+      "B",
+      "C",
+      "D",
+      "F"
+    ],
+    "predation": [
+      [
+        "A",
+        "F"
+      ]
+    ],
+    "witness": [
+      {
+        "step": 1,
+        "cargo": [
+          "A"
+        ],
+        "dir": "L->R"
+      },
+      {
+        "step": 2,
+        "cargo": [],
+        "dir": "R->L"
+      },
+      {
+        "step": 3,
+        "cargo": [
+          "B"
+        ],
+        "dir": "L->R"
+      },
+      {
+        "step": 4,
+        "cargo": [],
+        "dir": "R->L"
+      },
+      {
+        "step": 5,
+        "cargo": [
+          "C"
+        ],
+        "dir": "L->R"
+      },
+      {
+        "step": 6,
+        "cargo": [],
+        "dir": "R->L"
+      },
+      {
+        "step": 7,
+        "cargo": [
+          "D"
+        ],
+        "dir": "L->R"
+      },
+      {
+        "step": 8,
+        "cargo": [],
+        "dir": "R->L"
+      },
+      {
+        "step": 9,
+        "cargo": [
+          "F"
+        ],
+        "dir": "L->R"
+      }
+    ],
+    "optimality_certificate": {
+      "type": "structural",
+      "theorem": "Q8",
+      "preconditions": {
+        "tau": 1,
+        "predation_edge_count": 1
+      },
+      "lower_bound_formula": "2 * n - 1",
+      "proven_lower_bound": 9,
+      "witness_length": 9,
+      "parity": "odd",
+      "claim": "K_{1,1} predation -> L_min = 2n-1 (Q8/E26, confirmed n=4..8)"
+    },
+    "unsolvability_certificate": null,
+    "puzzle_grade": {
+      "tier": "REJECT",
+      "score": 0,
+      "n_backtracking_steps": 0,
+      "unique_solution": false,
+      "rejection_reasons": [
+        "tau_less_than_2",
+        "all_returns_empty"
+      ]
+    },
+    "theory": "pair_exclusion",
+    "escort": "E",
+    "start": {
+      "E": "L",
+      "A": "L",
+      "B": "L",
+      "C": "L",
+      "D": "L",
+      "F": "L"
+    },
+    "goal": {
+      "E": "R",
+      "A": "R",
+      "B": "R",
+      "C": "R",
+      "D": "R",
+      "F": "R"
+    },
+    "sat_certificate": "SAT",
+    "unsat_certificate": {
+      "type": "structural",
+      "theorem": "Koenig",
+      "capacity": 0,
+      "tau": 1,
+      "matching": [
+        [
+          "F",
+          "A"
+        ]
+      ],
+      "proof": "maximum matching of size tau(G); cap < tau(G) is structurally UNSAT",
+      "argument": "The predation graph has a maximum matching of size 1: (F,A). These 1 pair(s) share no objects. At capacity 0, the escort can accompany at most 0 non-escort object(s) per crossing, so at least one predation pair is always unsupervised on a bank. No valid crossing sequence exists."
+    },
+    "unsat_twin": {
+      "capacity": 0,
+      "proof": "structural: capacity < tau(G)"
+    },
+    "solver_agreement": "Z3+BFS x NetworkX",
+    "sat": true
+  },
+  {
+    "graph6": "DCO",
+    "n": 5,
+    "N": 6,
+    "tau": 2,
+    "capacity": 2,
+    "alcuin": 2,
+    "solvable_at_tau": true,
+    "L_min": 5,
+    "N_paths": 36,
+    "regime": "shuttle",
+    "predicates": {
+      "can_split": false,
+      "is_k1k_star": false,
+      "can_ordered_4cross": true,
+      "is_k32_deadlocked": false,
+      "can_5cross": true
+    },
+    "objects": [
+      "E",
+      "A",
+      "B",
+      "C",
+      "D",
+      "F"
+    ],
+    "predation": [
+      [
+        "A",
+        "D"
+      ],
+      [
+        "B",
+        "F"
+      ]
+    ],
+    "witness": [
+      {
+        "step": 1,
+        "cargo": [
+          "A",
+          "B"
+        ],
+        "dir": "L->R"
+      },
+      {
+        "step": 2,
+        "cargo": [],
+        "dir": "R->L"
+      },
+      {
+        "step": 3,
+        "cargo": [
+          "C"
+        ],
+        "dir": "L->R"
+      },
+      {
+        "step": 4,
+        "cargo": [],
+        "dir": "R->L"
+      },
+      {
+        "step": 5,
+        "cargo": [
+          "D",
+          "F"
+        ],
+        "dir": "L->R"
+      }
+    ],
+    "optimality_certificate": {
+      "type": "bfs_frontier",
+      "proven_lower_bound": 5,
+      "witness_length": 5,
+      "frontier_sizes": [
+        1,
+        4,
+        8,
+        13,
+        9
+      ],
+      "frontier_store": null,
+      "parity": "odd"
+    },
+    "unsolvability_certificate": null,
+    "puzzle_grade": {
+      "tier": "REJECT",
+      "score": 0,
+      "n_backtracking_steps": 0,
+      "unique_solution": false,
+      "rejection_reasons": [
+        "all_returns_empty"
+      ]
+    },
+    "theory": "pair_exclusion",
+    "escort": "E",
+    "start": {
+      "E": "L",
+      "A": "L",
+      "B": "L",
+      "C": "L",
+      "D": "L",
+      "F": "L"
+    },
+    "goal": {
+      "E": "R",
+      "A": "R",
+      "B": "R",
+      "C": "R",
+      "D": "R",
+      "F": "R"
+    },
+    "sat_certificate": "SAT",
+    "unsat_certificate": {
+      "type": "structural",
+      "theorem": "Koenig",
+      "capacity": 1,
+      "tau": 2,
+      "matching": [
+        [
+          "D",
+          "A"
+        ],
+        [
+          "F",
+          "B"
+        ]
+      ],
+      "proof": "maximum matching of size tau(G); cap < tau(G) is structurally UNSAT",
+      "argument": "The predation graph has a maximum matching of size 2: (D,A), (F,B). These 2 pair(s) share no objects. At capacity 1, the escort can accompany at most 1 non-escort object(s) per crossing, so at least one predation pair is always unsupervised on a bank. No valid crossing sequence exists."
+    },
+    "unsat_twin": {
+      "capacity": 1,
+      "proof": "structural: capacity < tau(G)"
+    },
+    "solver_agreement": "Z3+BFS x NetworkX",
+    "sat": true
+  },
+  {
+    "graph6": "D?o",
+    "n": 5,
+    "N": 6,
+    "tau": 1,
+    "capacity": 1,
+    "alcuin": 1,
+    "solvable_at_tau": true,
+    "L_min": 11,
+    "N_paths": 12,
+    "regime": "shuttle",
+    "predicates": {
+      "can_split": false,
+      "is_k1k_star": false,
+      "can_ordered_4cross": false,
+      "is_k32_deadlocked": false,
+      "can_5cross": false
+    },
+    "objects": [
+      "E",
+      "A",
+      "B",
+      "C",
+      "D",
+      "F"
+    ],
+    "predation": [
+      [
+        "A",
+        "F"
+      ],
+      [
+        "B",
+        "F"
+      ]
+    ],
+    "witness": [
+      {
+        "step": 1,
+        "cargo": [
+          "F"
+        ],
+        "dir": "L->R"
+      },
+      {
+        "step": 2,
+        "cargo": [],
+        "dir": "R->L"
+      },
+      {
+        "step": 3,
+        "cargo": [
+          "A"
+        ],
+        "dir": "L->R"
+      },
+      {
+        "step": 4,
+        "cargo": [
+          "F"
+        ],
+        "dir": "R->L"
+      },
+      {
+        "step": 5,
+        "cargo": [
+          "B"
+        ],
+        "dir": "L->R"
+      },
+      {
+        "step": 6,
+        "cargo": [],
+        "dir": "R->L"
+      },
+      {
+        "step": 7,
+        "cargo": [
+          "C"
+        ],
+        "dir": "L->R"
+      },
+      {
+        "step": 8,
+        "cargo": [],
+        "dir": "R->L"
+      },
+      {
+        "step": 9,
+        "cargo": [
+          "D"
+        ],
+        "dir": "L->R"
+      },
+      {
+        "step": 10,
+        "cargo": [],
+        "dir": "R->L"
+      },
+      {
+        "step": 11,
+        "cargo": [
+          "F"
+        ],
+        "dir": "L->R"
+      }
+    ],
+    "optimality_certificate": {
+      "type": "structural",
+      "theorem": "Q8",
+      "preconditions": {
+        "tau": 1,
+        "predation_edge_count_min": 2
+      },
+      "lower_bound_formula": "2 * n + 1",
+      "proven_lower_bound": 11,
+      "witness_length": 11,
+      "parity": "odd",
+      "claim": "K_{1,k} (k>=2) predation -> L_min = 2n+1 (Q8/E26, confirmed n=4..8)"
+    },
+    "unsolvability_certificate": null,
+    "puzzle_grade": {
+      "tier": "B",
+      "score": 70,
+      "n_backtracking_steps": 1,
+      "unique_solution": false,
+      "rejection_reasons": []
+    },
+    "theory": "pair_exclusion",
+    "escort": "E",
+    "start": {
+      "E": "L",
+      "A": "L",
+      "B": "L",
+      "C": "L",
+      "D": "L",
+      "F": "L"
+    },
+    "goal": {
+      "E": "R",
+      "A": "R",
+      "B": "R",
+      "C": "R",
+      "D": "R",
+      "F": "R"
+    },
+    "sat_certificate": "SAT",
+    "unsat_certificate": {
+      "type": "structural",
+      "theorem": "Koenig",
+      "capacity": 0,
+      "tau": 1,
+      "matching": [
+        [
+          "F",
+          "A"
+        ]
+      ],
+      "proof": "maximum matching of size tau(G); cap < tau(G) is structurally UNSAT",
+      "argument": "The predation graph has a maximum matching of size 1: (F,A). These 1 pair(s) share no objects. At capacity 0, the escort can accompany at most 0 non-escort object(s) per crossing, so at least one predation pair is always unsupervised on a bank. No valid crossing sequence exists."
+    },
+    "unsat_twin": {
+      "capacity": 0,
+      "proof": "structural: capacity < tau(G)"
+    },
+    "solver_agreement": "Z3+BFS x NetworkX",
+    "sat": true
+  },
+  {
+    "graph6": "DCo",
+    "n": 5,
+    "N": 6,
+    "tau": 2,
+    "capacity": 2,
+    "alcuin": 2,
+    "solvable_at_tau": true,
+    "L_min": 5,
+    "N_paths": 14,
+    "regime": "shuttle",
+    "predicates": {
+      "can_split": false,
+      "is_k1k_star": false,
+      "can_ordered_4cross": true,
+      "is_k32_deadlocked": false,
+      "can_5cross": true
+    },
+    "objects": [
+      "E",
+      "A",
+      "B",
+      "C",
+      "D",
+      "F"
+    ],
+    "predation": [
+      [
+        "A",
+        "D"
+      ],
+      [
+        "A",
+        "F"
+      ],
+      [
+        "B",
+        "F"
+      ]
+    ],
+    "witness": [
+      {
+        "step": 1,
+        "cargo": [
+          "A",
+          "B"
+        ],
+        "dir": "L->R"
+      },
+      {
+        "step": 2,
+        "cargo": [],
+        "dir": "R->L"
+      },
+      {
+        "step": 3,
+        "cargo": [
+          "C"
+        ],
+        "dir": "L->R"
+      },
+      {
+        "step": 4,
+        "cargo": [],
+        "dir": "R->L"
+      },
+      {
+        "step": 5,
+        "cargo": [
+          "D",
+          "F"
+        ],
+        "dir": "L->R"
+      }
+    ],
+    "optimality_certificate": {
+      "type": "bfs_frontier",
+      "proven_lower_bound": 5,
+      "witness_length": 5,
+      "frontier_sizes": [
+        1,
+        3,
+        6,
+        12,
+        9
+      ],
+      "frontier_store": null,
+      "parity": "odd"
+    },
+    "unsolvability_certificate": null,
+    "puzzle_grade": {
+      "tier": "REJECT",
+      "score": 0,
+      "n_backtracking_steps": 0,
+      "unique_solution": false,
+      "rejection_reasons": [
+        "all_returns_empty"
+      ]
+    },
+    "theory": "pair_exclusion",
+    "escort": "E",
+    "start": {
+      "E": "L",
+      "A": "L",
+      "B": "L",
+      "C": "L",
+      "D": "L",
+      "F": "L"
+    },
+    "goal": {
+      "E": "R",
+      "A": "R",
+      "B": "R",
+      "C": "R",
+      "D": "R",
+      "F": "R"
+    },
+    "sat_certificate": "SAT",
+    "unsat_certificate": {
+      "type": "structural",
+      "theorem": "Koenig",
+      "capacity": 1,
+      "tau": 2,
+      "matching": [
+        [
+          "D",
+          "A"
+        ],
+        [
+          "F",
+          "B"
+        ]
+      ],
+      "proof": "maximum matching of size tau(G); cap < tau(G) is structurally UNSAT",
+      "argument": "The predation graph has a maximum matching of size 2: (D,A), (F,B). These 2 pair(s) share no objects. At capacity 1, the escort can accompany at most 1 non-escort object(s) per crossing, so at least one predation pair is always unsupervised on a bank. No valid crossing sequence exists."
+    },
+    "unsat_twin": {
+      "capacity": 1,
+      "proof": "structural: capacity < tau(G)"
+    },
+    "solver_agreement": "Z3+BFS x NetworkX",
+    "sat": true
+  },
+  {
+    "graph6": "DCW",
+    "n": 5,
+    "N": 6,
+    "tau": 2,
+    "capacity": 2,
+    "alcuin": 2,
+    "solvable_at_tau": true,
+    "L_min": 5,
+    "N_paths": 4,
+    "regime": "shuttle",
+    "predicates": {
+      "can_split": false,
+      "is_k1k_star": false,
+      "can_ordered_4cross": true,
+      "is_k32_deadlocked": false,
+      "can_5cross": true
+    },
+    "objects": [
+      "E",
+      "A",
+      "B",
+      "C",
+      "D",
+      "F"
+    ],
+    "predation": [
+      [
+        "A",
+        "D"
+      ],
+      [
+        "B",
+        "F"
+      ],
+      [
+        "C",
+        "F"
+      ]
+    ],
+    "witness": [
+      {
+        "step": 1,
+        "cargo": [
+          "A",
+          "F"
+        ],
+        "dir": "L->R"
+      },
+      {
+        "step": 2,
+        "cargo": [],
+        "dir": "R->L"
+      },
+      {
+        "step": 3,
+        "cargo": [
+          "B",
+          "C"
+        ],
+        "dir": "L->R"
+      },
+      {
+        "step": 4,
+        "cargo": [
+          "F"
+        ],
+        "dir": "R->L"
+      },
+      {
+        "step": 5,
+        "cargo": [
+          "D",
+          "F"
+        ],
+        "dir": "L->R"
+      }
+    ],
+    "optimality_certificate": {
+      "type": "bfs_frontier",
+      "proven_lower_bound": 5,
+      "witness_length": 5,
+      "frontier_sizes": [
+        1,
+        2,
+        5,
+        11,
+        9
+      ],
+      "frontier_store": null,
+      "parity": "odd"
+    },
+    "unsolvability_certificate": null,
+    "puzzle_grade": {
+      "tier": "A",
+      "score": 80,
+      "n_backtracking_steps": 1,
+      "unique_solution": false,
+      "rejection_reasons": []
+    },
+    "theory": "pair_exclusion",
+    "escort": "E",
+    "start": {
+      "E": "L",
+      "A": "L",
+      "B": "L",
+      "C": "L",
+      "D": "L",
+      "F": "L"
+    },
+    "goal": {
+      "E": "R",
+      "A": "R",
+      "B": "R",
+      "C": "R",
+      "D": "R",
+      "F": "R"
+    },
+    "sat_certificate": "SAT",
+    "unsat_certificate": {
+      "type": "structural",
+      "theorem": "Koenig",
+      "capacity": 1,
+      "tau": 2,
+      "matching": [
+        [
+          "D",
+          "A"
+        ],
+        [
+          "F",
+          "B"
+        ]
+      ],
+      "proof": "maximum matching of size tau(G); cap < tau(G) is structurally UNSAT",
+      "argument": "The predation graph has a maximum matching of size 2: (D,A), (F,B). These 2 pair(s) share no objects. At capacity 1, the escort can accompany at most 1 non-escort object(s) per crossing, so at least one predation pair is always unsupervised on a bank. No valid crossing sequence exists."
+    },
+    "unsat_twin": {
+      "capacity": 1,
+      "proof": "structural: capacity < tau(G)"
+    },
+    "solver_agreement": "Z3+BFS x NetworkX",
+    "sat": true
+  },
+  {
+    "graph6": "D?w",
+    "n": 5,
+    "N": 6,
+    "tau": 1,
+    "capacity": 1,
+    "alcuin": 2,
+    "solvable_at_tau": false,
+    "L_min": null,
+    "N_paths": null,
+    "regime": "unsolvable",
+    "predicates": {
+      "can_split": false,
+      "is_k1k_star": true,
+      "can_ordered_4cross": false,
+      "is_k32_deadlocked": false,
+      "can_5cross": false
+    },
+    "objects": [
+      "E",
+      "A",
+      "B",
+      "C",
+      "D",
+      "F"
+    ],
+    "predation": [
+      [
+        "A",
+        "F"
+      ],
+      [
+        "B",
+        "F"
+      ],
+      [
+        "C",
+        "F"
+      ]
+    ],
+    "witness": null,
+    "optimality_certificate": null,
+    "unsolvability_certificate": {
+      "type": "structural",
+      "theorem": "Star_Deadlock",
+      "preconditions": {
+        "is_k1k_star": true,
+        "tau": 1,
+        "capacity": 1
+      },
+      "claim": "K_{1,k} (k>=3) at cap=tau=1: alcuin=2 (Csorba, Hurkens & Woeginger 2008 [R1])"
+    },
+    "puzzle_grade": {
+      "tier": "REJECT",
+      "score": 0,
+      "n_backtracking_steps": 0,
+      "unique_solution": false,
+      "rejection_reasons": [
+        "not_shuttle_regime"
+      ]
+    },
+    "solver_agreement": "Z3+BFS x NetworkX"
+  },
+  {
+    "graph6": "DQo",
+    "n": 5,
+    "N": 6,
+    "tau": 2,
+    "capacity": 2,
+    "alcuin": 2,
+    "solvable_at_tau": true,
+    "L_min": 7,
+    "N_paths": 40,
+    "regime": "shuttle",
+    "predicates": {
+      "can_split": false,
+      "is_k1k_star": false,
+      "can_ordered_4cross": true,
+      "is_k32_deadlocked": false,
+      "can_5cross": false
+    },
+    "objects": [
+      "E",
+      "A",
+      "B",
+      "C",
+      "D",
+      "F"
+    ],
+    "predation": [
+      [
+        "A",
+        "C"
+      ],
+      [
+        "A",
+        "F"
+      ],
+      [
+        "B",
+        "D"
+      ],
+      [
+        "B",
+        "F"
+      ]
+    ],
+    "witness": [
+      {
+        "step": 1,
+        "cargo": [
+          "A",
+          "B"
+        ],
+        "dir": "L->R"
+      },
+      {
+        "step": 2,
+        "cargo": [],
+        "dir": "R->L"
+      },
+      {
+        "step": 3,
+        "cargo": [
+          "C"
+        ],
+        "dir": "L->R"
+      },
+      {
+        "step": 4,
+        "cargo": [
+          "A"
+        ],
+        "dir": "R->L"
+      },
+      {
+        "step": 5,
+        "cargo": [
+          "D",
+          "F"
+        ],
+        "dir": "L->R"
+      },
+      {
+        "step": 6,
+        "cargo": [
+          "B"
+        ],
+        "dir": "R->L"
+      },
+      {
+        "step": 7,
+        "cargo": [
+          "A",
+          "B"
+        ],
+        "dir": "L->R"
+      }
+    ],
+    "optimality_certificate": {
+      "type": "bfs_frontier",
+      "proven_lower_bound": 7,
+      "witness_length": 7,
+      "frontier_sizes": [
+        1,
+        1,
+        3,
+        8,
+        8,
+        3,
+        1
+      ],
+      "frontier_store": null,
+      "parity": "odd"
+    },
+    "unsolvability_certificate": null,
+    "puzzle_grade": {
+      "tier": "B",
+      "score": 70,
+      "n_backtracking_steps": 2,
+      "unique_solution": false,
+      "rejection_reasons": []
+    },
+    "theory": "pair_exclusion",
+    "escort": "E",
+    "start": {
+      "E": "L",
+      "A": "L",
+      "B": "L",
+      "C": "L",
+      "D": "L",
+      "F": "L"
+    },
+    "goal": {
+      "E": "R",
+      "A": "R",
+      "B": "R",
+      "C": "R",
+      "D": "R",
+      "F": "R"
+    },
+    "sat_certificate": "SAT",
+    "unsat_certificate": {
+      "type": "structural",
+      "theorem": "Koenig",
+      "capacity": 1,
+      "tau": 2,
+      "matching": [
+        [
+          "C",
+          "A"
+        ],
+        [
+          "D",
+          "B"
+        ]
+      ],
+      "proof": "maximum matching of size tau(G); cap < tau(G) is structurally UNSAT",
+      "argument": "The predation graph has a maximum matching of size 2: (C,A), (D,B). These 2 pair(s) share no objects. At capacity 1, the escort can accompany at most 1 non-escort object(s) per crossing, so at least one predation pair is always unsupervised on a bank. No valid crossing sequence exists."
+    },
+    "unsat_twin": {
+      "capacity": 1,
+      "proof": "structural: capacity < tau(G)"
+    },
+    "solver_agreement": "Z3+BFS x NetworkX",
+    "sat": true
+  },
+  {
+    "graph6": "DEo",
+    "n": 5,
+    "N": 6,
+    "tau": 2,
+    "capacity": 2,
+    "alcuin": 2,
+    "solvable_at_tau": true,
+    "L_min": 5,
+    "N_paths": 10,
+    "regime": "shuttle",
+    "predicates": {
+      "can_split": false,
+      "is_k1k_star": false,
+      "can_ordered_4cross": true,
+      "is_k32_deadlocked": false,
+      "can_5cross": true
+    },
+    "objects": [
+      "E",
+      "A",
+      "B",
+      "C",
+      "D",
+      "F"
+    ],
+    "predation": [
+      [
+        "A",
+        "D"
+      ],
+      [
+        "A",
+        "F"
+      ],
+      [
+        "B",
+        "D"
+      ],
+      [
+        "B",
+        "F"
+      ]
+    ],
+    "witness": [
+      {
+        "step": 1,
+        "cargo": [
+          "A",
+          "B"
+        ],
+        "dir": "L->R"
+      },
+      {
+        "step": 2,
+        "cargo": [],
+        "dir": "R->L"
+      },
+      {
+        "step": 3,
+        "cargo": [
+          "C"
+        ],
+        "dir": "L->R"
+      },
+      {
+        "step": 4,
+        "cargo": [],
+        "dir": "R->L"
+      },
+      {
+        "step": 5,
+        "cargo": [
+          "D",
+          "F"
+        ],
+        "dir": "L->R"
+      }
+    ],
+    "optimality_certificate": {
+      "type": "bfs_frontier",
+      "proven_lower_bound": 5,
+      "witness_length": 5,
+      "frontier_sizes": [
+        1,
+        2,
+        6,
+        11,
+        7
+      ],
+      "frontier_store": null,
+      "parity": "odd"
+    },
+    "unsolvability_certificate": null,
+    "puzzle_grade": {
+      "tier": "REJECT",
+      "score": 0,
+      "n_backtracking_steps": 0,
+      "unique_solution": false,
+      "rejection_reasons": [
+        "all_returns_empty"
+      ]
+    },
+    "theory": "pair_exclusion",
+    "escort": "E",
+    "start": {
+      "E": "L",
+      "A": "L",
+      "B": "L",
+      "C": "L",
+      "D": "L",
+      "F": "L"
+    },
+    "goal": {
+      "E": "R",
+      "A": "R",
+      "B": "R",
+      "C": "R",
+      "D": "R",
+      "F": "R"
+    },
+    "sat_certificate": "SAT",
+    "unsat_certificate": {
+      "type": "structural",
+      "theorem": "Koenig",
+      "capacity": 1,
+      "tau": 2,
+      "matching": [
+        [
+          "D",
+          "A"
+        ],
+        [
+          "F",
+          "B"
+        ]
+      ],
+      "proof": "maximum matching of size tau(G); cap < tau(G) is structurally UNSAT",
+      "argument": "The predation graph has a maximum matching of size 2: (D,A), (F,B). These 2 pair(s) share no objects. At capacity 1, the escort can accompany at most 1 non-escort object(s) per crossing, so at least one predation pair is always unsupervised on a bank. No valid crossing sequence exists."
+    },
+    "unsat_twin": {
+      "capacity": 1,
+      "proof": "structural: capacity < tau(G)"
+    },
+    "solver_agreement": "Z3+BFS x NetworkX",
+    "sat": true
+  },
+  {
+    "graph6": "DCw",
+    "n": 5,
+    "N": 6,
+    "tau": 2,
+    "capacity": 2,
+    "alcuin": 2,
+    "solvable_at_tau": true,
+    "L_min": 5,
+    "N_paths": 2,
+    "regime": "shuttle",
+    "predicates": {
+      "can_split": false,
+      "is_k1k_star": false,
+      "can_ordered_4cross": true,
+      "is_k32_deadlocked": false,
+      "can_5cross": true
+    },
+    "objects": [
+      "E",
+      "A",
+      "B",
+      "C",
+      "D",
+      "F"
+    ],
+    "predation": [
+      [
+        "A",
+        "D"
+      ],
+      [
+        "A",
+        "F"
+      ],
+      [
+        "B",
+        "F"
+      ],
+      [
+        "C",
+        "F"
+      ]
+    ],
+    "witness": [
+      {
+        "step": 1,
+        "cargo": [
+          "A",
+          "F"
+        ],
+        "dir": "L->R"
+      },
+      {
+        "step": 2,
+        "cargo": [
+          "F"
+        ],
+        "dir": "R->L"
+      },
+      {
+        "step": 3,
+        "cargo": [
+          "B",
+          "C"
+        ],
+        "dir": "L->R"
+      },
+      {
+        "step": 4,
+        "cargo": [],
+        "dir": "R->L"
+      },
+      {
+        "step": 5,
+        "cargo": [
+          "D",
+          "F"
+        ],
+        "dir": "L->R"
+      }
+    ],
+    "optimality_certificate": {
+      "type": "bfs_frontier",
+      "proven_lower_bound": 5,
+      "witness_length": 5,
+      "frontier_sizes": [
+        1,
+        2,
+        4,
+        9,
+        9
+      ],
+      "frontier_store": null,
+      "parity": "odd"
+    },
+    "unsolvability_certificate": null,
+    "puzzle_grade": {
+      "tier": "A",
+      "score": 90,
+      "n_backtracking_steps": 1,
+      "unique_solution": false,
+      "rejection_reasons": []
+    },
+    "theory": "pair_exclusion",
+    "escort": "E",
+    "start": {
+      "E": "L",
+      "A": "L",
+      "B": "L",
+      "C": "L",
+      "D": "L",
+      "F": "L"
+    },
+    "goal": {
+      "E": "R",
+      "A": "R",
+      "B": "R",
+      "C": "R",
+      "D": "R",
+      "F": "R"
+    },
+    "sat_certificate": "SAT",
+    "unsat_certificate": {
+      "type": "structural",
+      "theorem": "Koenig",
+      "capacity": 1,
+      "tau": 2,
+      "matching": [
+        [
+          "D",
+          "A"
+        ],
+        [
+          "F",
+          "B"
+        ]
+      ],
+      "proof": "maximum matching of size tau(G); cap < tau(G) is structurally UNSAT",
+      "argument": "The predation graph has a maximum matching of size 2: (D,A), (F,B). These 2 pair(s) share no objects. At capacity 1, the escort can accompany at most 1 non-escort object(s) per crossing, so at least one predation pair is always unsupervised on a bank. No valid crossing sequence exists."
+    },
+    "unsat_twin": {
+      "capacity": 1,
+      "proof": "structural: capacity < tau(G)"
+    },
+    "solver_agreement": "Z3+BFS x NetworkX",
+    "sat": true
+  },
+  {
+    "graph6": "D?{",
+    "n": 5,
+    "N": 6,
+    "tau": 1,
+    "capacity": 1,
+    "alcuin": 2,
+    "solvable_at_tau": false,
+    "L_min": null,
+    "N_paths": null,
+    "regime": "unsolvable",
+    "predicates": {
+      "can_split": false,
+      "is_k1k_star": true,
+      "can_ordered_4cross": false,
+      "is_k32_deadlocked": false,
+      "can_5cross": false
+    },
+    "objects": [
+      "E",
+      "A",
+      "B",
+      "C",
+      "D",
+      "F"
+    ],
+    "predation": [
+      [
+        "A",
+        "F"
+      ],
+      [
+        "B",
+        "F"
+      ],
+      [
+        "C",
+        "F"
+      ],
+      [
+        "D",
+        "F"
+      ]
+    ],
+    "witness": null,
+    "optimality_certificate": null,
+    "unsolvability_certificate": {
+      "type": "structural",
+      "theorem": "Star_Deadlock",
+      "preconditions": {
+        "is_k1k_star": true,
+        "tau": 1,
+        "capacity": 1
+      },
+      "claim": "K_{1,k} (k>=3) at cap=tau=1: alcuin=2 (Csorba, Hurkens & Woeginger 2008 [R1])"
+    },
+    "puzzle_grade": {
+      "tier": "REJECT",
+      "score": 0,
+      "n_backtracking_steps": 0,
+      "unique_solution": false,
+      "rejection_reasons": [
+        "not_shuttle_regime"
+      ]
+    },
+    "solver_agreement": "Z3+BFS x NetworkX"
+  },
+  {
+    "graph6": "DEw",
+    "n": 5,
+    "N": 6,
+    "tau": 2,
+    "capacity": 2,
+    "alcuin": 2,
+    "solvable_at_tau": true,
+    "L_min": 7,
+    "N_paths": 28,
+    "regime": "shuttle",
+    "predicates": {
+      "can_split": false,
+      "is_k1k_star": false,
+      "can_ordered_4cross": true,
+      "is_k32_deadlocked": false,
+      "can_5cross": false
+    },
+    "objects": [
+      "E",
+      "A",
+      "B",
+      "C",
+      "D",
+      "F"
+    ],
+    "predation": [
+      [
+        "A",
+        "D"
+      ],
+      [
+        "A",
+        "F"
+      ],
+      [
+        "B",
+        "D"
+      ],
+      [
+        "B",
+        "F"
+      ],
+      [
+        "C",
+        "F"
+      ]
+    ],
+    "witness": [
+      {
+        "step": 1,
+        "cargo": [
+          "D",
+          "F"
+        ],
+        "dir": "L->R"
+      },
+      {
+        "step": 2,
+        "cargo": [],
+        "dir": "R->L"
+      },
+      {
+        "step": 3,
+        "cargo": [
+          "A"
+        ],
+        "dir": "L->R"
+      },
+      {
+        "step": 4,
+        "cargo": [
+          "D",
+          "F"
+        ],
+        "dir": "R->L"
+      },
+      {
+        "step": 5,
+        "cargo": [
+          "B",
+          "C"
+        ],
+        "dir": "L->R"
+      },
+      {
+        "step": 6,
+        "cargo": [],
+        "dir": "R->L"
+      },
+      {
+        "step": 7,
+        "cargo": [
+          "D",
+          "F"
+        ],
+        "dir": "L->R"
+      }
+    ],
+    "optimality_certificate": {
+      "type": "bfs_frontier",
+      "proven_lower_bound": 7,
+      "witness_length": 7,
+      "frontier_sizes": [
+        1,
+        1,
+        3,
+        7,
+        7,
+        3,
+        1
+      ],
+      "frontier_store": null,
+      "parity": "odd"
+    },
+    "unsolvability_certificate": null,
+    "puzzle_grade": {
+      "tier": "B",
+      "score": 65,
+      "n_backtracking_steps": 1,
+      "unique_solution": false,
+      "rejection_reasons": []
+    },
+    "theory": "pair_exclusion",
+    "escort": "E",
+    "start": {
+      "E": "L",
+      "A": "L",
+      "B": "L",
+      "C": "L",
+      "D": "L",
+      "F": "L"
+    },
+    "goal": {
+      "E": "R",
+      "A": "R",
+      "B": "R",
+      "C": "R",
+      "D": "R",
+      "F": "R"
+    },
+    "sat_certificate": "SAT",
+    "unsat_certificate": {
+      "type": "structural",
+      "theorem": "Koenig",
+      "capacity": 1,
+      "tau": 2,
+      "matching": [
+        [
+          "D",
+          "A"
+        ],
+        [
+          "F",
+          "B"
+        ]
+      ],
+      "proof": "maximum matching of size tau(G); cap < tau(G) is structurally UNSAT",
+      "argument": "The predation graph has a maximum matching of size 2: (D,A), (F,B). These 2 pair(s) share no objects. At capacity 1, the escort can accompany at most 1 non-escort object(s) per crossing, so at least one predation pair is always unsupervised on a bank. No valid crossing sequence exists."
+    },
+    "unsat_twin": {
+      "capacity": 1,
+      "proof": "structural: capacity < tau(G)"
+    },
+    "solver_agreement": "Z3+BFS x NetworkX",
+    "sat": true
+  },
+  {
+    "graph6": "DFw",
+    "n": 5,
+    "N": 6,
+    "tau": 2,
+    "capacity": 2,
+    "alcuin": 2,
+    "solvable_at_tau": true,
+    "L_min": 7,
+    "N_paths": 18,
+    "regime": "shuttle",
+    "predicates": {
+      "can_split": false,
+      "is_k1k_star": false,
+      "can_ordered_4cross": true,
+      "is_k32_deadlocked": false,
+      "can_5cross": false
+    },
+    "objects": [
+      "E",
+      "A",
+      "B",
+      "C",
+      "D",
+      "F"
+    ],
+    "predation": [
+      [
+        "A",
+        "D"
+      ],
+      [
+        "A",
+        "F"
+      ],
+      [
+        "B",
+        "D"
+      ],
+      [
+        "B",
+        "F"
+      ],
+      [
+        "C",
+        "D"
+      ],
+      [
+        "C",
+        "F"
+      ]
+    ],
+    "witness": [
+      {
+        "step": 1,
+        "cargo": [
+          "D",
+          "F"
+        ],
+        "dir": "L->R"
+      },
+      {
+        "step": 2,
+        "cargo": [],
+        "dir": "R->L"
+      },
+      {
+        "step": 3,
+        "cargo": [
+          "A"
+        ],
+        "dir": "L->R"
+      },
+      {
+        "step": 4,
+        "cargo": [
+          "D",
+          "F"
+        ],
+        "dir": "R->L"
+      },
+      {
+        "step": 5,
+        "cargo": [
+          "B",
+          "C"
+        ],
+        "dir": "L->R"
+      },
+      {
+        "step": 6,
+        "cargo": [],
+        "dir": "R->L"
+      },
+      {
+        "step": 7,
+        "cargo": [
+          "D",
+          "F"
+        ],
+        "dir": "L->R"
+      }
+    ],
+    "optimality_certificate": {
+      "type": "bfs_frontier",
+      "proven_lower_bound": 7,
+      "witness_length": 7,
+      "frontier_sizes": [
+        1,
+        1,
+        3,
+        6,
+        6,
+        3,
+        1
+      ],
+      "frontier_store": null,
+      "parity": "odd"
+    },
+    "unsolvability_certificate": null,
+    "puzzle_grade": {
+      "tier": "B",
+      "score": 65,
+      "n_backtracking_steps": 1,
+      "unique_solution": false,
+      "rejection_reasons": []
+    },
+    "theory": "pair_exclusion",
+    "escort": "E",
+    "start": {
+      "E": "L",
+      "A": "L",
+      "B": "L",
+      "C": "L",
+      "D": "L",
+      "F": "L"
+    },
+    "goal": {
+      "E": "R",
+      "A": "R",
+      "B": "R",
+      "C": "R",
+      "D": "R",
+      "F": "R"
+    },
+    "sat_certificate": "SAT",
+    "unsat_certificate": {
+      "type": "structural",
+      "theorem": "Koenig",
+      "capacity": 1,
+      "tau": 2,
+      "matching": [
+        [
+          "D",
+          "A"
+        ],
+        [
+          "F",
+          "B"
+        ]
+      ],
+      "proof": "maximum matching of size tau(G); cap < tau(G) is structurally UNSAT",
+      "argument": "The predation graph has a maximum matching of size 2: (D,A), (F,B). These 2 pair(s) share no objects. At capacity 1, the escort can accompany at most 1 non-escort object(s) per crossing, so at least one predation pair is always unsupervised on a bank. No valid crossing sequence exists."
+    },
+    "unsat_twin": {
+      "capacity": 1,
+      "proof": "structural: capacity < tau(G)"
+    },
+    "solver_agreement": "Z3+BFS x NetworkX",
+    "sat": true
+  }
+]

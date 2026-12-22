@@ -1,0 +1,30 @@
+{
+  "transport_noun": "Shuttle",
+  "escort_name": "DoctorLin",
+  "entity_names": [
+    "CultureVial",
+    "SerumTube",
+    "EnzymeFlask",
+    "ReagentAmpoule",
+    "PlasmaSample",
+    "BufferFlask",
+    "LipidVial",
+    "PeptideTube",
+    "AgarPlate",
+    "ProbeFlask",
+    "ToxinVial",
+    "SolventTube",
+    "SalineFlask",
+    "StainVial",
+    "CatalystTube",
+    "PrimerFlask",
+    "VectorVial",
+    "TracerTube",
+    "DyeFlask",
+    "SporeVial",
+    "IsotopeTube",
+    "GelFlask",
+    "SaltVial",
+    "CellTube"
+  ]
+}

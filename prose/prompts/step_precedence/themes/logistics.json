@@ -1,0 +1,28 @@
+{
+  "entity_names": [
+    "ManifestAudit",
+    "CustomsClear",
+    "HullInspect",
+    "BallastTrim",
+    "DockMooring",
+    "TallyCheck",
+    "SealVerify",
+    "TariffLog",
+    "RouteFile",
+    "CrewBrief",
+    "FuelMeter",
+    "ChartPlot",
+    "BeaconTest",
+    "SonarSweep",
+    "WinchPrime",
+    "HatchLatch",
+    "DeckWash",
+    "BilgePump",
+    "AnchorStow",
+    "TowHook",
+    "LockPass",
+    "PilotBoard",
+    "SignalFlag",
+    "BerthRelease"
+  ]
+}

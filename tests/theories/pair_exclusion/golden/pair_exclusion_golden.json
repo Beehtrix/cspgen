@@ -1,0 +1,148 @@
+[
+  {
+    "params": {
+      "target_tau": 1,
+      "n_objects": 5,
+      "target_L_min": 9,
+      "seed": 0
+    },
+    "expected": {
+      "tier": "A",
+      "L_min": 9,
+      "N_paths": 4
+    }
+  },
+  {
+    "params": {
+      "target_tau": 2,
+      "n_objects": 11,
+      "target_N_paths": [
+        1,
+        12
+      ],
+      "seed": 0
+    },
+    "expected": {
+      "tier": "A",
+      "L_min": 11,
+      "N_paths": 12
+    }
+  },
+  {
+    "params": {
+      "target_tau": 3,
+      "n_objects": 11,
+      "target_N_paths": [
+        1,
+        6
+      ],
+      "seed": 0
+    },
+    "expected": {
+      "tier": "S",
+      "L_min": 7,
+      "N_paths": 2
+    }
+  },
+  {
+    "params": {
+      "target_tau": 3,
+      "n_objects": 11,
+      "target_L_min": 7,
+      "target_N_paths": 2,
+      "seed": 0
+    },
+    "expected": {
+      "tier": "S",
+      "L_min": 7,
+      "N_paths": 2
+    }
+  },
+  {
+    "params": {
+      "target_tau": 2,
+      "n_objects": 11,
+      "target_N_paths": [
+        1,
+        12
+      ],
+      "seed": 5
+    },
+    "expected": {
+      "tier": "A",
+      "L_min": 11,
+      "N_paths": 12
+    }
+  },
+  {
+    "params": {
+      "target_tau": 4,
+      "n_objects": 11,
+      "target_N_paths": [
+        1,
+        12
+      ],
+      "seed": 0
+    },
+    "expected": {
+      "tier": "A",
+      "L_min": 5,
+      "N_paths": 2
+    }
+  },
+  {
+    "params": {
+      "target_tau": 1,
+      "n_objects": 4,
+      "target_L_min": 7,
+      "target_N_paths": 2,
+      "seed": 0
+    },
+    "expected": {
+      "tier": "A",
+      "L_min": 7,
+      "N_paths": 2
+    }
+  },
+  {
+    "params": {
+      "target_tau": 1,
+      "n_objects": 4,
+      "target_L_min": 7,
+      "target_N_paths": [
+        1,
+        5
+      ],
+      "seed": 7
+    },
+    "expected": {
+      "tier": "A",
+      "L_min": 7,
+      "N_paths": 2
+    }
+  },
+  {
+    "params": {
+      "target_tau": 2,
+      "n_objects": 10,
+      "seed": 42
+    },
+    "expected": {
+      "tier": "REJECT",
+      "L_min": 11,
+      "N_paths": 136
+    }
+  },
+  {
+    "params": {
+      "target_tau": 2,
+      "n_objects": 10,
+      "seed": 17
+    },
+    "expected": {
+      "tier": "REJECT",
+      "L_min": 11,
+      "N_paths": 168
+    }
+  }
+]

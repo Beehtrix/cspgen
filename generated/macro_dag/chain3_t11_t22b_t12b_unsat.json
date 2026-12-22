@@ -1,0 +1,177 @@
+{
+  "format": "macro_dag",
+  "sat": false,
+  "twin_path": "chain3_t11_t22b_t12b_sat.json",
+  "edges": [
+    {
+      "from": "u1:T1.1.Vertex_cover_size",
+      "to": "u2:T2.2b.workers",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "CAPACITY_ALLOCATION"
+    },
+    {
+      "from": "u2:T2.2b.Antichain_size",
+      "to": "u3:T1.2b.budget",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "CAPACITY_ALLOCATION"
+    }
+  ],
+  "unit_specs": {
+    "u3:T1.2b": {
+      "theory": "weighted_exclusion",
+      "entities": [
+        "R0",
+        "L0",
+        "R1",
+        "L2",
+        "L1"
+      ],
+      "conflicts": [
+        [
+          "L0",
+          "R0"
+        ],
+        [
+          "L2",
+          "R0"
+        ]
+      ],
+      "weights": {
+        "L0": 5.0,
+        "L1": 1.0,
+        "L2": 3.0,
+        "R0": 3.0,
+        "R1": 2.0
+      },
+      "budget": 3,
+      "semantics": {
+        "budget_inclusive": true,
+        "conflicts_undirected": true,
+        "cover_requirement": "at_least_one_endpoint_per_conflict"
+      }
+    },
+    "u1:T1.1": {
+      "theory": "bipartite_vertex_cover",
+      "vertices": [
+        "v3",
+        "v1",
+        "v0",
+        "v2"
+      ],
+      "edges": [
+        [
+          "v0",
+          "v2"
+        ],
+        [
+          "v1",
+          "v3"
+        ]
+      ],
+      "k": 3
+    },
+    "u2:T2.2b": {
+      "theory": "parallel_workflow_cover",
+      "entities": [
+        "task_0",
+        "task_1",
+        "task_2",
+        "task_3",
+        "task_4"
+      ],
+      "dependencies": [
+        [
+          "task_3",
+          "task_0"
+        ],
+        [
+          "task_3",
+          "task_1"
+        ],
+        [
+          "task_3",
+          "task_2"
+        ],
+        [
+          "task_0",
+          "task_4"
+        ]
+      ],
+      "workers": 2
+    }
+  },
+  "formal_records": {
+    "u1:T1.1": {
+      "tau": 2,
+      "Vertex_cover": [
+        "v1",
+        "v2"
+      ],
+      "Max_matching": [
+        [
+          "v1",
+          "v3"
+        ],
+        [
+          "v2",
+          "v0"
+        ]
+      ],
+      "sat_certificate": "SAT",
+      "unsat_certificate": null
+    },
+    "u2:T2.2b": {
+      "Antichain_size": 3,
+      "Antichain_members": [
+        "task_1",
+        "task_2",
+        "task_4"
+      ],
+      "Chain_cover": null,
+      "Order": null,
+      "unsat_reason": "budget_exceeded",
+      "unsat_certificate": {
+        "type": "antichain",
+        "members": [
+          "task_1",
+          "task_2",
+          "task_4"
+        ],
+        "proof": "antichain of size 3 > workers 2"
+      }
+    },
+    "u3:T1.2b": {
+      "cut_weight": 3.0,
+      "Cut_weight": 3.0,
+      "cover": [
+        "R0"
+      ],
+      "bipartition": [
+        [
+          "L0",
+          "L1",
+          "L2",
+          "R1"
+        ],
+        [
+          "R0"
+        ]
+      ],
+      "flow_dict": {
+        "L0": {
+          "R0": 0
+        },
+        "L1": {},
+        "L2": {
+          "R0": 3.0
+        },
+        "R1": {},
+        "R0": {}
+      },
+      "sat_certificate": "SAT",
+      "unsat_certificate": null
+    }
+  }
+}

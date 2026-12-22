@@ -1,0 +1,1139 @@
+[
+  {
+    "theory": "parallel_workflow_cover",
+    "entities": [
+      "A",
+      "B",
+      "C"
+    ],
+    "dependencies": [
+      [
+        "A",
+        "C"
+      ],
+      [
+        "B",
+        "C"
+      ]
+    ],
+    "workers": 2,
+    "Antichain_size": 2,
+    "Antichain_members": [
+      "A",
+      "B"
+    ],
+    "Chain_cover": [
+      [
+        "A"
+      ],
+      [
+        "B",
+        "C"
+      ]
+    ],
+    "Order": [
+      "A",
+      "B",
+      "C"
+    ],
+    "sat_certificate": {
+      "type": "chain_cover",
+      "cover": [
+        [
+          "A"
+        ],
+        [
+          "B",
+          "C"
+        ]
+      ]
+    },
+    "unsat_certificate": null,
+    "sat": true,
+    "twin_path": null,
+    "name": "fan_in_3",
+    "n": 3,
+    "solver_agreement": "NetworkX",
+    "unsat_twin": {
+      "theory": "parallel_workflow_cover",
+      "entities": [
+        "A",
+        "B",
+        "C"
+      ],
+      "dependencies": [
+        [
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "C"
+        ]
+      ],
+      "workers": 1
+    }
+  },
+  {
+    "theory": "parallel_workflow_cover",
+    "entities": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "dependencies": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "A",
+        "C"
+      ],
+      [
+        "B",
+        "D"
+      ],
+      [
+        "C",
+        "D"
+      ]
+    ],
+    "workers": 2,
+    "Antichain_size": 2,
+    "Antichain_members": [
+      "B",
+      "C"
+    ],
+    "Chain_cover": [
+      [
+        "A",
+        "B",
+        "D"
+      ],
+      [
+        "C"
+      ]
+    ],
+    "Order": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "sat_certificate": {
+      "type": "chain_cover",
+      "cover": [
+        [
+          "A",
+          "B",
+          "D"
+        ],
+        [
+          "C"
+        ]
+      ]
+    },
+    "unsat_certificate": null,
+    "sat": true,
+    "twin_path": null,
+    "name": "diamond_4",
+    "n": 4,
+    "solver_agreement": "NetworkX",
+    "unsat_twin": {
+      "theory": "parallel_workflow_cover",
+      "entities": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "dependencies": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "D"
+        ],
+        [
+          "C",
+          "D"
+        ]
+      ],
+      "workers": 1
+    }
+  },
+  {
+    "theory": "parallel_workflow_cover",
+    "entities": [
+      "A",
+      "B",
+      "C",
+      "S"
+    ],
+    "dependencies": [
+      [
+        "A",
+        "S"
+      ],
+      [
+        "B",
+        "S"
+      ],
+      [
+        "C",
+        "S"
+      ]
+    ],
+    "workers": 3,
+    "Antichain_size": 3,
+    "Antichain_members": [
+      "A",
+      "B",
+      "C"
+    ],
+    "Chain_cover": [
+      [
+        "A"
+      ],
+      [
+        "B",
+        "S"
+      ],
+      [
+        "C"
+      ]
+    ],
+    "Order": [
+      "A",
+      "B",
+      "C",
+      "S"
+    ],
+    "sat_certificate": {
+      "type": "chain_cover",
+      "cover": [
+        [
+          "A"
+        ],
+        [
+          "B",
+          "S"
+        ],
+        [
+          "C"
+        ]
+      ]
+    },
+    "unsat_certificate": null,
+    "sat": true,
+    "twin_path": null,
+    "name": "fan_in_4",
+    "n": 4,
+    "solver_agreement": "NetworkX",
+    "unsat_twin": {
+      "theory": "parallel_workflow_cover",
+      "entities": [
+        "A",
+        "B",
+        "C",
+        "S"
+      ],
+      "dependencies": [
+        [
+          "A",
+          "S"
+        ],
+        [
+          "B",
+          "S"
+        ],
+        [
+          "C",
+          "S"
+        ]
+      ],
+      "workers": 2
+    }
+  },
+  {
+    "theory": "parallel_workflow_cover",
+    "entities": [
+      "A",
+      "B",
+      "M",
+      "C",
+      "D"
+    ],
+    "dependencies": [
+      [
+        "A",
+        "M"
+      ],
+      [
+        "B",
+        "M"
+      ],
+      [
+        "M",
+        "C"
+      ],
+      [
+        "M",
+        "D"
+      ]
+    ],
+    "workers": 2,
+    "Antichain_size": 2,
+    "Antichain_members": [
+      "C",
+      "D"
+    ],
+    "Chain_cover": [
+      [
+        "A",
+        "M",
+        "D"
+      ],
+      [
+        "B",
+        "C"
+      ]
+    ],
+    "Order": [
+      "A",
+      "B",
+      "M",
+      "C",
+      "D"
+    ],
+    "sat_certificate": {
+      "type": "chain_cover",
+      "cover": [
+        [
+          "A",
+          "M",
+          "D"
+        ],
+        [
+          "B",
+          "C"
+        ]
+      ]
+    },
+    "unsat_certificate": null,
+    "sat": true,
+    "twin_path": null,
+    "name": "hourglass_5",
+    "n": 5,
+    "solver_agreement": "NetworkX",
+    "unsat_twin": {
+      "theory": "parallel_workflow_cover",
+      "entities": [
+        "A",
+        "B",
+        "M",
+        "C",
+        "D"
+      ],
+      "dependencies": [
+        [
+          "A",
+          "M"
+        ],
+        [
+          "B",
+          "M"
+        ],
+        [
+          "M",
+          "C"
+        ],
+        [
+          "M",
+          "D"
+        ]
+      ],
+      "workers": 1
+    }
+  },
+  {
+    "theory": "parallel_workflow_cover",
+    "entities": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C"
+    ],
+    "dependencies": [
+      [
+        "A1",
+        "A2"
+      ],
+      [
+        "B1",
+        "B2"
+      ]
+    ],
+    "workers": 3,
+    "Antichain_size": 3,
+    "Antichain_members": [
+      "A2",
+      "B2",
+      "C"
+    ],
+    "Chain_cover": [
+      [
+        "A1",
+        "A2"
+      ],
+      [
+        "B1",
+        "B2"
+      ],
+      [
+        "C"
+      ]
+    ],
+    "Order": [
+      "A1",
+      "B1",
+      "C",
+      "A2",
+      "B2"
+    ],
+    "sat_certificate": {
+      "type": "chain_cover",
+      "cover": [
+        [
+          "A1",
+          "A2"
+        ],
+        [
+          "B1",
+          "B2"
+        ],
+        [
+          "C"
+        ]
+      ]
+    },
+    "unsat_certificate": null,
+    "sat": true,
+    "twin_path": null,
+    "name": "two_chains_plus_isolate_5",
+    "n": 5,
+    "solver_agreement": "NetworkX",
+    "unsat_twin": {
+      "theory": "parallel_workflow_cover",
+      "entities": [
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "C"
+      ],
+      "dependencies": [
+        [
+          "A1",
+          "A2"
+        ],
+        [
+          "B1",
+          "B2"
+        ]
+      ],
+      "workers": 2
+    }
+  },
+  {
+    "theory": "parallel_workflow_cover",
+    "entities": [
+      "A1",
+      "A2",
+      "A3",
+      "B1",
+      "B2",
+      "B3"
+    ],
+    "dependencies": [
+      [
+        "A1",
+        "A2"
+      ],
+      [
+        "A2",
+        "A3"
+      ],
+      [
+        "B1",
+        "B2"
+      ],
+      [
+        "B2",
+        "B3"
+      ],
+      [
+        "A2",
+        "B2"
+      ]
+    ],
+    "workers": 2,
+    "Antichain_size": 2,
+    "Antichain_members": [
+      "A3",
+      "B3"
+    ],
+    "Chain_cover": [
+      [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      [
+        "B1",
+        "B2",
+        "B3"
+      ]
+    ],
+    "Order": [
+      "A1",
+      "B1",
+      "A2",
+      "A3",
+      "B2",
+      "B3"
+    ],
+    "sat_certificate": {
+      "type": "chain_cover",
+      "cover": [
+        [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        [
+          "B1",
+          "B2",
+          "B3"
+        ]
+      ]
+    },
+    "unsat_certificate": null,
+    "sat": true,
+    "twin_path": null,
+    "name": "cross_chains_6",
+    "n": 6,
+    "solver_agreement": "NetworkX",
+    "unsat_twin": {
+      "theory": "parallel_workflow_cover",
+      "entities": [
+        "A1",
+        "A2",
+        "A3",
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "dependencies": [
+        [
+          "A1",
+          "A2"
+        ],
+        [
+          "A2",
+          "A3"
+        ],
+        [
+          "B1",
+          "B2"
+        ],
+        [
+          "B2",
+          "B3"
+        ],
+        [
+          "A2",
+          "B2"
+        ]
+      ],
+      "workers": 1
+    }
+  },
+  {
+    "theory": "parallel_workflow_cover",
+    "entities": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "B1",
+      "B2",
+      "B3"
+    ],
+    "dependencies": [
+      [
+        "A1",
+        "A2"
+      ],
+      [
+        "A2",
+        "A3"
+      ],
+      [
+        "A3",
+        "A4"
+      ],
+      [
+        "B1",
+        "B2"
+      ],
+      [
+        "B2",
+        "B3"
+      ],
+      [
+        "A3",
+        "B2"
+      ]
+    ],
+    "workers": 2,
+    "Antichain_size": 2,
+    "Antichain_members": [
+      "A4",
+      "B3"
+    ],
+    "Chain_cover": [
+      [
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+      ],
+      [
+        "B1",
+        "B2",
+        "B3"
+      ]
+    ],
+    "Order": [
+      "A1",
+      "B1",
+      "A2",
+      "A3",
+      "A4",
+      "B2",
+      "B3"
+    ],
+    "sat_certificate": {
+      "type": "chain_cover",
+      "cover": [
+        [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        [
+          "B1",
+          "B2",
+          "B3"
+        ]
+      ]
+    },
+    "unsat_certificate": null,
+    "sat": true,
+    "twin_path": null,
+    "name": "cross_chains_7",
+    "n": 7,
+    "solver_agreement": "NetworkX",
+    "unsat_twin": {
+      "theory": "parallel_workflow_cover",
+      "entities": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "dependencies": [
+        [
+          "A1",
+          "A2"
+        ],
+        [
+          "A2",
+          "A3"
+        ],
+        [
+          "A3",
+          "A4"
+        ],
+        [
+          "B1",
+          "B2"
+        ],
+        [
+          "B2",
+          "B3"
+        ],
+        [
+          "A3",
+          "B2"
+        ]
+      ],
+      "workers": 1
+    }
+  },
+  {
+    "theory": "parallel_workflow_cover",
+    "entities": [
+      "A1",
+      "A2",
+      "A3",
+      "B1",
+      "B2",
+      "C1",
+      "C2"
+    ],
+    "dependencies": [
+      [
+        "A1",
+        "A2"
+      ],
+      [
+        "A2",
+        "A3"
+      ],
+      [
+        "B1",
+        "B2"
+      ],
+      [
+        "C1",
+        "C2"
+      ],
+      [
+        "A1",
+        "B1"
+      ],
+      [
+        "A2",
+        "B2"
+      ],
+      [
+        "B2",
+        "C2"
+      ]
+    ],
+    "workers": 3,
+    "Antichain_size": 3,
+    "Antichain_members": [
+      "A3",
+      "B2",
+      "C1"
+    ],
+    "Chain_cover": [
+      [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      [
+        "B1",
+        "B2"
+      ],
+      [
+        "C1",
+        "C2"
+      ]
+    ],
+    "Order": [
+      "A1",
+      "C1",
+      "A2",
+      "B1",
+      "A3",
+      "B2",
+      "C2"
+    ],
+    "sat_certificate": {
+      "type": "chain_cover",
+      "cover": [
+        [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        [
+          "B1",
+          "B2"
+        ],
+        [
+          "C1",
+          "C2"
+        ]
+      ]
+    },
+    "unsat_certificate": null,
+    "sat": true,
+    "twin_path": null,
+    "name": "three_chain_cross_7",
+    "n": 7,
+    "solver_agreement": "NetworkX",
+    "unsat_twin": {
+      "theory": "parallel_workflow_cover",
+      "entities": [
+        "A1",
+        "A2",
+        "A3",
+        "B1",
+        "B2",
+        "C1",
+        "C2"
+      ],
+      "dependencies": [
+        [
+          "A1",
+          "A2"
+        ],
+        [
+          "A2",
+          "A3"
+        ],
+        [
+          "B1",
+          "B2"
+        ],
+        [
+          "C1",
+          "C2"
+        ],
+        [
+          "A1",
+          "B1"
+        ],
+        [
+          "A2",
+          "B2"
+        ],
+        [
+          "B2",
+          "C2"
+        ]
+      ],
+      "workers": 2
+    }
+  },
+  {
+    "theory": "parallel_workflow_cover",
+    "entities": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "dependencies": [
+      [
+        "A1",
+        "A2"
+      ],
+      [
+        "A2",
+        "A3"
+      ],
+      [
+        "A3",
+        "A4"
+      ],
+      [
+        "B1",
+        "B2"
+      ],
+      [
+        "B2",
+        "B3"
+      ],
+      [
+        "B3",
+        "B4"
+      ],
+      [
+        "A2",
+        "B2"
+      ],
+      [
+        "B3",
+        "A4"
+      ]
+    ],
+    "workers": 2,
+    "Antichain_size": 2,
+    "Antichain_members": [
+      "A4",
+      "B4"
+    ],
+    "Chain_cover": [
+      [
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+      ],
+      [
+        "B1",
+        "B2",
+        "B3",
+        "B4"
+      ]
+    ],
+    "Order": [
+      "A1",
+      "B1",
+      "A2",
+      "A3",
+      "B2",
+      "B3",
+      "B4",
+      "A4"
+    ],
+    "sat_certificate": {
+      "type": "chain_cover",
+      "cover": [
+        [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        [
+          "B1",
+          "B2",
+          "B3",
+          "B4"
+        ]
+      ]
+    },
+    "unsat_certificate": null,
+    "sat": true,
+    "twin_path": null,
+    "name": "double_trap_8",
+    "n": 8,
+    "solver_agreement": "NetworkX",
+    "unsat_twin": {
+      "theory": "parallel_workflow_cover",
+      "entities": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "B1",
+        "B2",
+        "B3",
+        "B4"
+      ],
+      "dependencies": [
+        [
+          "A1",
+          "A2"
+        ],
+        [
+          "A2",
+          "A3"
+        ],
+        [
+          "A3",
+          "A4"
+        ],
+        [
+          "B1",
+          "B2"
+        ],
+        [
+          "B2",
+          "B3"
+        ],
+        [
+          "B3",
+          "B4"
+        ],
+        [
+          "A2",
+          "B2"
+        ],
+        [
+          "B3",
+          "A4"
+        ]
+      ],
+      "workers": 1
+    }
+  },
+  {
+    "theory": "parallel_workflow_cover",
+    "entities": [
+      "A1",
+      "A2",
+      "A3",
+      "B1",
+      "B2",
+      "B3",
+      "C1",
+      "C2"
+    ],
+    "dependencies": [
+      [
+        "A1",
+        "A2"
+      ],
+      [
+        "A2",
+        "A3"
+      ],
+      [
+        "B1",
+        "B2"
+      ],
+      [
+        "B2",
+        "B3"
+      ],
+      [
+        "C1",
+        "C2"
+      ],
+      [
+        "A1",
+        "C1"
+      ],
+      [
+        "C2",
+        "B3"
+      ],
+      [
+        "A2",
+        "B2"
+      ]
+    ],
+    "workers": 3,
+    "Antichain_size": 3,
+    "Antichain_members": [
+      "A3",
+      "B2",
+      "C2"
+    ],
+    "Chain_cover": [
+      [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      [
+        "B1",
+        "B2",
+        "B3"
+      ],
+      [
+        "C1",
+        "C2"
+      ]
+    ],
+    "Order": [
+      "A1",
+      "B1",
+      "A2",
+      "C1",
+      "A3",
+      "B2",
+      "C2",
+      "B3"
+    ],
+    "sat_certificate": {
+      "type": "chain_cover",
+      "cover": [
+        [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        [
+          "B1",
+          "B2",
+          "B3"
+        ],
+        [
+          "C1",
+          "C2"
+        ]
+      ]
+    },
+    "unsat_certificate": null,
+    "sat": true,
+    "twin_path": null,
+    "name": "three_chain_bridge_8",
+    "n": 8,
+    "solver_agreement": "NetworkX",
+    "unsat_twin": {
+      "theory": "parallel_workflow_cover",
+      "entities": [
+        "A1",
+        "A2",
+        "A3",
+        "B1",
+        "B2",
+        "B3",
+        "C1",
+        "C2"
+      ],
+      "dependencies": [
+        [
+          "A1",
+          "A2"
+        ],
+        [
+          "A2",
+          "A3"
+        ],
+        [
+          "B1",
+          "B2"
+        ],
+        [
+          "B2",
+          "B3"
+        ],
+        [
+          "C1",
+          "C2"
+        ],
+        [
+          "A1",
+          "C1"
+        ],
+        [
+          "C2",
+          "B3"
+        ],
+        [
+          "A2",
+          "B2"
+        ]
+      ],
+      "workers": 2
+    }
+  }
+]

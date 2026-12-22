@@ -1,0 +1,28 @@
+{
+  "entity_names": [
+    "BeaconLit",
+    "SirenArmed",
+    "SluiceOpen",
+    "FloodGate",
+    "AnchorDrop",
+    "WakeClear",
+    "LanternGlow",
+    "BellStruck",
+    "RadarPing",
+    "TugOnline",
+    "ShoalMark",
+    "ChannelOpen",
+    "HarborMute",
+    "PierLit",
+    "LockArmed",
+    "DrawRaised",
+    "FogHorn",
+    "StreamSlack",
+    "CrestPeak",
+    "SurgeCalm",
+    "ShiftBell",
+    "NightWatch",
+    "DawnSignal",
+    "DuskAlert"
+  ]
+}

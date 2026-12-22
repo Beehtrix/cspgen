@@ -1,0 +1,335 @@
+# Curriculum Training Dataset & Train/Eval Deduplication Guide
+
+**Status:** Active (Wave C1 Slice C1.2 + Wave C2 Slice C2.1) | **Builder:** `scripts/training/build_curriculum_dataset.py` | **Auditor:** `scripts/training/audit_dataset.py` | **Adapters:** `scripts/training/_macro_dag_training_adapters.py` | **Dedup:** `theories/dedup.py` | **CLI:** `python3 -m cspgen build-training-batch`, `python3 -m cspgen audit-dataset`
+
+This guide documents how to generate deterministic, non-trivial, deduplicated `L0`-`L2` raw, RLVR, and SFT-chat training batches across all 8 Core Suite single theories and all 10 MacroDAG motifs (`22` skeletons, plus legacy aliases `linear` and `converging`) at `$0` LLM cost.
+
+---
+
+## Architecture & Pipeline Flow
+
+```
+  Single-Theory Synthesizers (5 scalar + 3 structural)
+  MacroDAG Synthesizer (prepare_training_skeleton -> synthesize_dag mode="training")
+           |
+           v   [Gate 4 check_nontriviality=True + balanced SAT/UNSAT]
+  DedupIndex.from_repo_held_out()
+  (catalogs/*/canonical.json + specs/pair_exclusion/ + generated/macro_dag/)
+           |
+           v   [Atomic register_pair(): held-out & intra-batch WL/exact checks]
+  Deterministic L0-L2 Prose Rendering & Theme Capture
+  (render_deterministic() + name_map / render_macro_dag() + unit_name_maps)
+           |
+           v   [Optional RLVR/SFT export (verifiers/rlvr_reward.py) + twin_split]
+  generated/training/shard_*.jsonl ...  (or --output-dir PATH)
+           |
+           v   [Post-generation check]
+  tools/verify_puzzle.py --check-nontriviality --allow-unpaired
+```
+
+**Scope & contract boundaries:**
+- Training outputs default to `generated/training/` and never write into `generated/macro_dag/` (which holds the `44` benchmark MacroDAG twins) or mutate `configs/macro_dag/*.json`.
+- `MacroDAG` synthesis operates on a deep copy via `prepare_training_skeleton()` inside a `tempfile.TemporaryDirectory()`, leaving no intermediate files behind.
+- `CascadeResult.to_training_pair()` (`prose/certify_prose.py`) and `MacroDAGCascadeResult.to_training_pair()` (`scripts/macro_dag/certify_prose_dag.py`) remain minimal post-certification `(level, spec, prose)` formatters; slack/deficit sampling, RLVR/SFT export, and `curriculum_metadata` live in the training synthesizers and dataset builder.
+
+---
+
+## 1. Quickstart (CLI & Python API)
+
+### CLI (`cspgen build-training-batch`)
+
+```bash
+# Default stratified batch: 2 pairs x 8 single theories + 2 pairs x 10 MacroDAG motifs (72 records)
+PYTHONPATH=. .venv/bin/python -m cspgen build-training-batch \
+  --seed 42 \
+  --pairs-per-theory 2 \
+  --pairs-per-motif 2 \
+  --output-dir /tmp/training_smoke
+
+# RLVR trainer export with separate SAT/UNSAT shards
+PYTHONPATH=. .venv/bin/python -m cspgen build-training-batch \
+  --seed 42 \
+  --pairs-per-theory 2 \
+  --pairs-per-motif 2 \
+  --export-format rlvr \
+  --twin-split separate_shards \
+  --output-dir /tmp/training_rlvr
+
+# Raw records enriched with RLVR prompt/oracle_response/name_maps and shuffled non-adjacent twins
+PYTHONPATH=. .venv/bin/python -m cspgen build-training-batch \
+  --theories pair_exclusion,weighted_exclusion \
+  --pairs-per-theory 4 \
+  --pairs-per-motif 0 \
+  --include-rlvr-fields \
+  --twin-split shuffled \
+  --format json \
+  --shard-size 5 \
+  --output-dir /tmp/training_json
+```
+
+> [!NOTE]
+> Same-process calls to `build_curriculum_dataset()` with identical arguments produce byte-identical shards and `manifest.json`. Across separate CLI subprocesses, set `PYTHONHASHSEED=0` if you need byte-identical solver witness ordering in theories that iterate sets internally (`bipartite_vertex_cover`, `parallel_workflow_cover`, `step_precedence`).
+
+### Python API
+
+```python
+from scripts.training.build_curriculum_dataset import build_curriculum_dataset
+
+manifest = build_curriculum_dataset(
+    seed=42,
+    pairs_per_theory=2,
+    pairs_per_motif=2,
+    slack_range=(0, 2),
+    deficit_range=(1, 2),
+    levels=(0, 1, 2),
+    themes=("lab_protocol", "logistics", "server_ops"),
+    bridge_modes=("explicit", "latent"),
+    output_dir="/tmp/training_smoke",
+    shard_size=500,
+    output_format="jsonl",
+    check_nontriviality=True,
+    include_rlvr_fields=False,
+    export_format="raw",
+    twin_split="paired",
+    require_unsat_cert=True,
+)
+```
+
+---
+
+## 2. CLI Flags Reference
+
+All flags match `cspgen/_manifest.py` (`python3 -m cspgen build-training-batch --schema`):
+
+| Flag | Default | Description |
+|---|---|---|
+| `--seed` | `42` | Master RNG seed deriving deterministic sub-seeds per synthesis attempt |
+| `--pairs-per-theory` | `2` | Balanced SAT+UNSAT twin pairs per single theory (`0` skips single theories) |
+| `--pairs-per-motif` | `2` | Balanced SAT+UNSAT twin pairs per MacroDAG motif (`0` skips MacroDAGs) |
+| `--theories` | all `8` | Comma-separated subset of single theories (`""` selects none) |
+| `--motifs` | all `10` | Comma-separated subset of MacroDAG motifs (`""` selects none; legacy aliases `linear`, `converging` also accepted) |
+| `--slack-range` | `0,2` | Inclusive SAT slack range `MIN,MAX` (`0 <= MIN <= MAX`) |
+| `--deficit-range` | `1,2` | Inclusive UNSAT deficit range `MIN,MAX` (`1 <= MIN <= MAX`) |
+| `--levels` | `0,1,2` | Comma-separated prose difficulty levels in `{0, 1, 2}` |
+| `--themes` | `lab_protocol,logistics,server_ops` | Comma-separated narrative theme slugs |
+| `--bridge-modes` | `explicit,latent` | Comma-separated MacroDAG bridge modes in `{explicit, latent}` |
+| `--output-dir` | `generated/training` | Output directory for shard files and `manifest.json` |
+| `--shard-size` | `500` | Maximum records per shard (`>= 1`) |
+| `--format` | `jsonl` | Output shard format (`jsonl` or `json`) |
+| `--max-attempts-per-pair` | `80` | Maximum synthesis + dedup retries per pair slot before raising `RuntimeError` |
+| `--check-nontriviality` / `--no-check-nontriviality` | `--check-nontriviality` | Enforce Gate 4 scalar non-triviality cliffs across scalar-bounded units |
+| `--include-rlvr-fields` / `--no-include-rlvr-fields` | `--no-include-rlvr-fields` | Attach `name_map` / `unit_name_maps`, `require_unsat_cert`, `prompt`, and `oracle_response` to raw records |
+| `--export-format` | `raw` | Record export schema (`raw`, `rlvr`, or `sft_chat`) |
+| `--twin-split` | `paired` | SAT/UNSAT twin arrangement (`paired`, `shuffled`, or `separate_shards`) |
+| `--require-unsat-cert` / `--no-require-unsat-cert` | `--require-unsat-cert` | Require `unsat_certificate` in RLVR/SFT prompts and oracle responses |
+
+---
+
+## 3. Stratification & Gate 4 Feasibility Rules
+
+Every pair slot generates one SAT twin (`sat: true`) and one UNSAT twin (`sat: false`).
+
+### Scalar-Bounded Single Theories (`5`)
+
+`slack` is sampled uniformly from `--slack-range` and `deficit` from `--deficit-range` per pair attempt, with `check_nontriviality=True` enforced by default:
+
+| Theory | Parameter Sizing for Gate 4 Non-Triviality |
+|---|---|
+| `critical_path_scheduling` | `target_n in [6, 9]`, `duration_range=(1, 4)`, `target_critical_path_min = max(4 + deficit, 6)`, `target_critical_path_max = target_critical_path_min + 6` |
+| `weighted_exclusion` | `target_cut_weight = float(max(4, 2 * deficit + 2) + randint(0, 3))` |
+| `parallel_workflow_cover` | `target_antichain_size = max(3, 2 + deficit) + randint(0, 1)`, `n = max(target_antichain_size + slack + 3, 7) + randint(0, 2)` |
+| `bipartite_vertex_cover` | `target_tau = max(3, 2 * deficit) + randint(0, 1)` |
+| `pair_exclusion` | `target_tau = max(2, 2 * deficit) + (randint(0, 1) if deficit == 1 else 0)`, `n_objects = 2 * (target_tau + slack) + 2 + randint(0, 1)` |
+
+### Structural Single Theories (`3`)
+
+These theories have `has_scalar_bound() == False` (`slack` and `deficit` in `curriculum_metadata` are `null`):
+
+| Theory | Parameter Sizing |
+|---|---|
+| `step_precedence` | `target_n in [5, 8]`, `target_N_ord=(2, 30)` |
+| `binary_clause_logic` | `n in [4, 7]` (Note: `binary_clause_logic` specs omit top-level `spec["sat"]`; the emitted dataset record sets `sat` explicitly from pair polarity) |
+| `temporal_clause_logic` | `n in [3, 4]`, `horizon in [2, 3]` |
+
+### MacroDAG Motifs (`10` Active + `2` Legacy Aliases across `22` Skeletons)
+
+Each MacroDAG pair passes the raw skeleton through `prepare_training_skeleton()` (`scripts/training/_macro_dag_training_adapters.py`) before calling `synthesize_dag(..., mode="training", check_nontriviality=...)`. The adapters never mutate `configs/macro_dag/*.json`; they randomize fixed units/supergraphs where verbatim configs are deterministic or lack Gate 4 headroom, and clamp `(slack_range, deficit_range)` to structurally feasible intervals:
+
+| Motif | Skeleton(s) (`22` total) | Training Adaptation & Range Clamping |
+|---|---|---|
+| `linear_2` | `linear_t11_t12b`, `linear_t21_t22a`, `linear_min_t12_t22a`, `antichain_t22b_t12`, `linear_t31_t11`, `linear_t31_t12`, `linear_t32_t11`, `proposition_count_t31_t22b` | `antichain_t22b_t12` sets `n_objects=10` (`(0,0)` / `(1,1)`); `proposition_count_t31_t22b` randomizes `6-8` prop unique-model `T3.1` (`n=8, alpha=3`, `slack <= 1`, `deficit=1`); fixed `T3.1`/`T3.2` linear configs clamp `(0,0)` / `(1,1)`; `linear_min_t12_t22a` clamps `slack=(0,0)` |
+| `chain_deep` | `chain3_t11_t22b_t12b`, `chain4_t31_t22b_t11_t12b`, `antichain_cover_t22b_t11_t12_synth` | `antichain_cover_t22b_t11_t12_synth` sets `unsat_pattern="upstream_induced"`, `unsat_target_unit="u2:T1.1"`, `n_objects=10, budget=1000` (`slack <= 1`, `deficit=1`); `chain4` clamps `(0,0)` / `(1,1)` |
+| `fan_out` | `fan_out_t22b_t11_t12b`, `fan_out_t31_t11_t22b` | `fan_out_t22b_t11_t12b` clamps `(0,0)` / `(1,1)` (`alpha=2` UNSAT source supports `self_slack <= 1`); `fan_out_t31_t11_t22b` randomizes `5-7` prop `T3.1` and builds `U_triv=4` `u3:T2.2b` sink (`(0,0)` / `(1,1)`) |
+| `parallel_chains` | `parallel_t11_t12b__t21_t22a` | Clamps `slack <= 1`, `deficit=1` |
+| `fan_in` | `fan_in_t11_t21_t22a` | Clamps `slack <= 1`, keeps `deficit_range` |
+| `diamond` | `diamond_t22b_t11_t21_t22a` | Randomizes Gate-4-clean unique-witness `u1:T2.2b`, unique-cover `u2:T1.1`, `u3:T2.1` supergraph, and `u4:T2.2a` supergraph (`(0,0)` / `(1,1)`) |
+| `skip` | `skip_t11_t21_t22a` | Randomizes connected `|L|=8, |R|=7, tau=5 < U_triv=7` `u1:T1.1` (`fixed_spec_unsat` drops a cover vertex to `tau=4`), `u2:T2.1` supergraph, and `u3:T2.2a` supergraph (`(0,0)` / `(1,1)`) |
+| `n_shape` | `n_shape_t22b_t11_t22a_t12b` | Randomizes unique-critical-path `u1:T2.2a` and Gate-4-clean `u3:T2.2b` supergraph (`U_triv >= 4, L_triv=2`), keeping `u2:T1.1` & `u4:T1.2b` (`slack <= 1`, `deficit=1`) |
+| `hourglass` | `hourglass_t31_t11_t22b_t22a_t12b` | Randomizes `5-7` prop `u1:T3.1`, unique-cover `u2:T1.1` (`tau=8 < U_triv=12`), `u3:T2.2b` (`unique alpha=3, U_triv=4, L_triv=2`), and `u4:T2.2a` (`(0,0)` / `(1,1)`) |
+| `negative_scale` | `budget_t21_t22a`, `budget_t12_t22a`, `budget_t31_t22b` | `budget_t12_t22a` sets `offset=14`, `u1:T1.2` (`target_tau=3, n_objects=10, budget=600`, `(0,0)` / `(1,2)`); `budget_t31_t22b` sets `offset=7`, randomized `6-8` prop `T3.1` (`n=8, alpha=3`, `slack <= 1`, `deficit=1`) |
+| `linear`, `converging` | Legacy aliases | Retained for backward compatibility (`linear` -> `linear_t11_t12b`, `linear_t21_t22a`, `chain3_t11_t22b_t12b`; `converging` -> `fan_in_t11_t21_t22a`) |
+
+---
+
+## 4. Prose Levels, Themes & Bridge Modes
+
+Prose is rendered deterministically at `$0` LLM cost and cycled evenly across slices and pair indices:
+
+| Level | Preset | Thematic Naming | Description |
+|---|---|---|---|
+| `0` | `L0_PRESET` | Off (`theme: null`) | Canonical explicit structural template |
+| `1` | `L1_PRESET` | On (`--themes`) | Behavioral verb rendering with domain theme |
+| `2` | `L2_PRESET` | On (`--themes`) | Masked double-negation rendering with domain theme |
+
+For MacroDAG records:
+- `explicit` (`hide_bridge_values=False`): renders injected numeric bounds and active `ENTITY_SET` entity lists directly in causal bridge sentences.
+- `latent` (`hide_bridge_values=True`): withholds injected bounds and renders pre-projection `supergraph_unit_specs` for `ENTITY_SET` targets, requiring multi-phase solving.
+- Single-theory records set `bridge_mode: null`.
+
+---
+
+## 5. Train/Eval Deduplication (`theories/dedup.py`)
+
+`theories/dedup.py` prevents train/eval leakage and intra-batch collisions across exact copies, relabeled/isomorphic graphs, and held-out structures with shifted scalar bounds.
+
+### Fingerprint Fields (`SpecFingerprint`)
+
+| Field | Scope | Sensitivity |
+|---|---|---|
+| `dedup_hash` | Isomorphism-invariant WL graph/factor-graph hash | **Includes** scalar bound (`k`, `budget`, `capacity`, `deadline`, `workers`) and MacroDAG edge `scale`/`offset`/`causal_primitive` |
+| `structure_hash` | Isomorphism-invariant WL graph/factor-graph hash | **Excludes** scalar bound (matches `dedup_hash` on structural theories) |
+| `exact_hash` | Canonicalized JSON SHA-256 | Normalized problem-defining fields (strips solver outputs, certificates, `sat`, `twin_path`, `name`, `semantics`) |
+| `unit_hashes` | Per-unit `dedup_hash` map | `{}` for single theories; `{unit_id: unit_fp.dedup_hash}` for MacroDAGs |
+
+**Theory-specific canonicalization details:**
+- Directed theories (`step_precedence`, `critical_path_scheduling`, `parallel_workflow_cover`) and MacroDAGs are hashed via an undirected incidence encoding (`_directed_incidence_wl`) with explicit `src`/`dst` edge roles so reversing any edge changes the hash while relabeling nodes preserves it.
+- Clause theories (`binary_clause_logic`, `temporal_clause_logic`) normalize `assertion`, `disjunction`, and `implication` clauses into canonical 2-CNF literal sets over a variable-literal-clause factor graph (expanding stepless temporal literals across `range(horizon + 1)`).
+- `canonicalize_spec()` is idempotent across all 8 single theories and MacroDAGs.
+
+### Held-Out Pools Indexed by `DedupIndex.from_repo_held_out()`
+
+1. `catalogs/*/canonical.json` (including nested `unsat_twin` specs where present).
+2. `specs/pair_exclusion/*.json` (plus synthesized UNSAT twins via `make_twin()`).
+3. `generated/macro_dag/*.json` (all `44` benchmark MacroDAG twins).
+
+> [!IMPORTANT]
+> `catalogs/pair_exclusion/annotated_n*.json` is **intentionally excluded** from `from_repo_held_out()`. Those files are exhaustive graph enumerations for small `n <= 10`, not held-out evaluation benchmarks; indexing them would block valid small-graph training draws.
+
+`DedupIndex.register_pair(sat_spec, unsat_spec)` checks both twins atomically before mutating batch state:
+- Any match on `dedup_hash`, `exact_hash`, or held-out `structure_hash` rejects the pair without adding either twin to `seen_*`.
+- Shifting only the scalar bound (`k + 1`, `budget + 1`, etc.) on a held-out graph is still rejected via `held_out_structure_hashes`.
+- Pairs where `sat_fp.dedup_hash == unsat_fp.dedup_hash` are rejected.
+
+---
+
+## 6. Output Formats, Twin Splitting & RLVR Integration
+
+### Twin Splitting (`--twin-split`)
+
+| Mode | Shard Filenames | Behavior |
+|---|---|---|
+| `paired` | `shard_0000.{jsonl,json}`, ... | Preserves emission order (`SAT` then `UNSAT` for each `pair_id`) |
+| `shuffled` | `shard_0000.{jsonl,json}`, ... | Shuffles with `random.Random(seed * 1_000_003 + 17)` plus a deterministic de-adjacency pass so no two adjacent records share `pair_id` when `total_pairs >= 2` |
+| `separate_shards` | `shard_sat_0000.*`, `shard_unsat_0000.*` | Partitions SAT and UNSAT records into separate shard groups and tags `"split": "sat" | "unsat"` on each entry of `manifest["shards"]` |
+
+`manifest.json` records `"export_format"`, `"include_rlvr_fields"`, `"twin_split"`, `"require_unsat_cert"`, accurate `sat_records` / `unsat_records` across all formats, and per-shard SHA-256 digests.
+
+### Export Schemas (`--export-format` & `--include-rlvr-fields`)
+
+1. **`raw` (default, `include_rlvr_fields=False`)**: Emits the minimal `schema_version: "1"` record:
+
+```json
+{
+  "schema_version": "1",
+  "record_id": "single_bipartite_vertex_cover_0000_sat",
+  "pair_id": "single_bipartite_vertex_cover_0000",
+  "kind": "single_theory",
+  "theory": "bipartite_vertex_cover",
+  "motif": null,
+  "sat": true,
+  "level": 1,
+  "theme": "logistics",
+  "bridge_mode": null,
+  "prose": "...",
+  "spec": { "...": "certified spec JSON accepted by verify_puzzle.py" },
+  "dedup_hash": "<64-hex>",
+  "structure_hash": "<64-hex>",
+  "exact_hash": "<64-hex>",
+  "unit_hashes": {},
+  "curriculum_metadata": {
+    "mode": "training",
+    "seed": 42,
+    "sub_seed": 123456,
+    "has_scalar_bound": true,
+    "slack": 1,
+    "deficit": 2,
+    "check_nontriviality": true,
+    "level": 1,
+    "theme": "logistics",
+    "bridge_mode": null,
+    "motif": null,
+    "skeleton": null,
+    "sink_slack": null,
+    "sink_deficit": null
+  }
+}
+```
+
+For MacroDAG records, `kind` is `"macro_dag"`, `theory` is `"macro_dag"`, `motif` is one of the 10 active motifs (or legacy alias if explicitly requested), `bridge_mode` is `"explicit"` or `"latent"`, `unit_hashes` maps each unit ID to its `dedup_hash`, `curriculum_metadata.skeleton` names the skeleton filename, and `sink_slack` / `sink_deficit` record the per-sink calibration maps (while `slack` / `deficit` are `null`).
+
+2. **`raw` with `--include-rlvr-fields`**: Attaches `"name_map"` (`None` for MacroDAGs), `"unit_name_maps"` (`None` for single theories), `"require_unsat_cert"`, `"prompt"`, and `"oracle_response"` computed via `verifiers/rlvr_reward.py`.
+3. **`rlvr`**: Converts each enriched record with `verifiers.rlvr_reward.to_rlvr_example(...)`, emitting `item_id`, chat `prompt`, `ground_truth`, `oracle_response`, and `metadata` (including `pair_id`, `bridge_mode`, `dedup_hash`, `structure_hash`, `exact_hash`, `skeleton`).
+4. **`sft_chat`**: Converts each enriched record with `verifiers.rlvr_reward.to_sft_chat_example(...)`, emitting `item_id`, `messages` (`system` / `user` / `assistant`), and `metadata` (including the same provenance keys).
+
+### Grading & Prompt Integration (`verifiers/rlvr_reward.py`)
+
+```python
+from verifiers.rlvr_reward import (
+    format_training_prompt,
+    score_completion,
+    to_rlvr_example,
+    to_sft_chat_example,
+)
+
+# Works directly on raw records (with or without --include-rlvr-fields)
+prompt = format_training_prompt(record, require_unsat_cert=True)
+reward_res = score_completion(record, completion_text, require_unsat_cert=True)
+assert reward_res.reward == 1.0 and reward_res.passed
+
+# Or score exported rlvr records via ground_truth
+rlvr_res = score_completion(rlvr_row["ground_truth"], completion_text, require_unsat_cert=True)
+```
+
+---
+
+## 7. Verification & Dataset Auditing
+
+To verify generated specs directly with the Core Suite verifiers and Gate 4 cliffs, extract `record["spec"]` to JSON files and run:
+
+```bash
+PYTHONPATH=. .venv/bin/python tools/verify_puzzle.py \
+  --check-nontriviality --allow-unpaired /tmp/sampled_specs/*.json
+```
+
+### Dataset & Catalog Auditor (`cspgen audit-dataset`)
+
+`scripts/training/audit_dataset.py` (`python3 -m cspgen audit-dataset`) validates generated training batches (`raw`, `rlvr`, `sft_chat`, including `separate_shards`), loose `.json`/`.jsonl` spec or catalog files, and spec directories:
+
+```bash
+# Audit a training batch directory with oracle re-verification and strict warning checks
+PYTHONPATH=. .venv/bin/python -m cspgen audit-dataset /tmp/training_batch \
+  --verify-oracles --strict --json \
+  --output /tmp/audit_report.json \
+  --markdown-output /tmp/audit_report.md
+
+# Audit loose spec or catalog files
+PYTHONPATH=. .venv/bin/python -m cspgen audit-dataset specs/pair_exclusion/ --json
+```
+
+**Checks performed:**
+- **Integrity:** Pure-ASCII UTF-8 bytes, `manifest.json` required keys and aggregate counts, per-shard SHA-256 and record counts, `shard["split"]` polarity matching, unlisted `shard_*.json(l)` detection (`unlisted_shard_file` warning), per-format record schema validation, and pure-ASCII prose/prompt/message text.
+- **Leakage & Deduplication:** Fresh `fingerprint_spec()` verification against stored hashes (`hash_mismatch`), held-out leakage checks via `DedupIndex.from_repo_held_out()` (`held_out_leak` with source provenance), and intra-dataset duplicate checks (`intra_dataset_duplicate`). For `sft_chat` records without `spec`, audits stored `metadata` hashes.
+- **Telemetry & Gate 4 Cliffs:** SAT/UNSAT balance (`sat_unsat_imbalance` warning when imbalanced), slice distributions (`kind`, `theory`, `motif`, `level`, `theme`, `bridge_mode`), `slack`/`deficit` histograms, prose char/word percentiles, and Gate 4 cliff margins across all scalar-bounded single-theory and MacroDAG units (`gate4_cliff_violation`).
+- **Oracle Verification (`--verify-oracles`):** Re-verifies every `spec` via `THEORY_REGISTRY` or `_check_macro_dag_spec(..., allow_unpaired=True)` and grades every present `oracle_response` via `verifiers.rlvr_reward.score_completion(..., require_unsat_cert=...)`. Missing `oracle_response` records increment `oracles_skipped` and emit `oracle_response_missing` warning.
+
+**Exit semantics:** Exits `0` iff `ok` is `True` (zero `"error"` findings, and zero `"warning"` findings under `--strict`), else exits `1` (printing pure-ASCII JSON to stdout when `--json` is passed).

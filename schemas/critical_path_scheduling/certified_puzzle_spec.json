@@ -1,0 +1,342 @@
+{
+  "$defs": {
+    "CriticalPathSchedulingSemantics": {
+      "additionalProperties": false,
+      "description": "Explicit operational semantics for critical_path_scheduling specs.",
+      "properties": {
+        "dependency_direction": {
+          "const": "finish_to_start",
+          "default": "finish_to_start",
+          "description": "Each [u, v] edge requires task u to finish before task v starts: start[v] >= start[u] + duration[u].",
+          "title": "Dependency Direction",
+          "type": "string"
+        },
+        "deadline_inclusive": {
+          "const": true,
+          "default": true,
+          "description": "True: SAT iff makespan <= deadline.",
+          "title": "Deadline Inclusive",
+          "type": "boolean"
+        },
+        "unlimited_parallelism": {
+          "const": true,
+          "default": true,
+          "description": "True: unbounded concurrent machines; only precedence edges constrain task overlap.",
+          "title": "Unlimited Parallelism",
+          "type": "boolean"
+        }
+      },
+      "title": "CriticalPathSchedulingSemantics",
+      "type": "object"
+    },
+    "SatCertificate": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "schedule",
+          "title": "Type",
+          "type": "string"
+        },
+        "schedule": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "Earliest start time per entity from the CPM forward pass. All values >= 0.",
+          "title": "Schedule",
+          "type": "object"
+        },
+        "makespan": {
+          "description": "Critical path length: equals critical_path_length of the enclosing certified spec.",
+          "minimum": 1,
+          "title": "Makespan",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "type",
+        "schedule",
+        "makespan"
+      ],
+      "title": "SatCertificate",
+      "type": "object"
+    },
+    "UnsatCertificate": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "deadline_exceeded",
+          "title": "Type",
+          "type": "string"
+        },
+        "critical_path": {
+          "description": "Vertices on the critical path that caused the deadline to be exceeded.",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Critical Path",
+          "type": "array"
+        },
+        "critical_path_duration": {
+          "description": "Sum of vertex durations along the critical path (> deadline).",
+          "minimum": 1,
+          "title": "Critical Path Duration",
+          "type": "integer"
+        },
+        "proof": {
+          "description": "One-line proof statement.",
+          "title": "Proof",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "critical_path",
+        "critical_path_duration",
+        "proof"
+      ],
+      "title": "UnsatCertificate",
+      "type": "object"
+    },
+    "UnsatTwinSpec": {
+      "additionalProperties": false,
+      "description": "UNSAT twin spec - identical to CriticalPathSchedulingSpec but permits deadline=0.",
+      "properties": {
+        "theory": {
+          "const": "critical_path_scheduling",
+          "default": "critical_path_scheduling",
+          "title": "Theory",
+          "type": "string"
+        },
+        "entities": {
+          "description": "All step names. Must be unique.",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Entities",
+          "type": "array"
+        },
+        "dependencies": {
+          "description": "Ordering constraints as [[before, after], ...]. Both names must be in entities.",
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Dependencies",
+          "type": "array"
+        },
+        "durations": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "Vertex duration w(v) >= 1 for each entity v. Keys must exactly match entities.",
+          "title": "Durations",
+          "type": "object"
+        },
+        "deadline": {
+          "description": "Decremented deadline for UNSAT refutation (>= 0).",
+          "minimum": 0,
+          "title": "Deadline",
+          "type": "integer"
+        },
+        "semantics": {
+          "$ref": "#/$defs/CriticalPathSchedulingSemantics",
+          "description": "Explicit operational semantics disambiguating finish-to-start precedence, inclusive deadline comparison (makespan <= deadline), and unlimited parallel machines."
+        }
+      },
+      "required": [
+        "entities",
+        "durations",
+        "deadline"
+      ],
+      "title": "UnsatTwinSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Enriched spec written by backward_synthesizer.py and the catalog pipeline.\nInherits all CriticalPathSchedulingSpec fields.",
+  "properties": {
+    "theory": {
+      "const": "critical_path_scheduling",
+      "default": "critical_path_scheduling",
+      "title": "Theory",
+      "type": "string"
+    },
+    "entities": {
+      "description": "All step names. Must be unique.",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Entities",
+      "type": "array"
+    },
+    "dependencies": {
+      "description": "Ordering constraints as [[before, after], ...]. Both names must be in entities.",
+      "items": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Dependencies",
+      "type": "array"
+    },
+    "durations": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "description": "Vertex duration w(v) >= 1 for each entity v. Keys must exactly match entities.",
+      "title": "Durations",
+      "type": "object"
+    },
+    "deadline": {
+      "description": "Maximum allowed critical-path length.",
+      "minimum": 1,
+      "title": "Deadline",
+      "type": "integer"
+    },
+    "semantics": {
+      "$ref": "#/$defs/CriticalPathSchedulingSemantics",
+      "description": "Explicit operational semantics disambiguating finish-to-start precedence, inclusive deadline comparison (makespan <= deadline), and unlimited parallel machines."
+    },
+    "critical_path_length": {
+      "description": "Critical path length: sum of vertex durations on the longest path.",
+      "minimum": 1,
+      "title": "Critical Path Length",
+      "type": "integer"
+    },
+    "critical_path": {
+      "description": "Vertices forming the critical path, in topological order.",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Critical Path",
+      "type": "array"
+    },
+    "Order": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "One valid topological ordering. Same element set as entities.",
+      "title": "Order"
+    },
+    "sat_certificate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SatCertificate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "unsat_certificate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/UnsatCertificate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Deadline-exceeded certificate proving the UNSAT twin is infeasible."
+    },
+    "sat": {
+      "description": "Outcome flag. True when schedule fits within deadline.",
+      "title": "Sat",
+      "type": "boolean"
+    },
+    "twin_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Filename of the companion twin file. None for catalog entries.",
+      "title": "Twin Path"
+    },
+    "name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Human-readable topology name (catalog only).",
+      "title": "Name"
+    },
+    "n": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Entity count. Equals len(entities).",
+      "title": "N"
+    },
+    "unsat_twin": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/UnsatTwinSpec"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The deadline-decremented spec whose UNSAT certificate is proven (catalog only)."
+    },
+    "solver_agreement": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Solvers that certified this entry (e.g. 'NetworkX').",
+      "title": "Solver Agreement"
+    }
+  },
+  "required": [
+    "entities",
+    "durations",
+    "deadline",
+    "critical_path_length",
+    "critical_path",
+    "sat"
+  ],
+  "title": "CertifiedCriticalPathSchedulingSpec",
+  "type": "object"
+}

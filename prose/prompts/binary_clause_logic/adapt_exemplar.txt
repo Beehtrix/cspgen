@@ -1,0 +1,5 @@
+Four control indicators named ValveOpen, PumpRunning, PressureSafe, and AlarmMuted govern the boiler room state, each taking a truth value. Gauges click along the copper header as the night operator logs the steady-state readings.
+
+Steam pressure settles in the main manifold while the shift crew verifies the interlocking relays. Every valid operating configuration maintains consistency across all four gauges before the boiler clears inspection.
+
+ValveOpen holds true across every valid reading, and whenever ValveOpen holds, PumpRunning also holds; in addition, at least one of PressureSafe or AlarmMuted holds true, while PumpRunning holding alongside AlarmMuted being false leaves the configuration invalid.

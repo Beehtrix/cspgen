@@ -1,0 +1,155 @@
+{
+  "format": "macro_dag",
+  "sat": false,
+  "twin_path": "linear_t11_t12b_sat.json",
+  "edges": [
+    {
+      "from": "u1:T1.1.Vertex_cover_size",
+      "to": "u2:T1.2b.budget",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "CAPACITY_ALLOCATION"
+    }
+  ],
+  "unit_specs": {
+    "u2:T1.2b": {
+      "theory": "weighted_exclusion",
+      "entities": [
+        "R0",
+        "L0",
+        "R1",
+        "L2",
+        "L1"
+      ],
+      "conflicts": [
+        [
+          "L0",
+          "R0"
+        ],
+        [
+          "L2",
+          "R0"
+        ]
+      ],
+      "weights": {
+        "L0": 5.0,
+        "L1": 1.0,
+        "L2": 3.0,
+        "R0": 3.0,
+        "R1": 2.0
+      },
+      "budget": 2
+    },
+    "u1:T1.1": {
+      "theory": "bipartite_vertex_cover",
+      "vertices": [
+        "v3",
+        "v0",
+        "v2",
+        "v1"
+      ],
+      "edges": [
+        [
+          "v0",
+          "v2"
+        ],
+        [
+          "v1",
+          "v3"
+        ],
+        [
+          "v0",
+          "v3"
+        ]
+      ],
+      "k": 3
+    }
+  },
+  "formal_records": {
+    "u1:T1.1": {
+      "tau": 2,
+      "Vertex_cover": [
+        "v0",
+        "v1"
+      ],
+      "Max_matching": [
+        [
+          "v0",
+          "v2"
+        ],
+        [
+          "v1",
+          "v3"
+        ]
+      ],
+      "sat_certificate": "SAT",
+      "unsat_certificate": null
+    },
+    "u2:T1.2b": {
+      "cut_weight": 3.0,
+      "Cut_weight": null,
+      "cover": null,
+      "bipartition": [
+        [
+          "L0",
+          "L1",
+          "L2",
+          "R1"
+        ],
+        [
+          "R0"
+        ]
+      ],
+      "flow_dict": {
+        "L0": {
+          "R0": 0
+        },
+        "L1": {},
+        "L2": {
+          "R0": 3.0
+        },
+        "R1": {},
+        "R0": {}
+      },
+      "sat_certificate": null,
+      "unsat_certificate": {
+        "type": "min_cut",
+        "cut_weight": 3.0,
+        "bipartition": [
+          [
+            "L0",
+            "L1",
+            "L2",
+            "R1"
+          ],
+          [
+            "R0"
+          ]
+        ],
+        "cut_partition": [
+          [
+            "L0",
+            "L1",
+            "L2",
+            "R0",
+            "R1"
+          ],
+          []
+        ],
+        "flow_dict": {
+          "L0": {
+            "R0": 0
+          },
+          "L1": {},
+          "L2": {
+            "R0": 3.0
+          },
+          "R1": {},
+          "R0": {}
+        },
+        "proof": "Max-Flow Min-Cut: tau_w(G) = 3.0 > budget = 2",
+        "argument": "The minimum weighted vertex cover has weight 3.0, which exceeds the budget 2. By Max-Flow Min-Cut duality on the flow network, no weighted cover of total weight <= 2 exists."
+      }
+    }
+  }
+}

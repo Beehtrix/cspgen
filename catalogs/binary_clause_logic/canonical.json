@@ -1,0 +1,1672 @@
+[
+  {
+    "theory": "binary_clause_logic",
+    "propositions": [
+      "north_gate_breached",
+      "alarm_silent",
+      "south_gate_breached"
+    ],
+    "clauses": [
+      {
+        "type": "disjunction",
+        "literals": [
+          {
+            "var": "north_gate_breached",
+            "negated": false
+          },
+          {
+            "var": "south_gate_breached",
+            "negated": false
+          }
+        ]
+      },
+      {
+        "type": "implication",
+        "ante": {
+          "var": "north_gate_breached",
+          "negated": false
+        },
+        "cons": {
+          "var": "alarm_silent",
+          "negated": true
+        }
+      },
+      {
+        "type": "assertion",
+        "lit": {
+          "var": "alarm_silent",
+          "negated": false
+        }
+      }
+    ],
+    "Model": {
+      "north_gate_breached": false,
+      "alarm_silent": true,
+      "south_gate_breached": true
+    },
+    "uniqueness_by": "generator_admission",
+    "true_count": 2,
+    "contradiction_var": null,
+    "contradiction_scc": null,
+    "unsat_reason": null,
+    "sat_certificate": {
+      "type": "truth_assignment",
+      "assignment": {
+        "north_gate_breached": false,
+        "alarm_silent": true,
+        "south_gate_breached": true
+      }
+    },
+    "unsat_certificate": null,
+    "name": "alarm_scenario_3",
+    "n": 3,
+    "unsat_twin": {
+      "theory": "binary_clause_logic",
+      "propositions": [
+        "north_gate_breached",
+        "alarm_silent",
+        "south_gate_breached"
+      ],
+      "clauses": [
+        {
+          "type": "disjunction",
+          "literals": [
+            {
+              "var": "north_gate_breached",
+              "negated": false
+            },
+            {
+              "var": "south_gate_breached",
+              "negated": false
+            }
+          ]
+        },
+        {
+          "type": "implication",
+          "ante": {
+            "var": "north_gate_breached",
+            "negated": false
+          },
+          "cons": {
+            "var": "alarm_silent",
+            "negated": true
+          }
+        },
+        {
+          "type": "assertion",
+          "lit": {
+            "var": "alarm_silent",
+            "negated": false
+          }
+        },
+        {
+          "type": "assertion",
+          "lit": {
+            "var": "alarm_silent",
+            "negated": true
+          }
+        }
+      ]
+    },
+    "solver_agreement": "NetworkX+BF"
+  },
+  {
+    "theory": "binary_clause_logic",
+    "propositions": [
+      "A",
+      "B"
+    ],
+    "clauses": [
+      {
+        "type": "disjunction",
+        "literals": [
+          {
+            "var": "A",
+            "negated": false
+          },
+          {
+            "var": "B",
+            "negated": false
+          }
+        ]
+      },
+      {
+        "type": "assertion",
+        "lit": {
+          "var": "B",
+          "negated": true
+        }
+      }
+    ],
+    "Model": {
+      "A": true,
+      "B": false
+    },
+    "uniqueness_by": "generator_admission",
+    "true_count": 1,
+    "contradiction_var": null,
+    "contradiction_scc": null,
+    "unsat_reason": null,
+    "sat_certificate": {
+      "type": "truth_assignment",
+      "assignment": {
+        "A": true,
+        "B": false
+      }
+    },
+    "unsat_certificate": null,
+    "name": "minimal_or_2",
+    "n": 2,
+    "unsat_twin": {
+      "theory": "binary_clause_logic",
+      "propositions": [
+        "A",
+        "B"
+      ],
+      "clauses": [
+        {
+          "type": "disjunction",
+          "literals": [
+            {
+              "var": "A",
+              "negated": false
+            },
+            {
+              "var": "B",
+              "negated": false
+            }
+          ]
+        },
+        {
+          "type": "assertion",
+          "lit": {
+            "var": "B",
+            "negated": true
+          }
+        },
+        {
+          "type": "assertion",
+          "lit": {
+            "var": "A",
+            "negated": true
+          }
+        }
+      ]
+    },
+    "solver_agreement": "NetworkX+BF"
+  },
+  {
+    "theory": "binary_clause_logic",
+    "propositions": [
+      "A",
+      "B",
+      "C"
+    ],
+    "clauses": [
+      {
+        "type": "disjunction",
+        "literals": [
+          {
+            "var": "A",
+            "negated": false
+          },
+          {
+            "var": "B",
+            "negated": false
+          }
+        ]
+      },
+      {
+        "type": "assertion",
+        "lit": {
+          "var": "A",
+          "negated": true
+        }
+      },
+      {
+        "type": "implication",
+        "ante": {
+          "var": "B",
+          "negated": false
+        },
+        "cons": {
+          "var": "C",
+          "negated": false
+        }
+      }
+    ],
+    "Model": {
+      "A": false,
+      "B": true,
+      "C": true
+    },
+    "uniqueness_by": "generator_admission",
+    "true_count": 2,
+    "contradiction_var": null,
+    "contradiction_scc": null,
+    "unsat_reason": null,
+    "sat_certificate": {
+      "type": "truth_assignment",
+      "assignment": {
+        "A": false,
+        "B": true,
+        "C": true
+      }
+    },
+    "unsat_certificate": null,
+    "name": "disjunctive_syllogism_3",
+    "n": 3,
+    "unsat_twin": {
+      "theory": "binary_clause_logic",
+      "propositions": [
+        "A",
+        "B",
+        "C"
+      ],
+      "clauses": [
+        {
+          "type": "disjunction",
+          "literals": [
+            {
+              "var": "A",
+              "negated": false
+            },
+            {
+              "var": "B",
+              "negated": false
+            }
+          ]
+        },
+        {
+          "type": "assertion",
+          "lit": {
+            "var": "A",
+            "negated": true
+          }
+        },
+        {
+          "type": "implication",
+          "ante": {
+            "var": "B",
+            "negated": false
+          },
+          "cons": {
+            "var": "C",
+            "negated": false
+          }
+        },
+        {
+          "type": "assertion",
+          "lit": {
+            "var": "B",
+            "negated": true
+          }
+        }
+      ]
+    },
+    "solver_agreement": "NetworkX+BF"
+  },
+  {
+    "theory": "binary_clause_logic",
+    "propositions": [
+      "P",
+      "Q",
+      "R"
+    ],
+    "clauses": [
+      {
+        "type": "assertion",
+        "lit": {
+          "var": "P",
+          "negated": false
+        }
+      },
+      {
+        "type": "implication",
+        "ante": {
+          "var": "P",
+          "negated": false
+        },
+        "cons": {
+          "var": "Q",
+          "negated": false
+        }
+      },
+      {
+        "type": "disjunction",
+        "literals": [
+          {
+            "var": "P",
+            "negated": true
+          },
+          {
+            "var": "R",
+            "negated": false
+          }
+        ]
+      }
+    ],
+    "Model": {
+      "P": true,
+      "Q": true,
+      "R": true
+    },
+    "uniqueness_by": "generator_admission",
+    "true_count": 3,
+    "contradiction_var": null,
+    "contradiction_scc": null,
+    "unsat_reason": null,
+    "sat_certificate": {
+      "type": "truth_assignment",
+      "assignment": {
+        "P": true,
+        "Q": true,
+        "R": true
+      }
+    },
+    "unsat_certificate": null,
+    "name": "deductive_chain_3",
+    "n": 3,
+    "unsat_twin": {
+      "theory": "binary_clause_logic",
+      "propositions": [
+        "P",
+        "Q",
+        "R"
+      ],
+      "clauses": [
+        {
+          "type": "assertion",
+          "lit": {
+            "var": "P",
+            "negated": false
+          }
+        },
+        {
+          "type": "implication",
+          "ante": {
+            "var": "P",
+            "negated": false
+          },
+          "cons": {
+            "var": "Q",
+            "negated": false
+          }
+        },
+        {
+          "type": "disjunction",
+          "literals": [
+            {
+              "var": "P",
+              "negated": true
+            },
+            {
+              "var": "R",
+              "negated": false
+            }
+          ]
+        },
+        {
+          "type": "assertion",
+          "lit": {
+            "var": "P",
+            "negated": true
+          }
+        }
+      ]
+    },
+    "solver_agreement": "NetworkX+BF"
+  },
+  {
+    "theory": "binary_clause_logic",
+    "propositions": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "clauses": [
+      {
+        "type": "disjunction",
+        "literals": [
+          {
+            "var": "A",
+            "negated": false
+          },
+          {
+            "var": "B",
+            "negated": false
+          }
+        ]
+      },
+      {
+        "type": "implication",
+        "ante": {
+          "var": "A",
+          "negated": false
+        },
+        "cons": {
+          "var": "C",
+          "negated": false
+        }
+      },
+      {
+        "type": "implication",
+        "ante": {
+          "var": "B",
+          "negated": false
+        },
+        "cons": {
+          "var": "C",
+          "negated": false
+        }
+      },
+      {
+        "type": "assertion",
+        "lit": {
+          "var": "A",
+          "negated": true
+        }
+      },
+      {
+        "type": "implication",
+        "ante": {
+          "var": "C",
+          "negated": false
+        },
+        "cons": {
+          "var": "D",
+          "negated": false
+        }
+      }
+    ],
+    "Model": {
+      "A": false,
+      "B": true,
+      "C": true,
+      "D": true
+    },
+    "uniqueness_by": "generator_admission",
+    "true_count": 3,
+    "contradiction_var": null,
+    "contradiction_scc": null,
+    "unsat_reason": null,
+    "sat_certificate": {
+      "type": "truth_assignment",
+      "assignment": {
+        "A": false,
+        "B": true,
+        "C": true,
+        "D": true
+      }
+    },
+    "unsat_certificate": null,
+    "name": "fork_resolution_4",
+    "n": 4,
+    "unsat_twin": {
+      "theory": "binary_clause_logic",
+      "propositions": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "clauses": [
+        {
+          "type": "disjunction",
+          "literals": [
+            {
+              "var": "A",
+              "negated": false
+            },
+            {
+              "var": "B",
+              "negated": false
+            }
+          ]
+        },
+        {
+          "type": "implication",
+          "ante": {
+            "var": "A",
+            "negated": false
+          },
+          "cons": {
+            "var": "C",
+            "negated": false
+          }
+        },
+        {
+          "type": "implication",
+          "ante": {
+            "var": "B",
+            "negated": false
+          },
+          "cons": {
+            "var": "C",
+            "negated": false
+          }
+        },
+        {
+          "type": "assertion",
+          "lit": {
+            "var": "A",
+            "negated": true
+          }
+        },
+        {
+          "type": "implication",
+          "ante": {
+            "var": "C",
+            "negated": false
+          },
+          "cons": {
+            "var": "D",
+            "negated": false
+          }
+        },
+        {
+          "type": "assertion",
+          "lit": {
+            "var": "B",
+            "negated": true
+          }
+        }
+      ]
+    },
+    "solver_agreement": "NetworkX+BF"
+  },
+  {
+    "theory": "binary_clause_logic",
+    "propositions": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "clauses": [
+      {
+        "type": "assertion",
+        "lit": {
+          "var": "D",
+          "negated": true
+        }
+      },
+      {
+        "type": "disjunction",
+        "literals": [
+          {
+            "var": "D",
+            "negated": false
+          },
+          {
+            "var": "C",
+            "negated": false
+          }
+        ]
+      },
+      {
+        "type": "implication",
+        "ante": {
+          "var": "C",
+          "negated": false
+        },
+        "cons": {
+          "var": "A",
+          "negated": false
+        }
+      },
+      {
+        "type": "disjunction",
+        "literals": [
+          {
+            "var": "A",
+            "negated": true
+          },
+          {
+            "var": "B",
+            "negated": true
+          }
+        ]
+      },
+      {
+        "type": "implication",
+        "ante": {
+          "var": "B",
+          "negated": false
+        },
+        "cons": {
+          "var": "D",
+          "negated": false
+        }
+      }
+    ],
+    "Model": {
+      "A": true,
+      "B": false,
+      "C": true,
+      "D": false
+    },
+    "uniqueness_by": "generator_admission",
+    "true_count": 2,
+    "contradiction_var": null,
+    "contradiction_scc": null,
+    "unsat_reason": null,
+    "sat_certificate": {
+      "type": "truth_assignment",
+      "assignment": {
+        "A": true,
+        "B": false,
+        "C": true,
+        "D": false
+      }
+    },
+    "unsat_certificate": null,
+    "name": "contrapositive_bridge_4",
+    "n": 4,
+    "unsat_twin": {
+      "theory": "binary_clause_logic",
+      "propositions": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "clauses": [
+        {
+          "type": "assertion",
+          "lit": {
+            "var": "D",
+            "negated": true
+          }
+        },
+        {
+          "type": "disjunction",
+          "literals": [
+            {
+              "var": "D",
+              "negated": false
+            },
+            {
+              "var": "C",
+              "negated": false
+            }
+          ]
+        },
+        {
+          "type": "implication",
+          "ante": {
+            "var": "C",
+            "negated": false
+          },
+          "cons": {
+            "var": "A",
+            "negated": false
+          }
+        },
+        {
+          "type": "disjunction",
+          "literals": [
+            {
+              "var": "A",
+              "negated": true
+            },
+            {
+              "var": "B",
+              "negated": true
+            }
+          ]
+        },
+        {
+          "type": "implication",
+          "ante": {
+            "var": "B",
+            "negated": false
+          },
+          "cons": {
+            "var": "D",
+            "negated": false
+          }
+        },
+        {
+          "type": "assertion",
+          "lit": {
+            "var": "A",
+            "negated": true
+          }
+        }
+      ]
+    },
+    "solver_agreement": "NetworkX+BF"
+  },
+  {
+    "theory": "binary_clause_logic",
+    "propositions": [
+      "P",
+      "Q",
+      "R",
+      "S",
+      "T"
+    ],
+    "clauses": [
+      {
+        "type": "assertion",
+        "lit": {
+          "var": "T",
+          "negated": true
+        }
+      },
+      {
+        "type": "disjunction",
+        "literals": [
+          {
+            "var": "T",
+            "negated": false
+          },
+          {
+            "var": "P",
+            "negated": false
+          }
+        ]
+      },
+      {
+        "type": "implication",
+        "ante": {
+          "var": "P",
+          "negated": false
+        },
+        "cons": {
+          "var": "Q",
+          "negated": false
+        }
+      },
+      {
+        "type": "disjunction",
+        "literals": [
+          {
+            "var": "Q",
+            "negated": true
+          },
+          {
+            "var": "R",
+            "negated": true
+          }
+        ]
+      },
+      {
+        "type": "implication",
+        "ante": {
+          "var": "R",
+          "negated": true
+        },
+        "cons": {
+          "var": "S",
+          "negated": false
+        }
+      },
+      {
+        "type": "implication",
+        "ante": {
+          "var": "S",
+          "negated": false
+        },
+        "cons": {
+          "var": "P",
+          "negated": false
+        }
+      }
+    ],
+    "Model": {
+      "P": true,
+      "Q": true,
+      "R": false,
+      "S": true,
+      "T": false
+    },
+    "uniqueness_by": "generator_admission",
+    "true_count": 3,
+    "contradiction_var": null,
+    "contradiction_scc": null,
+    "unsat_reason": null,
+    "sat_certificate": {
+      "type": "truth_assignment",
+      "assignment": {
+        "P": true,
+        "Q": true,
+        "R": false,
+        "S": true,
+        "T": false
+      }
+    },
+    "unsat_certificate": null,
+    "name": "equivalence_ring_5",
+    "n": 5,
+    "unsat_twin": {
+      "theory": "binary_clause_logic",
+      "propositions": [
+        "P",
+        "Q",
+        "R",
+        "S",
+        "T"
+      ],
+      "clauses": [
+        {
+          "type": "assertion",
+          "lit": {
+            "var": "T",
+            "negated": true
+          }
+        },
+        {
+          "type": "disjunction",
+          "literals": [
+            {
+              "var": "T",
+              "negated": false
+            },
+            {
+              "var": "P",
+              "negated": false
+            }
+          ]
+        },
+        {
+          "type": "implication",
+          "ante": {
+            "var": "P",
+            "negated": false
+          },
+          "cons": {
+            "var": "Q",
+            "negated": false
+          }
+        },
+        {
+          "type": "disjunction",
+          "literals": [
+            {
+              "var": "Q",
+              "negated": true
+            },
+            {
+              "var": "R",
+              "negated": true
+            }
+          ]
+        },
+        {
+          "type": "implication",
+          "ante": {
+            "var": "R",
+            "negated": true
+          },
+          "cons": {
+            "var": "S",
+            "negated": false
+          }
+        },
+        {
+          "type": "implication",
+          "ante": {
+            "var": "S",
+            "negated": false
+          },
+          "cons": {
+            "var": "P",
+            "negated": false
+          }
+        },
+        {
+          "type": "assertion",
+          "lit": {
+            "var": "P",
+            "negated": true
+          }
+        }
+      ]
+    },
+    "solver_agreement": "NetworkX+BF"
+  },
+  {
+    "theory": "binary_clause_logic",
+    "propositions": [
+      "X0",
+      "X1",
+      "X2",
+      "X3",
+      "X4"
+    ],
+    "clauses": [
+      {
+        "type": "assertion",
+        "lit": {
+          "var": "X4",
+          "negated": true
+        }
+      },
+      {
+        "type": "implication",
+        "ante": {
+          "var": "X0",
+          "negated": false
+        },
+        "cons": {
+          "var": "X4",
+          "negated": false
+        }
+      },
+      {
+        "type": "disjunction",
+        "literals": [
+          {
+            "var": "X0",
+            "negated": false
+          },
+          {
+            "var": "X1",
+            "negated": false
+          }
+        ]
+      },
+      {
+        "type": "disjunction",
+        "literals": [
+          {
+            "var": "X0",
+            "negated": false
+          },
+          {
+            "var": "X2",
+            "negated": true
+          }
+        ]
+      },
+      {
+        "type": "implication",
+        "ante": {
+          "var": "X1",
+          "negated": false
+        },
+        "cons": {
+          "var": "X3",
+          "negated": false
+        }
+      },
+      {
+        "type": "implication",
+        "ante": {
+          "var": "X2",
+          "negated": true
+        },
+        "cons": {
+          "var": "X3",
+          "negated": false
+        }
+      },
+      {
+        "type": "implication",
+        "ante": {
+          "var": "X3",
+          "negated": false
+        },
+        "cons": {
+          "var": "X4",
+          "negated": true
+        }
+      }
+    ],
+    "Model": {
+      "X0": false,
+      "X1": true,
+      "X2": false,
+      "X3": true,
+      "X4": false
+    },
+    "uniqueness_by": "generator_admission",
+    "true_count": 2,
+    "contradiction_var": null,
+    "contradiction_scc": null,
+    "unsat_reason": null,
+    "sat_certificate": {
+      "type": "truth_assignment",
+      "assignment": {
+        "X0": false,
+        "X1": true,
+        "X2": false,
+        "X3": true,
+        "X4": false
+      }
+    },
+    "unsat_certificate": null,
+    "name": "diamond_convergence_5",
+    "n": 5,
+    "unsat_twin": {
+      "theory": "binary_clause_logic",
+      "propositions": [
+        "X0",
+        "X1",
+        "X2",
+        "X3",
+        "X4"
+      ],
+      "clauses": [
+        {
+          "type": "assertion",
+          "lit": {
+            "var": "X4",
+            "negated": true
+          }
+        },
+        {
+          "type": "implication",
+          "ante": {
+            "var": "X0",
+            "negated": false
+          },
+          "cons": {
+            "var": "X4",
+            "negated": false
+          }
+        },
+        {
+          "type": "disjunction",
+          "literals": [
+            {
+              "var": "X0",
+              "negated": false
+            },
+            {
+              "var": "X1",
+              "negated": false
+            }
+          ]
+        },
+        {
+          "type": "disjunction",
+          "literals": [
+            {
+              "var": "X0",
+              "negated": false
+            },
+            {
+              "var": "X2",
+              "negated": true
+            }
+          ]
+        },
+        {
+          "type": "implication",
+          "ante": {
+            "var": "X1",
+            "negated": false
+          },
+          "cons": {
+            "var": "X3",
+            "negated": false
+          }
+        },
+        {
+          "type": "implication",
+          "ante": {
+            "var": "X2",
+            "negated": true
+          },
+          "cons": {
+            "var": "X3",
+            "negated": false
+          }
+        },
+        {
+          "type": "implication",
+          "ante": {
+            "var": "X3",
+            "negated": false
+          },
+          "cons": {
+            "var": "X4",
+            "negated": true
+          }
+        },
+        {
+          "type": "assertion",
+          "lit": {
+            "var": "X1",
+            "negated": true
+          }
+        }
+      ]
+    },
+    "solver_agreement": "NetworkX+BF"
+  },
+  {
+    "theory": "binary_clause_logic",
+    "propositions": [
+      "u0",
+      "u1",
+      "u2",
+      "v0",
+      "v1",
+      "v2"
+    ],
+    "clauses": [
+      {
+        "type": "assertion",
+        "lit": {
+          "var": "v2",
+          "negated": true
+        }
+      },
+      {
+        "type": "disjunction",
+        "literals": [
+          {
+            "var": "v2",
+            "negated": false
+          },
+          {
+            "var": "u0",
+            "negated": false
+          }
+        ]
+      },
+      {
+        "type": "implication",
+        "ante": {
+          "var": "u0",
+          "negated": false
+        },
+        "cons": {
+          "var": "v0",
+          "negated": true
+        }
+      },
+      {
+        "type": "disjunction",
+        "literals": [
+          {
+            "var": "v0",
+            "negated": false
+          },
+          {
+            "var": "v1",
+            "negated": false
+          }
+        ]
+      },
+      {
+        "type": "implication",
+        "ante": {
+          "var": "v1",
+          "negated": false
+        },
+        "cons": {
+          "var": "u1",
+          "negated": true
+        }
+      },
+      {
+        "type": "disjunction",
+        "literals": [
+          {
+            "var": "u1",
+            "negated": false
+          },
+          {
+            "var": "u2",
+            "negated": false
+          }
+        ]
+      },
+      {
+        "type": "implication",
+        "ante": {
+          "var": "u2",
+          "negated": false
+        },
+        "cons": {
+          "var": "v2",
+          "negated": true
+        }
+      },
+      {
+        "type": "disjunction",
+        "literals": [
+          {
+            "var": "u0",
+            "negated": true
+          },
+          {
+            "var": "v1",
+            "negated": false
+          }
+        ]
+      }
+    ],
+    "Model": {
+      "u0": true,
+      "u1": false,
+      "u2": true,
+      "v0": false,
+      "v1": true,
+      "v2": false
+    },
+    "uniqueness_by": "generator_admission",
+    "true_count": 3,
+    "contradiction_var": null,
+    "contradiction_scc": null,
+    "unsat_reason": null,
+    "sat_certificate": {
+      "type": "truth_assignment",
+      "assignment": {
+        "u0": true,
+        "u1": false,
+        "u2": true,
+        "v0": false,
+        "v1": true,
+        "v2": false
+      }
+    },
+    "unsat_certificate": null,
+    "name": "bipartite_ladder_6",
+    "n": 6,
+    "unsat_twin": {
+      "theory": "binary_clause_logic",
+      "propositions": [
+        "u0",
+        "u1",
+        "u2",
+        "v0",
+        "v1",
+        "v2"
+      ],
+      "clauses": [
+        {
+          "type": "assertion",
+          "lit": {
+            "var": "v2",
+            "negated": true
+          }
+        },
+        {
+          "type": "disjunction",
+          "literals": [
+            {
+              "var": "v2",
+              "negated": false
+            },
+            {
+              "var": "u0",
+              "negated": false
+            }
+          ]
+        },
+        {
+          "type": "implication",
+          "ante": {
+            "var": "u0",
+            "negated": false
+          },
+          "cons": {
+            "var": "v0",
+            "negated": true
+          }
+        },
+        {
+          "type": "disjunction",
+          "literals": [
+            {
+              "var": "v0",
+              "negated": false
+            },
+            {
+              "var": "v1",
+              "negated": false
+            }
+          ]
+        },
+        {
+          "type": "implication",
+          "ante": {
+            "var": "v1",
+            "negated": false
+          },
+          "cons": {
+            "var": "u1",
+            "negated": true
+          }
+        },
+        {
+          "type": "disjunction",
+          "literals": [
+            {
+              "var": "u1",
+              "negated": false
+            },
+            {
+              "var": "u2",
+              "negated": false
+            }
+          ]
+        },
+        {
+          "type": "implication",
+          "ante": {
+            "var": "u2",
+            "negated": false
+          },
+          "cons": {
+            "var": "v2",
+            "negated": true
+          }
+        },
+        {
+          "type": "disjunction",
+          "literals": [
+            {
+              "var": "u0",
+              "negated": true
+            },
+            {
+              "var": "v1",
+              "negated": false
+            }
+          ]
+        },
+        {
+          "type": "assertion",
+          "lit": {
+            "var": "u0",
+            "negated": true
+          }
+        }
+      ]
+    },
+    "solver_agreement": "NetworkX+BF"
+  },
+  {
+    "theory": "binary_clause_logic",
+    "propositions": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "clauses": [
+      {
+        "type": "assertion",
+        "lit": {
+          "var": "E",
+          "negated": true
+        }
+      },
+      {
+        "type": "disjunction",
+        "literals": [
+          {
+            "var": "E",
+            "negated": false
+          },
+          {
+            "var": "F",
+            "negated": false
+          }
+        ]
+      },
+      {
+        "type": "implication",
+        "ante": {
+          "var": "F",
+          "negated": false
+        },
+        "cons": {
+          "var": "B",
+          "negated": false
+        }
+      },
+      {
+        "type": "implication",
+        "ante": {
+          "var": "F",
+          "negated": false
+        },
+        "cons": {
+          "var": "C",
+          "negated": false
+        }
+      },
+      {
+        "type": "disjunction",
+        "literals": [
+          {
+            "var": "B",
+            "negated": true
+          },
+          {
+            "var": "A",
+            "negated": true
+          }
+        ]
+      },
+      {
+        "type": "disjunction",
+        "literals": [
+          {
+            "var": "C",
+            "negated": true
+          },
+          {
+            "var": "D",
+            "negated": true
+          }
+        ]
+      },
+      {
+        "type": "implication",
+        "ante": {
+          "var": "A",
+          "negated": false
+        },
+        "cons": {
+          "var": "D",
+          "negated": false
+        }
+      },
+      {
+        "type": "implication",
+        "ante": {
+          "var": "B",
+          "negated": false
+        },
+        "cons": {
+          "var": "C",
+          "negated": false
+        }
+      },
+      {
+        "type": "implication",
+        "ante": {
+          "var": "C",
+          "negated": false
+        },
+        "cons": {
+          "var": "B",
+          "negated": false
+        }
+      },
+      {
+        "type": "implication",
+        "ante": {
+          "var": "E",
+          "negated": false
+        },
+        "cons": {
+          "var": "A",
+          "negated": false
+        }
+      }
+    ],
+    "Model": {
+      "A": false,
+      "B": true,
+      "C": true,
+      "D": false,
+      "E": false,
+      "F": true
+    },
+    "uniqueness_by": "generator_admission",
+    "true_count": 3,
+    "contradiction_var": null,
+    "contradiction_scc": null,
+    "unsat_reason": null,
+    "sat_certificate": {
+      "type": "truth_assignment",
+      "assignment": {
+        "A": false,
+        "B": true,
+        "C": true,
+        "D": false,
+        "E": false,
+        "F": true
+      }
+    },
+    "unsat_certificate": null,
+    "name": "dual_branch_cycle_6",
+    "n": 6,
+    "unsat_twin": {
+      "theory": "binary_clause_logic",
+      "propositions": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "clauses": [
+        {
+          "type": "assertion",
+          "lit": {
+            "var": "E",
+            "negated": true
+          }
+        },
+        {
+          "type": "disjunction",
+          "literals": [
+            {
+              "var": "E",
+              "negated": false
+            },
+            {
+              "var": "F",
+              "negated": false
+            }
+          ]
+        },
+        {
+          "type": "implication",
+          "ante": {
+            "var": "F",
+            "negated": false
+          },
+          "cons": {
+            "var": "B",
+            "negated": false
+          }
+        },
+        {
+          "type": "implication",
+          "ante": {
+            "var": "F",
+            "negated": false
+          },
+          "cons": {
+            "var": "C",
+            "negated": false
+          }
+        },
+        {
+          "type": "disjunction",
+          "literals": [
+            {
+              "var": "B",
+              "negated": true
+            },
+            {
+              "var": "A",
+              "negated": true
+            }
+          ]
+        },
+        {
+          "type": "disjunction",
+          "literals": [
+            {
+              "var": "C",
+              "negated": true
+            },
+            {
+              "var": "D",
+              "negated": true
+            }
+          ]
+        },
+        {
+          "type": "implication",
+          "ante": {
+            "var": "A",
+            "negated": false
+          },
+          "cons": {
+            "var": "D",
+            "negated": false
+          }
+        },
+        {
+          "type": "implication",
+          "ante": {
+            "var": "B",
+            "negated": false
+          },
+          "cons": {
+            "var": "C",
+            "negated": false
+          }
+        },
+        {
+          "type": "implication",
+          "ante": {
+            "var": "C",
+            "negated": false
+          },
+          "cons": {
+            "var": "B",
+            "negated": false
+          }
+        },
+        {
+          "type": "implication",
+          "ante": {
+            "var": "E",
+            "negated": false
+          },
+          "cons": {
+            "var": "A",
+            "negated": false
+          }
+        },
+        {
+          "type": "assertion",
+          "lit": {
+            "var": "B",
+            "negated": true
+          }
+        }
+      ]
+    },
+    "solver_agreement": "NetworkX+BF"
+  }
+]

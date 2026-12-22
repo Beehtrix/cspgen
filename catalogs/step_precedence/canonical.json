@@ -1,0 +1,873 @@
+[
+  {
+    "theory": "step_precedence",
+    "entities": [
+      "A",
+      "B",
+      "C"
+    ],
+    "dependencies": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "B",
+        "C"
+      ]
+    ],
+    "semantics": {
+      "dependency_direction": "prerequisite_before_dependent",
+      "strict_total_order": true
+    },
+    "N_ord": 1,
+    "Order": [
+      "A",
+      "B",
+      "C"
+    ],
+    "longest_path_hops": 2,
+    "sat_certificate": "SAT",
+    "unsat_certificate": null,
+    "sat": true,
+    "twin_path": null,
+    "name": "linear_chain_3",
+    "n": 3,
+    "unsat_twin": {
+      "theory": "step_precedence",
+      "entities": [
+        "A",
+        "B",
+        "C"
+      ],
+      "dependencies": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "A"
+        ]
+      ],
+      "semantics": {
+        "dependency_direction": "prerequisite_before_dependent",
+        "strict_total_order": true
+      }
+    },
+    "solver_agreement": "NetworkX x graphlib"
+  },
+  {
+    "theory": "step_precedence",
+    "entities": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "dependencies": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "B",
+        "C"
+      ],
+      [
+        "C",
+        "D"
+      ]
+    ],
+    "semantics": {
+      "dependency_direction": "prerequisite_before_dependent",
+      "strict_total_order": true
+    },
+    "N_ord": 1,
+    "Order": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "longest_path_hops": 3,
+    "sat_certificate": "SAT",
+    "unsat_certificate": null,
+    "sat": true,
+    "twin_path": null,
+    "name": "linear_chain_4",
+    "n": 4,
+    "unsat_twin": {
+      "theory": "step_precedence",
+      "entities": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "dependencies": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "D"
+        ],
+        [
+          "B",
+          "A"
+        ]
+      ],
+      "semantics": {
+        "dependency_direction": "prerequisite_before_dependent",
+        "strict_total_order": true
+      }
+    },
+    "solver_agreement": "NetworkX x graphlib"
+  },
+  {
+    "theory": "step_precedence",
+    "entities": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "dependencies": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "A",
+        "C"
+      ],
+      [
+        "B",
+        "D"
+      ],
+      [
+        "C",
+        "D"
+      ]
+    ],
+    "semantics": {
+      "dependency_direction": "prerequisite_before_dependent",
+      "strict_total_order": true
+    },
+    "N_ord": 2,
+    "Order": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "longest_path_hops": 2,
+    "sat_certificate": "SAT",
+    "unsat_certificate": null,
+    "sat": true,
+    "twin_path": null,
+    "name": "diamond",
+    "n": 4,
+    "unsat_twin": {
+      "theory": "step_precedence",
+      "entities": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "dependencies": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "D"
+        ],
+        [
+          "C",
+          "D"
+        ],
+        [
+          "B",
+          "A"
+        ]
+      ],
+      "semantics": {
+        "dependency_direction": "prerequisite_before_dependent",
+        "strict_total_order": true
+      }
+    },
+    "solver_agreement": "NetworkX x graphlib"
+  },
+  {
+    "theory": "step_precedence",
+    "entities": [
+      "U1",
+      "U2",
+      "V1",
+      "V2"
+    ],
+    "dependencies": [
+      [
+        "U1",
+        "V1"
+      ],
+      [
+        "U2",
+        "V1"
+      ],
+      [
+        "U2",
+        "V2"
+      ]
+    ],
+    "semantics": {
+      "dependency_direction": "prerequisite_before_dependent",
+      "strict_total_order": true
+    },
+    "N_ord": 5,
+    "Order": [
+      "U1",
+      "U2",
+      "V1",
+      "V2"
+    ],
+    "longest_path_hops": 1,
+    "sat_certificate": "SAT",
+    "unsat_certificate": null,
+    "sat": true,
+    "twin_path": null,
+    "name": "n_shape",
+    "n": 4,
+    "unsat_twin": {
+      "theory": "step_precedence",
+      "entities": [
+        "U1",
+        "U2",
+        "V1",
+        "V2"
+      ],
+      "dependencies": [
+        [
+          "U1",
+          "V1"
+        ],
+        [
+          "U2",
+          "V1"
+        ],
+        [
+          "U2",
+          "V2"
+        ],
+        [
+          "V1",
+          "U1"
+        ]
+      ],
+      "semantics": {
+        "dependency_direction": "prerequisite_before_dependent",
+        "strict_total_order": true
+      }
+    },
+    "solver_agreement": "NetworkX x graphlib"
+  },
+  {
+    "theory": "step_precedence",
+    "entities": [
+      "R",
+      "A",
+      "B",
+      "C"
+    ],
+    "dependencies": [
+      [
+        "R",
+        "A"
+      ],
+      [
+        "R",
+        "B"
+      ],
+      [
+        "R",
+        "C"
+      ]
+    ],
+    "semantics": {
+      "dependency_direction": "prerequisite_before_dependent",
+      "strict_total_order": true
+    },
+    "N_ord": 6,
+    "Order": [
+      "R",
+      "A",
+      "B",
+      "C"
+    ],
+    "longest_path_hops": 1,
+    "sat_certificate": "SAT",
+    "unsat_certificate": null,
+    "sat": true,
+    "twin_path": null,
+    "name": "fan_out",
+    "n": 4,
+    "unsat_twin": {
+      "theory": "step_precedence",
+      "entities": [
+        "R",
+        "A",
+        "B",
+        "C"
+      ],
+      "dependencies": [
+        [
+          "R",
+          "A"
+        ],
+        [
+          "R",
+          "B"
+        ],
+        [
+          "R",
+          "C"
+        ],
+        [
+          "A",
+          "R"
+        ]
+      ],
+      "semantics": {
+        "dependency_direction": "prerequisite_before_dependent",
+        "strict_total_order": true
+      }
+    },
+    "solver_agreement": "NetworkX x graphlib"
+  },
+  {
+    "theory": "step_precedence",
+    "entities": [
+      "A",
+      "B",
+      "C",
+      "S"
+    ],
+    "dependencies": [
+      [
+        "A",
+        "S"
+      ],
+      [
+        "B",
+        "S"
+      ],
+      [
+        "C",
+        "S"
+      ]
+    ],
+    "semantics": {
+      "dependency_direction": "prerequisite_before_dependent",
+      "strict_total_order": true
+    },
+    "N_ord": 6,
+    "Order": [
+      "A",
+      "B",
+      "C",
+      "S"
+    ],
+    "longest_path_hops": 1,
+    "sat_certificate": "SAT",
+    "unsat_certificate": null,
+    "sat": true,
+    "twin_path": null,
+    "name": "fan_in",
+    "n": 4,
+    "unsat_twin": {
+      "theory": "step_precedence",
+      "entities": [
+        "A",
+        "B",
+        "C",
+        "S"
+      ],
+      "dependencies": [
+        [
+          "A",
+          "S"
+        ],
+        [
+          "B",
+          "S"
+        ],
+        [
+          "C",
+          "S"
+        ],
+        [
+          "S",
+          "A"
+        ]
+      ],
+      "semantics": {
+        "dependency_direction": "prerequisite_before_dependent",
+        "strict_total_order": true
+      }
+    },
+    "solver_agreement": "NetworkX x graphlib"
+  },
+  {
+    "theory": "step_precedence",
+    "entities": [
+      "A",
+      "B",
+      "M",
+      "C",
+      "D"
+    ],
+    "dependencies": [
+      [
+        "A",
+        "M"
+      ],
+      [
+        "B",
+        "M"
+      ],
+      [
+        "M",
+        "C"
+      ],
+      [
+        "M",
+        "D"
+      ]
+    ],
+    "semantics": {
+      "dependency_direction": "prerequisite_before_dependent",
+      "strict_total_order": true
+    },
+    "N_ord": 4,
+    "Order": [
+      "A",
+      "B",
+      "M",
+      "C",
+      "D"
+    ],
+    "longest_path_hops": 2,
+    "sat_certificate": "SAT",
+    "unsat_certificate": null,
+    "sat": true,
+    "twin_path": null,
+    "name": "hourglass",
+    "n": 5,
+    "unsat_twin": {
+      "theory": "step_precedence",
+      "entities": [
+        "A",
+        "B",
+        "M",
+        "C",
+        "D"
+      ],
+      "dependencies": [
+        [
+          "A",
+          "M"
+        ],
+        [
+          "B",
+          "M"
+        ],
+        [
+          "M",
+          "C"
+        ],
+        [
+          "M",
+          "D"
+        ],
+        [
+          "C",
+          "A"
+        ]
+      ],
+      "semantics": {
+        "dependency_direction": "prerequisite_before_dependent",
+        "strict_total_order": true
+      }
+    },
+    "solver_agreement": "NetworkX x graphlib"
+  },
+  {
+    "theory": "step_precedence",
+    "entities": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "dependencies": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "A",
+        "C"
+      ],
+      [
+        "B",
+        "D"
+      ],
+      [
+        "C",
+        "D"
+      ],
+      [
+        "B",
+        "E"
+      ],
+      [
+        "C",
+        "E"
+      ],
+      [
+        "D",
+        "F"
+      ],
+      [
+        "E",
+        "F"
+      ]
+    ],
+    "semantics": {
+      "dependency_direction": "prerequisite_before_dependent",
+      "strict_total_order": true
+    },
+    "N_ord": 4,
+    "Order": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "longest_path_hops": 3,
+    "sat_certificate": "SAT",
+    "unsat_certificate": null,
+    "sat": true,
+    "twin_path": null,
+    "name": "double_diamond_6",
+    "n": 6,
+    "unsat_twin": {
+      "theory": "step_precedence",
+      "entities": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "dependencies": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "D"
+        ],
+        [
+          "C",
+          "D"
+        ],
+        [
+          "B",
+          "E"
+        ],
+        [
+          "C",
+          "E"
+        ],
+        [
+          "D",
+          "F"
+        ],
+        [
+          "E",
+          "F"
+        ],
+        [
+          "B",
+          "A"
+        ]
+      ],
+      "semantics": {
+        "dependency_direction": "prerequisite_before_dependent",
+        "strict_total_order": true
+      }
+    },
+    "solver_agreement": "NetworkX x graphlib"
+  },
+  {
+    "theory": "step_precedence",
+    "entities": [
+      "A1",
+      "A2",
+      "A3",
+      "B1",
+      "B2",
+      "B3"
+    ],
+    "dependencies": [
+      [
+        "A1",
+        "A2"
+      ],
+      [
+        "A2",
+        "A3"
+      ],
+      [
+        "B1",
+        "B2"
+      ],
+      [
+        "B2",
+        "B3"
+      ],
+      [
+        "A1",
+        "B1"
+      ],
+      [
+        "A2",
+        "B2"
+      ],
+      [
+        "A3",
+        "B3"
+      ]
+    ],
+    "semantics": {
+      "dependency_direction": "prerequisite_before_dependent",
+      "strict_total_order": true
+    },
+    "N_ord": 5,
+    "Order": [
+      "A1",
+      "A2",
+      "B1",
+      "A3",
+      "B2",
+      "B3"
+    ],
+    "longest_path_hops": 3,
+    "sat_certificate": "SAT",
+    "unsat_certificate": null,
+    "sat": true,
+    "twin_path": null,
+    "name": "ladder_6",
+    "n": 6,
+    "unsat_twin": {
+      "theory": "step_precedence",
+      "entities": [
+        "A1",
+        "A2",
+        "A3",
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "dependencies": [
+        [
+          "A1",
+          "A2"
+        ],
+        [
+          "A2",
+          "A3"
+        ],
+        [
+          "B1",
+          "B2"
+        ],
+        [
+          "B2",
+          "B3"
+        ],
+        [
+          "A1",
+          "B1"
+        ],
+        [
+          "A2",
+          "B2"
+        ],
+        [
+          "A3",
+          "B3"
+        ],
+        [
+          "A2",
+          "A1"
+        ]
+      ],
+      "semantics": {
+        "dependency_direction": "prerequisite_before_dependent",
+        "strict_total_order": true
+      }
+    },
+    "solver_agreement": "NetworkX x graphlib"
+  },
+  {
+    "theory": "step_precedence",
+    "entities": [
+      "S",
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C",
+      "T"
+    ],
+    "dependencies": [
+      [
+        "S",
+        "A1"
+      ],
+      [
+        "A1",
+        "A2"
+      ],
+      [
+        "A2",
+        "T"
+      ],
+      [
+        "S",
+        "B1"
+      ],
+      [
+        "B1",
+        "B2"
+      ],
+      [
+        "B2",
+        "T"
+      ],
+      [
+        "S",
+        "C"
+      ],
+      [
+        "C",
+        "T"
+      ]
+    ],
+    "semantics": {
+      "dependency_direction": "prerequisite_before_dependent",
+      "strict_total_order": true
+    },
+    "N_ord": 30,
+    "Order": [
+      "S",
+      "A1",
+      "B1",
+      "C",
+      "A2",
+      "B2",
+      "T"
+    ],
+    "longest_path_hops": 3,
+    "sat_certificate": "SAT",
+    "unsat_certificate": null,
+    "sat": true,
+    "twin_path": null,
+    "name": "fork_join_7",
+    "n": 7,
+    "unsat_twin": {
+      "theory": "step_precedence",
+      "entities": [
+        "S",
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "C",
+        "T"
+      ],
+      "dependencies": [
+        [
+          "S",
+          "A1"
+        ],
+        [
+          "A1",
+          "A2"
+        ],
+        [
+          "A2",
+          "T"
+        ],
+        [
+          "S",
+          "B1"
+        ],
+        [
+          "B1",
+          "B2"
+        ],
+        [
+          "B2",
+          "T"
+        ],
+        [
+          "S",
+          "C"
+        ],
+        [
+          "C",
+          "T"
+        ],
+        [
+          "A1",
+          "S"
+        ]
+      ],
+      "semantics": {
+        "dependency_direction": "prerequisite_before_dependent",
+        "strict_total_order": true
+      }
+    },
+    "solver_agreement": "NetworkX x graphlib"
+  }
+]

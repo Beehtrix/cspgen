@@ -1,0 +1,5 @@
+Four archival canisters labeled AmberVial, CobaltJar, NickelFlask, and SlateTube sit along the vault rack. AmberVial weighs 2 units, CobaltJar weighs 3 units, NickelFlask weighs 1 unit, and SlateTube weighs 2 units.
+
+Coolant mist drifts past the vault doorway as the archivist prepares a single carrying tray. Any pair of volatile canisters sharing a chemical clash resolves safely once at least one member of that clashing pair is pulled onto the tray.
+
+AmberVial reacts poorly with CobaltJar, CobaltJar clashes with NickelFlask, and NickelFlask destabilizes SlateTube unless at least one canister from each clashing pair is selected for the tray, while the tray's combined load stays within a weight limit of 5.

@@ -1,0 +1,5 @@
+Four inspection stages called ClearDeck, CheckRig, CalibrateLens, and SignManifest must be divided among 2 field engineers for the morning shift. Each stage belongs to one engineer's ordered route through the hangar.
+
+Morning light cuts across the tarmac as tools are laid out along the service bays. Every engineer follows a strictly linked route in which each consecutive pair of tasks has a direct or transitive ordering path between them, leaving mutually independent stages on separate engineers.
+
+ClearDeck finishes ahead of both CheckRig and CalibrateLens, and CheckRig finishes before SignManifest, so an engineer may carry ClearDeck into CheckRig and then SignManifest, while CalibrateLens stays on the second engineer since it has no ordering path with CheckRig or SignManifest.

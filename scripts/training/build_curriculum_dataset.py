@@ -1,0 +1,1505 @@
+"""Stratified curriculum training batch builder for single theories and MacroDAGs."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import random
+import tempfile
+from pathlib import Path
+from typing import Any
+
+from generators.binary_clause_logic.backward_synthesizer import (
+    synthesize_pair as synthesize_binary_clause_logic_pair,
+)
+from generators.bipartite_vertex_cover.backward_synthesizer import (
+    synthesize_pair as synthesize_bipartite_vertex_cover_pair,
+)
+from generators.critical_path_scheduling.backward_synthesizer import (
+    synthesize_pair as synthesize_critical_path_scheduling_pair,
+)
+from generators.pair_exclusion.backward_synthesizer import (
+    synthesize_pair as synthesize_pair_exclusion_pair,
+)
+from generators.parallel_workflow_cover.backward_synthesizer import (
+    _feasible_trap_alphas as _feasible_pwc_trap_alphas,
+)
+from generators.parallel_workflow_cover.backward_synthesizer import (
+    synthesize_pair as synthesize_parallel_workflow_cover_pair,
+)
+from generators.step_precedence.backward_synthesizer import (
+    synthesize_pair as synthesize_step_precedence_pair,
+)
+from generators.temporal_clause_logic.backward_synthesizer import (
+    synthesize_pair as synthesize_temporal_clause_logic_pair,
+)
+from generators.weighted_exclusion.backward_synthesizer import (
+    synthesize_pair as synthesize_weighted_exclusion_pair,
+)
+from prose.certify_prose import load_theme_data
+from prose.macro_dag_render import build_macro_dag_unit_themes, render_macro_dag
+from prose.prose_params import L0_PRESET, L1_PRESET, L2_PRESET, ProseParameters
+from prose.template_render import render_deterministic
+from scripts.macro_dag.synthesize_dag import synthesize_dag
+from scripts.training._macro_dag_training_adapters import prepare_training_skeleton
+from theories.dedup import DedupIndex, SpecFingerprint
+from verifiers.rlvr_reward import (
+    DEFAULT_SYSTEM_PROMPT,
+    format_training_prompt,
+    to_rlvr_example,
+    to_sft_chat_example,
+)
+
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+
+SCALAR_THEORIES: tuple[str, ...] = (
+    "critical_path_scheduling",
+    "weighted_exclusion",
+    "parallel_workflow_cover",
+    "bipartite_vertex_cover",
+    "pair_exclusion",
+)
+STRUCTURAL_THEORIES: tuple[str, ...] = (
+    "step_precedence",
+    "binary_clause_logic",
+    "temporal_clause_logic",
+)
+ALL_SINGLE_THEORIES: tuple[str, ...] = SCALAR_THEORIES + STRUCTURAL_THEORIES
+MACRO_DAG_MOTIFS: tuple[str, ...] = (
+    "linear_2",
+    "chain_deep",
+    "fan_out",
+    "parallel_chains",
+    "fan_in",
+    "diamond",
+    "skip",
+    "n_shape",
+    "hourglass",
+    "negative_scale",
+)
+LEGACY_MACRO_DAG_MOTIFS: tuple[str, ...] = ("linear", "converging")
+_ALL_VALID_MOTIFS: frozenset[str] = frozenset(MACRO_DAG_MOTIFS) | frozenset(
+    LEGACY_MACRO_DAG_MOTIFS
+)
+
+_MOTIF_SKELETONS: dict[str, tuple[str, ...]] = {
+    "linear_2": (
+        "configs/macro_dag/linear_t11_t12b.json",
+        "configs/macro_dag/linear_t21_t22a.json",
+        "configs/macro_dag/linear_min_t12_t22a.json",
+        "configs/macro_dag/antichain_t22b_t12.json",
+        "configs/macro_dag/linear_t31_t11.json",
+        "configs/macro_dag/linear_t31_t12.json",
+        "configs/macro_dag/linear_t32_t11.json",
+        "configs/macro_dag/proposition_count_t31_t22b.json",
+    ),
+    "chain_deep": (
+        "configs/macro_dag/chain3_t11_t22b_t12b.json",
+        "configs/macro_dag/chain4_t31_t22b_t11_t12b.json",
+        "configs/macro_dag/antichain_cover_t22b_t11_t12_synth.json",
+    ),
+    "fan_out": (
+        "configs/macro_dag/fan_out_t22b_t11_t12b.json",
+        "configs/macro_dag/fan_out_t31_t11_t22b.json",
+    ),
+    "parallel_chains": ("configs/macro_dag/parallel_t11_t12b__t21_t22a.json",),
+    "fan_in": ("configs/macro_dag/fan_in_t11_t21_t22a.json",),
+    "diamond": ("configs/macro_dag/diamond_t22b_t11_t21_t22a.json",),
+    "skip": ("configs/macro_dag/skip_t11_t21_t22a.json",),
+    "n_shape": ("configs/macro_dag/n_shape_t22b_t11_t22a_t12b.json",),
+    "hourglass": ("configs/macro_dag/hourglass_t31_t11_t22b_t22a_t12b.json",),
+    "negative_scale": (
+        "configs/macro_dag/budget_t21_t22a.json",
+        "configs/macro_dag/budget_t12_t22a.json",
+        "configs/macro_dag/budget_t31_t22b.json",
+    ),
+    # Legacy aliases retained for backward compatibility.
+    "linear": (
+        "configs/macro_dag/linear_t11_t12b.json",
+        "configs/macro_dag/linear_t21_t22a.json",
+        "configs/macro_dag/chain3_t11_t22b_t12b.json",
+    ),
+    "converging": ("configs/macro_dag/fan_in_t11_t21_t22a.json",),
+}
+
+DEFAULT_SLACK_RANGE: tuple[int, int] = (0, 2)
+DEFAULT_DEFICIT_RANGE: tuple[int, int] = (1, 2)
+DEFAULT_LEVELS: tuple[int, ...] = (0, 1, 2)
+DEFAULT_THEMES: tuple[str, ...] = ("lab_protocol", "logistics", "server_ops")
+DEFAULT_BRIDGE_MODES: tuple[str, ...] = ("explicit", "latent")
+
+_LEVEL_PRESETS: dict[int, ProseParameters] = {
+    0: L0_PRESET,
+    1: L1_PRESET,
+    2: L2_PRESET,
+}
+_VALID_BRIDGE_MODES = frozenset({"explicit", "latent"})
+_VALID_EXPORT_FORMATS = frozenset({"raw", "rlvr", "sft_chat"})
+_VALID_TWIN_SPLITS = frozenset({"paired", "shuffled", "separate_shards"})
+_VALID_SIZE_PROFILES = frozenset({"default", "eval_matched"})
+PROMPT_STYLE_SYSTEM_PROMPTS: dict[str, str] = {
+    "json_only": DEFAULT_SYSTEM_PROMPT,
+    "reasoning_json": (
+        "You are a formal problem solver. Reason step by step before answering, "
+        "then output ONLY the final valid JSON object inside a ```json ... ``` "
+        "code block with no trailing text after the block."
+    ),
+}
+
+
+def _synthesize_scalar_theory_pair(
+    theory_name: str,
+    rng: random.Random,
+    slack: int,
+    deficit: int,
+    *,
+    check_nontriviality: bool,
+    sub_seed: int | None = None,
+    size_profile: str = "eval_matched",
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Synthesize one SAT+UNSAT pair for a scalar-bounded single theory."""
+    seed_val = rng.randint(0, 2**31 - 1) if sub_seed is None else sub_seed
+    eval_matched = size_profile == "eval_matched"
+    if theory_name == "bipartite_vertex_cover":
+        if eval_matched:
+            min_tau = max(2, 2 * deficit)
+            target_tau = rng.randint(min_tau, min_tau + 1)
+            return synthesize_bipartite_vertex_cover_pair(
+                target_tau=target_tau,
+                seed=seed_val,
+                max_retries=200,
+                slack=slack,
+                deficit=deficit,
+                check_nontriviality=check_nontriviality,
+                prefer_general_small=True,
+            )
+        target_tau = max(3, 2 * deficit) + rng.randint(0, 1)
+        return synthesize_bipartite_vertex_cover_pair(
+            target_tau=target_tau,
+            seed=seed_val,
+            slack=slack,
+            deficit=deficit,
+            check_nontriviality=check_nontriviality,
+        )
+    if theory_name == "critical_path_scheduling":
+        if eval_matched:
+            target_n = rng.randint(5, 7)
+            critical_path_min = max(3 + deficit, 4)
+            critical_path_max = critical_path_min + 5
+        else:
+            target_n = rng.randint(6, 9)
+            critical_path_min = max(4 + deficit, 6)
+            critical_path_max = critical_path_min + 6
+        return synthesize_critical_path_scheduling_pair(
+            target_n=target_n,
+            target_critical_path_min=critical_path_min,
+            target_critical_path_max=critical_path_max,
+            duration_range=(1, 4),
+            budget=500,
+            seed=seed_val,
+            slack=slack,
+            deficit=deficit,
+            check_nontriviality=check_nontriviality,
+        )
+    if theory_name == "parallel_workflow_cover":
+        prefer_general_small = False
+        pwc_max_retries = 100
+        if eval_matched:
+            if slack == 0 and not check_nontriviality:
+                n = rng.randint(5, 8)
+            elif slack == 0 and check_nontriviality:
+                n = rng.randint(6, 9)
+                prefer_general_small = True
+                pwc_max_retries = 150
+            else:
+                min_n = next(
+                    (
+                        cand
+                        for cand in range(6, 28)
+                        if _feasible_pwc_trap_alphas(cand, slack, deficit, check_nontriviality)
+                    ),
+                    8,
+                )
+                n = rng.randint(min_n, min_n + 7)
+        elif slack == 0 and not check_nontriviality:
+            n = rng.randint(7, 13)
+        else:
+            min_n = next(
+                (
+                    cand
+                    for cand in range(9, 28)
+                    if _feasible_pwc_trap_alphas(cand, slack, deficit, check_nontriviality)
+                ),
+                12,
+            )
+            n = rng.randint(min_n, max(min_n + 6, 18))
+        return synthesize_parallel_workflow_cover_pair(
+            n=n,
+            max_retries=pwc_max_retries,
+            target_antichain_size=None,
+            seed=seed_val,
+            slack=slack,
+            deficit=deficit,
+            check_nontriviality=check_nontriviality,
+            prefer_general_small=prefer_general_small,
+        )
+    if theory_name == "weighted_exclusion":
+        if eval_matched:
+            target_cut_weight = float(max(3, 2 * deficit + 1) + rng.randint(0, 2))
+        else:
+            target_cut_weight = float(max(4, 2 * deficit + 2) + rng.randint(0, 3))
+        return synthesize_weighted_exclusion_pair(
+            target_cut_weight=target_cut_weight,
+            seed=seed_val,
+            slack=float(slack),
+            deficit=float(deficit),
+            check_nontriviality=check_nontriviality,
+        )
+    if theory_name == "pair_exclusion":
+        target_tau = max(2, 2 * deficit) + (rng.randint(0, 1) if deficit == 1 else 0)
+        n_objects = 2 * (target_tau + slack) + 2 + rng.randint(0, 1)
+        return synthesize_pair_exclusion_pair(
+            target_tau=target_tau,
+            n_objects=n_objects,
+            budget=400,
+            seed=seed_val,
+            slack=slack,
+            deficit=deficit,
+            check_nontriviality=check_nontriviality,
+        )
+    raise ValueError(f"Unknown scalar theory: {theory_name!r}")
+
+
+def _synthesize_structural_theory_pair(
+    theory_name: str,
+    rng: random.Random,
+    *,
+    sub_seed: int | None = None,
+    size_profile: str = "eval_matched",
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Synthesize one SAT+UNSAT pair for a structural single theory."""
+    seed_val = rng.randint(0, 2**31 - 1) if sub_seed is None else sub_seed
+    if theory_name == "step_precedence":
+        target_n = rng.randint(4, 7) if size_profile == "eval_matched" else rng.randint(5, 8)
+        return synthesize_step_precedence_pair(
+            target_n=target_n,
+            target_N_ord=(2, 30),
+            budget=500,
+            seed=seed_val,
+            balanced_twin=True,
+        )
+    if theory_name == "binary_clause_logic":
+        n = rng.randint(4, 7)
+        return synthesize_binary_clause_logic_pair(
+            n=n,
+            budget=500,
+            seed=seed_val,
+            balanced_twin=True,
+        )
+    if theory_name == "temporal_clause_logic":
+        n = rng.randint(3, 4)
+        horizon = rng.randint(2, 3)
+        return synthesize_temporal_clause_logic_pair(
+            n=n,
+            horizon=horizon,
+            budget=500,
+            seed=seed_val,
+            balanced_twin=True,
+        )
+    raise ValueError(f"Unknown structural theory: {theory_name!r}")
+
+
+def _synthesize_macro_dag_pair(
+    motif: str,
+    skeleton_rel: str,
+    pair_idx: int,
+    sub_seed: int,
+    slack_range: tuple[int, int],
+    deficit_range: tuple[int, int],
+    *,
+    check_nontriviality: bool,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Synthesize a training-mode SAT+UNSAT MacroDAG pair inside a temporary dir."""
+    skeleton_path = _REPO_ROOT / skeleton_rel
+    raw_skeleton = json.loads(skeleton_path.read_text(encoding="utf-8"))
+    adapted_skeleton, eff_slack, eff_deficit = prepare_training_skeleton(
+        skeleton_path,
+        raw_skeleton,
+        sub_seed=sub_seed,
+        slack_range=slack_range,
+        deficit_range=deficit_range,
+    )
+    dag_name = f"{motif}_{pair_idx:04d}"
+    with tempfile.TemporaryDirectory() as tmpdir:
+        adapted_path = Path(tmpdir) / skeleton_path.name
+        adapted_path.write_text(
+            json.dumps(adapted_skeleton, indent=2, ensure_ascii=True),
+            encoding="utf-8",
+        )
+        sat_path_str, unsat_path_str = synthesize_dag(
+            str(adapted_path),
+            name=dag_name,
+            seed=sub_seed,
+            output_dir=tmpdir,
+            mode="training",
+            slack_range=eff_slack,
+            deficit_range=eff_deficit,
+            check_nontriviality=check_nontriviality,
+        )
+        sat_spec = json.loads(Path(sat_path_str).read_text(encoding="utf-8"))
+        unsat_spec = json.loads(Path(unsat_path_str).read_text(encoding="utf-8"))
+    if sat_spec.get("sat") is not True or unsat_spec.get("sat") is not False:
+        raise ValueError(
+            f"MacroDAG {skeleton_rel} produced unexpected sat flags: "
+            f"sat={sat_spec.get('sat')!r}, unsat={unsat_spec.get('sat')!r}"
+        )
+    return sat_spec, unsat_spec
+
+
+def _select_render_params(
+    slice_idx: int,
+    pair_idx: int,
+    levels: tuple[int, ...],
+    themes: tuple[str, ...],
+    bridge_modes: tuple[str, ...],
+    *,
+    is_macro_dag: bool,
+) -> tuple[int, str, str | None]:
+    """Deterministically assign (level, theme, bridge_mode) across pairs."""
+    combined = slice_idx + pair_idx
+    level = levels[combined % len(levels)]
+    theme = themes[(pair_idx + combined // len(levels)) % len(themes)]
+    bridge_idx = combined + (pair_idx // len(levels))
+    bridge_mode = bridge_modes[bridge_idx % len(bridge_modes)] if is_macro_dag else None
+    return level, theme, bridge_mode
+
+
+def _render_single_theory_prose(
+    spec: dict[str, Any],
+    theory_name: str,
+    level: int,
+    theme: str,
+) -> tuple[str, str | None, dict[str, str]]:
+    """Render deterministic L0-L2 prose for a single-theory spec and capture name_map."""
+    preset = _LEVEL_PRESETS[level]
+    theme_used = theme if preset.thematic_naming else None
+    theme_data = (
+        load_theme_data(theory_name, theme_used, spec, strict=True)
+        if preset.thematic_naming and theme_used
+        else None
+    )
+    prose = render_deterministic(spec, preset, theory_name, theme_data=theme_data)
+    name_map = dict(theme_data.get("name_map", {})) if isinstance(theme_data, dict) else {}
+    return prose, theme_used, name_map
+
+
+def _render_macro_dag_prose(
+    spec: dict[str, Any],
+    level: int,
+    theme: str,
+    bridge_mode: str,
+) -> tuple[str, str | None, dict[str, dict[str, str]]]:
+    """Render deterministic L0-L2 prose for a MacroDAG spec and capture unit_name_maps."""
+    preset = _LEVEL_PRESETS[level]
+    theme_used = theme if preset.thematic_naming else None
+    unit_themes = (
+        build_macro_dag_unit_themes(spec, theme_used, strict=True)
+        if theme_used is not None
+        else None
+    )
+    prose = render_macro_dag(
+        spec,
+        preset,
+        unit_themes=unit_themes,
+        hide_bridge_values=(bridge_mode == "latent"),
+    )
+    unit_name_maps = (
+        {uid: dict(td.get("name_map", {})) for uid, td in unit_themes.items()}
+        if unit_themes is not None
+        else {}
+    )
+    return prose, theme_used, unit_name_maps
+
+
+def _build_record(
+    *,
+    pair_id: str,
+    kind: str,
+    theory_name: str,
+    motif: str | None,
+    is_sat: bool,
+    level: int,
+    theme_used: str | None,
+    bridge_mode: str | None,
+    prose: str,
+    spec: dict[str, Any],
+    fp: SpecFingerprint,
+    seed: int,
+    sub_seed: int,
+    has_scalar_bound: bool,
+    slack: int | None,
+    deficit: int | None,
+    check_nontriviality: bool,
+    skeleton_name: str | None,
+    sink_slack: dict[str, int] | None,
+    sink_deficit: dict[str, int] | None,
+) -> dict[str, Any]:
+    """Assemble one training dataset record matching schema_version='1'."""
+    return {
+        "schema_version": "1",
+        "record_id": f"{pair_id}_{'sat' if is_sat else 'unsat'}",
+        "pair_id": pair_id,
+        "kind": kind,
+        "theory": theory_name,
+        "motif": motif,
+        "sat": is_sat,
+        "level": level,
+        "theme": theme_used,
+        "bridge_mode": bridge_mode,
+        "prose": prose,
+        "spec": spec,
+        "dedup_hash": fp.dedup_hash,
+        "structure_hash": fp.structure_hash,
+        "exact_hash": fp.exact_hash,
+        "unit_hashes": fp.unit_hashes,
+        "curriculum_metadata": {
+            "mode": "training",
+            "seed": seed,
+            "sub_seed": sub_seed,
+            "has_scalar_bound": has_scalar_bound,
+            "slack": slack,
+            "deficit": deficit,
+            "check_nontriviality": check_nontriviality,
+            "level": level,
+            "theme": theme_used,
+            "bridge_mode": bridge_mode,
+            "motif": motif,
+            "skeleton": skeleton_name,
+            "sink_slack": sink_slack,
+            "sink_deficit": sink_deficit,
+        },
+    }
+
+
+def _finalize_record(
+    raw_record: dict[str, Any],
+    *,
+    name_map: dict[str, str] | None,
+    unit_name_maps: dict[str, dict[str, str]] | None,
+    include_rlvr_fields: bool,
+    export_format: str,
+    require_unsat_cert: bool,
+    prompt_style: str = "json_only",
+) -> dict[str, Any]:
+    """Attach optional RLVR fields or convert record into rlvr/sft_chat export format."""
+    if export_format == "raw" and not include_rlvr_fields:
+        return raw_record
+
+    system_prompt = PROMPT_STYLE_SYSTEM_PROMPTS[prompt_style]
+    enriched = {
+        **raw_record,
+        "name_map": name_map,
+        "unit_name_maps": unit_name_maps,
+        "require_unsat_cert": require_unsat_cert,
+    }
+    if export_format == "raw":
+        rlvr_ex = to_rlvr_example(
+            enriched,
+            require_unsat_cert=require_unsat_cert,
+            system_prompt=system_prompt,
+            prompt_style=prompt_style,
+        )
+        user_msg = rlvr_ex["prompt"][1]["content"]
+        enriched["prompt"] = user_msg
+        enriched["prompt_style"] = prompt_style
+        enriched["oracle_response"] = rlvr_ex["oracle_response"]
+        return enriched
+
+    provenance = {
+        "pair_id": raw_record["pair_id"],
+        "bridge_mode": raw_record["bridge_mode"],
+        "dedup_hash": raw_record["dedup_hash"],
+        "structure_hash": raw_record["structure_hash"],
+        "exact_hash": raw_record["exact_hash"],
+        "skeleton": raw_record["curriculum_metadata"]["skeleton"],
+        "prompt_style": prompt_style,
+    }
+    if export_format == "rlvr":
+        exported = to_rlvr_example(
+            enriched,
+            require_unsat_cert=require_unsat_cert,
+            system_prompt=system_prompt,
+            prompt_style=prompt_style,
+        )
+    else:
+        exported = to_sft_chat_example(
+            enriched,
+            require_unsat_cert=require_unsat_cert,
+            system_prompt=system_prompt,
+            prompt_style=prompt_style,
+        )
+    exported["metadata"].update(provenance)
+    return exported
+
+
+def _record_is_sat(record: dict[str, Any]) -> bool:
+    """Return True iff record represents a SAT instance across raw/rlvr/sft_chat formats."""
+    sat_val = record.get("sat")
+    if type(sat_val) is bool:
+        return sat_val
+    meta = record.get("metadata")
+    if isinstance(meta, dict) and type(meta.get("expected_sat")) is bool:
+        return bool(meta["expected_sat"])
+    gt = record.get("ground_truth")
+    if isinstance(gt, dict) and type(gt.get("expected_sat")) is bool:
+        return bool(gt["expected_sat"])
+    raise ValueError("Record missing boolean sat / expected_sat flag")
+
+
+def _record_pair_id(record: dict[str, Any]) -> str:
+    """Return pair_id across raw/rlvr/sft_chat formats."""
+    pair_id = record.get("pair_id")
+    if isinstance(pair_id, str) and pair_id:
+        return pair_id
+    meta = record.get("metadata")
+    if isinstance(meta, dict):
+        meta_pid = meta.get("pair_id")
+        if isinstance(meta_pid, str) and meta_pid:
+            return meta_pid
+    raise ValueError("Record missing pair_id")
+
+
+def _shuffle_without_adjacent_twins(
+    records: list[dict[str, Any]],
+    seed: int,
+) -> list[dict[str, Any]]:
+    """Deterministically shuffle records and break adjacent same-pair_id twins when len >= 4."""
+    result = list(records)
+    shuffle_rng = random.Random(seed * 1_000_003 + 17)
+    shuffle_rng.shuffle(result)
+    if len(result) < 4:
+        return result
+
+    for idx in range(1, len(result)):
+        pid = _record_pair_id(result[idx])
+        if pid != _record_pair_id(result[idx - 1]):
+            continue
+        swap_idx = next(
+            (
+                j
+                for j in range(idx + 1, len(result))
+                if _record_pair_id(result[j]) != pid
+                and (j == len(result) - 1 or _record_pair_id(result[j + 1]) != pid)
+            ),
+            None,
+        )
+        if swap_idx is None:
+            swap_idx = next(
+                (
+                    j
+                    for j in range(idx + 1, len(result))
+                    if _record_pair_id(result[j]) != pid
+                ),
+                None,
+            )
+        if swap_idx is None:
+            swap_idx = next(
+                j
+                for j in range(idx - 1)
+                if _record_pair_id(result[j]) != pid
+                and (j == 0 or _record_pair_id(result[j - 1]) != pid)
+                and _record_pair_id(result[j + 1]) != pid
+            )
+        result[idx], result[swap_idx] = result[swap_idx], result[idx]
+    return result
+
+
+def _render_single_pair_if_within_cap(
+    sat_spec: dict[str, Any],
+    unsat_spec: dict[str, Any],
+    *,
+    pair_id: str,
+    theory_name: str,
+    level: int,
+    theme: str,
+    require_unsat_cert: bool,
+    prompt_style: str,
+    max_prompt_chars: int,
+) -> list[tuple[bool, dict[str, Any], str, str | None, dict[str, str]]] | None:
+    """Render both twins and return None if either rendered prompt exceeds max_prompt_chars."""
+    rendered: list[tuple[bool, dict[str, Any], str, str | None, dict[str, str]]] = []
+    for is_sat, spec in ((True, sat_spec), (False, unsat_spec)):
+        prose, theme_used, name_map = _render_single_theory_prose(
+            spec, theory_name, level, theme
+        )
+        prompt_text = format_training_prompt(
+            {
+                "record_id": f"{pair_id}_{'sat' if is_sat else 'unsat'}",
+                "kind": "single_theory",
+                "theory": theory_name,
+                "level": level,
+                "prose": prose,
+                "spec": spec,
+                "sat": is_sat,
+                "name_map": name_map,
+            },
+            require_unsat_cert=require_unsat_cert,
+            prompt_style=prompt_style,
+        )
+        if len(prompt_text) > max_prompt_chars:
+            return None
+        rendered.append((is_sat, spec, prose, theme_used, name_map))
+    return rendered
+
+
+def _generate_single_theory_slice(
+    theory_name: str,
+    slice_idx: int,
+    pairs_per_theory: int,
+    *,
+    rng: random.Random,
+    dedup_index: DedupIndex,
+    seed: int,
+    slack_range: tuple[int, int],
+    deficit_range: tuple[int, int],
+    levels: tuple[int, ...],
+    themes: tuple[str, ...],
+    bridge_modes: tuple[str, ...],
+    max_attempts_per_pair: int,
+    check_nontriviality: bool,
+    include_rlvr_fields: bool = False,
+    export_format: str = "raw",
+    require_unsat_cert: bool = True,
+    prompt_style: str = "json_only",
+    size_profile: str = "eval_matched",
+    max_prompt_chars: int | None = None,
+) -> list[dict[str, Any]]:
+    """Synthesize, deduplicate, and render all SAT+UNSAT pairs for one single theory."""
+    records: list[dict[str, Any]] = []
+    has_scalar_bound = theory_name in SCALAR_THEORIES
+    for pair_idx in range(pairs_per_theory):
+        level, theme, _ = _select_render_params(
+            slice_idx, pair_idx, levels, themes, bridge_modes, is_macro_dag=False
+        )
+        pair_id = f"single_{theory_name}_{pair_idx:04d}"
+        chosen: tuple[
+            dict[str, Any],
+            dict[str, Any],
+            SpecFingerprint,
+            SpecFingerprint,
+            int,
+            int | None,
+            int | None,
+            list[tuple[bool, dict[str, Any], str, str | None, dict[str, str]]] | None,
+        ] | None = None
+        for _attempt in range(max_attempts_per_pair):
+            sub_seed = rng.randint(0, 2**31 - 1)
+            slack = rng.randint(slack_range[0], slack_range[1]) if has_scalar_bound else None
+            deficit = rng.randint(deficit_range[0], deficit_range[1]) if has_scalar_bound else None
+            try:
+                if has_scalar_bound and slack is not None and deficit is not None:
+                    sat_spec, unsat_spec = _synthesize_scalar_theory_pair(
+                        theory_name,
+                        rng,
+                        slack,
+                        deficit,
+                        check_nontriviality=check_nontriviality,
+                        sub_seed=sub_seed,
+                        size_profile=size_profile,
+                    )
+                else:
+                    sat_spec, unsat_spec = _synthesize_structural_theory_pair(
+                        theory_name,
+                        rng,
+                        sub_seed=sub_seed,
+                        size_profile=size_profile,
+                    )
+            except (ValueError, RuntimeError):
+                continue
+
+            pre_rendered = None
+            if max_prompt_chars is not None:
+                pre_rendered = _render_single_pair_if_within_cap(
+                    sat_spec,
+                    unsat_spec,
+                    pair_id=pair_id,
+                    theory_name=theory_name,
+                    level=level,
+                    theme=theme,
+                    require_unsat_cert=require_unsat_cert,
+                    prompt_style=prompt_style,
+                    max_prompt_chars=max_prompt_chars,
+                )
+                if pre_rendered is None:
+                    continue
+
+            accepted, sat_fp, unsat_fp = dedup_index.register_pair(sat_spec, unsat_spec)
+            if not accepted:
+                continue
+            chosen = (
+                sat_spec,
+                unsat_spec,
+                sat_fp,
+                unsat_fp,
+                sub_seed,
+                slack,
+                deficit,
+                pre_rendered,
+            )
+            break
+
+        if chosen is None:
+            raise RuntimeError(
+                f"Failed to synthesize unique pair {pair_idx} for theory {theory_name!r} "
+                f"within max_attempts_per_pair={max_attempts_per_pair}"
+            )
+
+        sat_spec, unsat_spec, sat_fp, unsat_fp, sub_seed, slack, deficit, pre_rendered = chosen
+        pair_items = (
+            [
+                (is_sat, spec, sat_fp if is_sat else unsat_fp, prose, theme_used, name_map)
+                for is_sat, spec, prose, theme_used, name_map in pre_rendered
+            ]
+            if pre_rendered is not None
+            else [
+                (
+                    is_sat,
+                    spec,
+                    fp,
+                    *_render_single_theory_prose(spec, theory_name, level, theme),
+                )
+                for is_sat, spec, fp in ((True, sat_spec, sat_fp), (False, unsat_spec, unsat_fp))
+            ]
+        )
+        for is_sat, spec, fp, prose, theme_used, name_map in pair_items:
+            raw_rec = _build_record(
+                pair_id=pair_id,
+                kind="single_theory",
+                theory_name=theory_name,
+                motif=None,
+                is_sat=is_sat,
+                level=level,
+                theme_used=theme_used,
+                bridge_mode=None,
+                prose=prose,
+                spec=spec,
+                fp=fp,
+                seed=seed,
+                sub_seed=sub_seed,
+                has_scalar_bound=has_scalar_bound,
+                slack=slack,
+                deficit=deficit,
+                check_nontriviality=check_nontriviality,
+                skeleton_name=None,
+                sink_slack=None,
+                sink_deficit=None,
+            )
+            records.append(
+                _finalize_record(
+                    raw_rec,
+                    name_map=name_map,
+                    unit_name_maps=None,
+                    include_rlvr_fields=include_rlvr_fields,
+                    export_format=export_format,
+                    require_unsat_cert=require_unsat_cert,
+                    prompt_style=prompt_style,
+                )
+            )
+    return records
+
+
+def _generate_macro_dag_slice(
+    motif: str,
+    slice_idx: int,
+    pairs_per_motif: int,
+    *,
+    rng: random.Random,
+    dedup_index: DedupIndex,
+    seed: int,
+    slack_range: tuple[int, int],
+    deficit_range: tuple[int, int],
+    levels: tuple[int, ...],
+    themes: tuple[str, ...],
+    bridge_modes: tuple[str, ...],
+    max_attempts_per_pair: int,
+    check_nontriviality: bool,
+    include_rlvr_fields: bool = False,
+    export_format: str = "raw",
+    require_unsat_cert: bool = True,
+    prompt_style: str = "json_only",
+) -> list[dict[str, Any]]:
+    """Synthesize, deduplicate, and render all SAT+UNSAT pairs for one MacroDAG motif."""
+    records: list[dict[str, Any]] = []
+    skeletons = _MOTIF_SKELETONS[motif]
+    for pair_idx in range(pairs_per_motif):
+        skeleton_rel = skeletons[pair_idx % len(skeletons)]
+        skeleton_name = Path(skeleton_rel).name
+        chosen: tuple[dict[str, Any], dict[str, Any], SpecFingerprint, SpecFingerprint, int] | None = None
+        for _attempt in range(max_attempts_per_pair):
+            sub_seed = rng.randint(0, 2**31 - 1)
+            try:
+                sat_spec, unsat_spec = _synthesize_macro_dag_pair(
+                    motif,
+                    skeleton_rel,
+                    pair_idx,
+                    sub_seed,
+                    slack_range,
+                    deficit_range,
+                    check_nontriviality=check_nontriviality,
+                )
+            except (ValueError, RuntimeError):
+                continue
+            accepted, sat_fp, unsat_fp = dedup_index.register_pair(sat_spec, unsat_spec)
+            if not accepted:
+                continue
+            chosen = (sat_spec, unsat_spec, sat_fp, unsat_fp, sub_seed)
+            break
+
+        if chosen is None:
+            raise RuntimeError(
+                f"Failed to synthesize unique pair {pair_idx} for motif {motif!r} "
+                f"(skeleton={skeleton_rel}) within max_attempts_per_pair={max_attempts_per_pair}"
+            )
+
+        sat_spec, unsat_spec, sat_fp, unsat_fp, sub_seed = chosen
+        level, theme, bridge_mode = _select_render_params(
+            slice_idx, pair_idx, levels, themes, bridge_modes, is_macro_dag=True
+        )
+        assert bridge_mode is not None  # noqa: S101 - guaranteed when is_macro_dag=True
+        pair_id = f"macro_dag_{motif}_{pair_idx:04d}"
+        for is_sat, spec, fp in ((True, sat_spec, sat_fp), (False, unsat_spec, unsat_fp)):
+            prose, theme_used, unit_name_maps = _render_macro_dag_prose(
+                spec, level, theme, bridge_mode
+            )
+            dag_meta = spec.get("curriculum_metadata") or {}
+            sink_slack = dag_meta.get("sink_slack")
+            sink_deficit = dag_meta.get("sink_deficit")
+            raw_rec = _build_record(
+                pair_id=pair_id,
+                kind="macro_dag",
+                theory_name="macro_dag",
+                motif=motif,
+                is_sat=is_sat,
+                level=level,
+                theme_used=theme_used,
+                bridge_mode=bridge_mode,
+                prose=prose,
+                spec=spec,
+                fp=fp,
+                seed=seed,
+                sub_seed=sub_seed,
+                has_scalar_bound=True,
+                slack=None,
+                deficit=None,
+                check_nontriviality=check_nontriviality,
+                skeleton_name=skeleton_name,
+                sink_slack=sink_slack,
+                sink_deficit=sink_deficit,
+            )
+            records.append(
+                _finalize_record(
+                    raw_rec,
+                    name_map=None,
+                    unit_name_maps=unit_name_maps,
+                    include_rlvr_fields=include_rlvr_fields,
+                    export_format=export_format,
+                    require_unsat_cert=require_unsat_cert,
+                    prompt_style=prompt_style,
+                )
+            )
+    return records
+
+
+def _write_shard_group(
+    chunk_records: list[dict[str, Any]],
+    *,
+    out_dir: Path,
+    output_format: str,
+    shard_size: int,
+    prefix: str,
+    split_label: str | None = None,
+) -> list[dict[str, Any]]:
+    """Write a sequence of records into numbered shard files and return shard descriptors."""
+    shards: list[dict[str, Any]] = []
+    for shard_idx, start in enumerate(range(0, len(chunk_records), shard_size)):
+        chunk = chunk_records[start : start + shard_size]
+        ext = "jsonl" if output_format == "jsonl" else "json"
+        filename = f"{prefix}_{shard_idx:04d}.{ext}"
+        if output_format == "jsonl":
+            content = "".join(json.dumps(rec, ensure_ascii=True) + "\n" for rec in chunk)
+        else:
+            content = json.dumps(chunk, indent=2, ensure_ascii=True) + "\n"
+        (out_dir / filename).write_text(content, encoding="utf-8")
+        sha256 = hashlib.sha256(content.encode("utf-8")).hexdigest()
+        entry: dict[str, Any] = {
+            "filename": filename,
+            "count": len(chunk),
+            "sha256": sha256,
+        }
+        if split_label is not None:
+            entry["split"] = split_label
+        shards.append(entry)
+    return shards
+
+
+def _write_shards_and_manifest(
+    records: list[dict[str, Any]],
+    *,
+    out_dir: Path,
+    output_format: str,
+    shard_size: int,
+    seed: int,
+    held_out_indexed: int,
+    theories: tuple[str, ...],
+    motifs: tuple[str, ...],
+    slack_range: tuple[int, int],
+    deficit_range: tuple[int, int],
+    levels: tuple[int, ...],
+    themes: tuple[str, ...],
+    bridge_modes: tuple[str, ...],
+    check_nontriviality: bool,
+    include_rlvr_fields: bool,
+    export_format: str,
+    twin_split: str,
+    require_unsat_cert: bool,
+    prompt_style: str,
+    size_profile: str,
+    max_prompt_chars: int | None,
+    counts_by_slice: dict[str, int],
+) -> dict[str, Any]:
+    """Write deterministic sharded output files and manifest.json."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    sat_count = sum(1 for r in records if _record_is_sat(r))
+    unsat_count = len(records) - sat_count
+
+    if twin_split == "separate_shards":
+        sat_list = [r for r in records if _record_is_sat(r)]
+        unsat_list = [r for r in records if not _record_is_sat(r)]
+        shards = _write_shard_group(
+            sat_list,
+            out_dir=out_dir,
+            output_format=output_format,
+            shard_size=shard_size,
+            prefix="shard_sat",
+            split_label="sat",
+        ) + _write_shard_group(
+            unsat_list,
+            out_dir=out_dir,
+            output_format=output_format,
+            shard_size=shard_size,
+            prefix="shard_unsat",
+            split_label="unsat",
+        )
+    else:
+        ordered = (
+            _shuffle_without_adjacent_twins(records, seed)
+            if twin_split == "shuffled"
+            else records
+        )
+        shards = _write_shard_group(
+            ordered,
+            out_dir=out_dir,
+            output_format=output_format,
+            shard_size=shard_size,
+            prefix="shard",
+        )
+
+    manifest: dict[str, Any] = {
+        "schema_version": "1",
+        "mode": "training",
+        "seed": seed,
+        "format": output_format,
+        "export_format": export_format,
+        "include_rlvr_fields": include_rlvr_fields,
+        "twin_split": twin_split,
+        "require_unsat_cert": require_unsat_cert,
+        "prompt_style": prompt_style,
+        "size_profile": size_profile,
+        "max_prompt_chars": max_prompt_chars,
+        "shard_size": shard_size,
+        "total_records": len(records),
+        "total_pairs": len(records) // 2,
+        "sat_records": sat_count,
+        "unsat_records": unsat_count,
+        "held_out_indexed": held_out_indexed,
+        "theories": list(theories),
+        "motifs": list(motifs),
+        "slack_range": list(slack_range),
+        "deficit_range": list(deficit_range),
+        "levels": list(levels),
+        "themes": list(themes),
+        "bridge_modes": list(bridge_modes),
+        "check_nontriviality": check_nontriviality,
+        "counts_by_slice": counts_by_slice,
+        "shards": shards,
+    }
+    manifest_text = json.dumps(manifest, indent=2, ensure_ascii=True) + "\n"
+    (out_dir / "manifest.json").write_text(manifest_text, encoding="utf-8")
+    return manifest
+
+
+def _validate_slice_selections(
+    *,
+    theories: tuple[str, ...],
+    motifs: tuple[str, ...],
+) -> None:
+    """Validate single-theory and MacroDAG motif slice selections."""
+    unknown_theories = [t for t in theories if t not in ALL_SINGLE_THEORIES]
+    if unknown_theories:
+        raise ValueError(f"Unknown single theories: {unknown_theories}")
+    if len(set(theories)) != len(theories):
+        raise ValueError(f"Duplicate theories in configuration: {theories!r}")
+    unknown_motifs = [m for m in motifs if m not in _ALL_VALID_MOTIFS]
+    if unknown_motifs:
+        raise ValueError(f"Unknown MacroDAG motifs: {unknown_motifs}")
+    if len(set(motifs)) != len(motifs):
+        raise ValueError(f"Duplicate motifs in configuration: {motifs!r}")
+
+
+def _validate_numeric_and_render_options(
+    *,
+    pairs_per_theory: int,
+    pairs_per_motif: int,
+    slack_range: tuple[int, int],
+    deficit_range: tuple[int, int],
+    levels: tuple[int, ...],
+    themes: tuple[str, ...],
+    bridge_modes: tuple[str, ...],
+    shard_size: int,
+    output_format: str,
+    max_attempts_per_pair: int,
+    export_format: str,
+    twin_split: str,
+    prompt_style: str,
+) -> None:
+    """Validate counts, ranges, export/split modes, and prose render options."""
+    if pairs_per_theory < 0 or pairs_per_motif < 0:
+        raise ValueError("pairs_per_theory and pairs_per_motif must be >= 0")
+    if shard_size < 1:
+        raise ValueError(f"shard_size must be >= 1, got {shard_size}")
+    if max_attempts_per_pair < 1:
+        raise ValueError(f"max_attempts_per_pair must be >= 1, got {max_attempts_per_pair}")
+    if output_format not in ("jsonl", "json"):
+        raise ValueError(f"output_format must be 'jsonl' or 'json', got {output_format!r}")
+    if export_format not in _VALID_EXPORT_FORMATS:
+        raise ValueError(
+            f"export_format must be one of {sorted(_VALID_EXPORT_FORMATS)}, got {export_format!r}"
+        )
+    if twin_split not in _VALID_TWIN_SPLITS:
+        raise ValueError(
+            f"twin_split must be one of {sorted(_VALID_TWIN_SPLITS)}, got {twin_split!r}"
+        )
+    if prompt_style not in PROMPT_STYLE_SYSTEM_PROMPTS:
+        raise ValueError(
+            f"prompt_style must be one of {sorted(PROMPT_STYLE_SYSTEM_PROMPTS)}, "
+            f"got {prompt_style!r}"
+        )
+    if len(slack_range) != 2 or slack_range[0] < 0 or slack_range[0] > slack_range[1]:
+        raise ValueError(f"Invalid slack_range {slack_range!r}; expected 0 <= lo <= hi")
+    if len(deficit_range) != 2 or deficit_range[0] < 1 or deficit_range[0] > deficit_range[1]:
+        raise ValueError(f"Invalid deficit_range {deficit_range!r}; expected 1 <= lo <= hi")
+    if not levels or any(lvl not in _LEVEL_PRESETS for lvl in levels):
+        raise ValueError(f"levels must be non-empty subset of (0, 1, 2), got {levels!r}")
+    if not themes or any(not th.strip() for th in themes):
+        raise ValueError(f"themes must be non-empty strings, got {themes!r}")
+    if not bridge_modes or any(bm not in _VALID_BRIDGE_MODES for bm in bridge_modes):
+        raise ValueError(
+            f"bridge_modes must be non-empty subset of ('explicit', 'latent'), got {bridge_modes!r}"
+        )
+
+
+def _validate_build_inputs(
+    *,
+    pairs_per_theory: int,
+    pairs_per_motif: int,
+    theories: tuple[str, ...],
+    motifs: tuple[str, ...],
+    slack_range: tuple[int, int],
+    deficit_range: tuple[int, int],
+    levels: tuple[int, ...],
+    themes: tuple[str, ...],
+    bridge_modes: tuple[str, ...],
+    shard_size: int,
+    output_format: str,
+    max_attempts_per_pair: int,
+    export_format: str,
+    twin_split: str,
+    prompt_style: str,
+    size_profile: str,
+    max_prompt_chars: int | None,
+) -> None:
+    """Validate configuration inputs for build_curriculum_dataset."""
+    _validate_slice_selections(theories=theories, motifs=motifs)
+    _validate_numeric_and_render_options(
+        pairs_per_theory=pairs_per_theory,
+        pairs_per_motif=pairs_per_motif,
+        slack_range=slack_range,
+        deficit_range=deficit_range,
+        levels=levels,
+        themes=themes,
+        bridge_modes=bridge_modes,
+        shard_size=shard_size,
+        output_format=output_format,
+        max_attempts_per_pair=max_attempts_per_pair,
+        export_format=export_format,
+        twin_split=twin_split,
+        prompt_style=prompt_style,
+    )
+    if size_profile not in _VALID_SIZE_PROFILES:
+        raise ValueError(
+            f"size_profile must be one of {sorted(_VALID_SIZE_PROFILES)}, got {size_profile!r}"
+        )
+    if max_prompt_chars is not None and (
+        isinstance(max_prompt_chars, bool)
+        or not isinstance(max_prompt_chars, int)
+        or max_prompt_chars <= 0
+    ):
+        raise ValueError(
+            f"max_prompt_chars must be a positive integer or None, got {max_prompt_chars!r}"
+        )
+
+
+def build_curriculum_dataset(
+    *,
+    seed: int = 42,
+    pairs_per_theory: int = 2,
+    pairs_per_motif: int = 2,
+    theories: tuple[str, ...] | list[str] | None = None,
+    motifs: tuple[str, ...] | list[str] | None = None,
+    slack_range: tuple[int, int] = DEFAULT_SLACK_RANGE,
+    deficit_range: tuple[int, int] = DEFAULT_DEFICIT_RANGE,
+    levels: tuple[int, ...] | list[int] = DEFAULT_LEVELS,
+    themes: tuple[str, ...] | list[str] = DEFAULT_THEMES,
+    bridge_modes: tuple[str, ...] | list[str] = DEFAULT_BRIDGE_MODES,
+    output_dir: str | Path = "generated/training",
+    shard_size: int = 500,
+    output_format: str = "jsonl",
+    max_attempts_per_pair: int = 80,
+    check_nontriviality: bool = True,
+    include_rlvr_fields: bool = False,
+    export_format: str = "raw",
+    twin_split: str = "paired",
+    require_unsat_cert: bool = True,
+    prompt_style: str = "json_only",
+    size_profile: str = "eval_matched",
+    max_prompt_chars: int | None = None,
+) -> dict[str, Any]:
+    """Build a stratified, deduplicated L0-L2 training batch and write shards + manifest."""
+    resolved_theories = ALL_SINGLE_THEORIES if theories is None else tuple(theories)
+    resolved_motifs = MACRO_DAG_MOTIFS if motifs is None else tuple(motifs)
+    resolved_levels = tuple(levels)
+    resolved_themes = tuple(themes)
+    resolved_bridge_modes = tuple(bridge_modes)
+
+    _validate_build_inputs(
+        pairs_per_theory=pairs_per_theory,
+        pairs_per_motif=pairs_per_motif,
+        theories=resolved_theories,
+        motifs=resolved_motifs,
+        slack_range=slack_range,
+        deficit_range=deficit_range,
+        levels=resolved_levels,
+        themes=resolved_themes,
+        bridge_modes=resolved_bridge_modes,
+        shard_size=shard_size,
+        output_format=output_format,
+        max_attempts_per_pair=max_attempts_per_pair,
+        export_format=export_format,
+        twin_split=twin_split,
+        prompt_style=prompt_style,
+        size_profile=size_profile,
+        max_prompt_chars=max_prompt_chars,
+    )
+
+    rng = random.Random(seed)
+    dedup_index = DedupIndex.from_repo_held_out(_REPO_ROOT)
+    records: list[dict[str, Any]] = []
+    counts_by_slice: dict[str, int] = {}
+
+    if pairs_per_theory > 0:
+        for slice_idx, theory_name in enumerate(resolved_theories):
+            slice_records = _generate_single_theory_slice(
+                theory_name,
+                slice_idx,
+                pairs_per_theory,
+                rng=rng,
+                dedup_index=dedup_index,
+                seed=seed,
+                slack_range=slack_range,
+                deficit_range=deficit_range,
+                levels=resolved_levels,
+                themes=resolved_themes,
+                bridge_modes=resolved_bridge_modes,
+                max_attempts_per_pair=max_attempts_per_pair,
+                check_nontriviality=check_nontriviality,
+                include_rlvr_fields=include_rlvr_fields,
+                export_format=export_format,
+                require_unsat_cert=require_unsat_cert,
+                prompt_style=prompt_style,
+                size_profile=size_profile,
+                max_prompt_chars=max_prompt_chars,
+            )
+            counts_by_slice[f"single_theory:{theory_name}"] = len(slice_records)
+            records.extend(slice_records)
+
+    if pairs_per_motif > 0:
+        for slice_idx, motif in enumerate(resolved_motifs):
+            slice_records = _generate_macro_dag_slice(
+                motif,
+                slice_idx,
+                pairs_per_motif,
+                rng=rng,
+                dedup_index=dedup_index,
+                seed=seed,
+                slack_range=slack_range,
+                deficit_range=deficit_range,
+                levels=resolved_levels,
+                themes=resolved_themes,
+                bridge_modes=resolved_bridge_modes,
+                max_attempts_per_pair=max_attempts_per_pair,
+                check_nontriviality=check_nontriviality,
+                include_rlvr_fields=include_rlvr_fields,
+                export_format=export_format,
+                require_unsat_cert=require_unsat_cert,
+                prompt_style=prompt_style,
+            )
+            counts_by_slice[f"macro_dag:{motif}"] = len(slice_records)
+            records.extend(slice_records)
+
+    out_path = Path(output_dir)
+    if not out_path.is_absolute():
+        out_path = _REPO_ROOT / out_path
+
+    return _write_shards_and_manifest(
+        records,
+        out_dir=out_path,
+        output_format=output_format,
+        shard_size=shard_size,
+        seed=seed,
+        held_out_indexed=dedup_index.held_out_count,
+        theories=resolved_theories,
+        motifs=resolved_motifs,
+        slack_range=slack_range,
+        deficit_range=deficit_range,
+        levels=resolved_levels,
+        themes=resolved_themes,
+        bridge_modes=resolved_bridge_modes,
+        check_nontriviality=check_nontriviality,
+        include_rlvr_fields=include_rlvr_fields,
+        export_format=export_format,
+        twin_split=twin_split,
+        require_unsat_cert=require_unsat_cert,
+        prompt_style=prompt_style,
+        size_profile=size_profile,
+        max_prompt_chars=max_prompt_chars,
+        counts_by_slice=counts_by_slice,
+    )
+
+
+def _parse_int_range(raw: str, flag_name: str) -> tuple[int, int]:
+    """Parse 'MIN,MAX' integer range flag."""
+    parts = [p.strip() for p in raw.split(",")]
+    if len(parts) != 2 or not parts[0] or not parts[1]:
+        raise ValueError(f"{flag_name} must be MIN,MAX, got {raw!r}")
+    return int(parts[0]), int(parts[1])
+
+
+def _parse_int_tuple(raw: str, flag_name: str) -> tuple[int, ...]:
+    """Parse comma-separated integer list."""
+    parts = [p.strip() for p in raw.split(",")]
+    if not parts or any(not p for p in parts):
+        raise ValueError(f"{flag_name} must be comma-separated integers, got {raw!r}")
+    return tuple(int(p) for p in parts)
+
+
+def _parse_csv_tuple(raw: str | None, flag_name: str) -> tuple[str, ...] | None:
+    """Parse optional comma-separated string list (empty string yields empty tuple)."""
+    if raw is None:
+        return None
+    if not raw.strip():
+        return ()
+    parts = [p.strip() for p in raw.split(",")]
+    if any(not p for p in parts):
+        raise ValueError(f"{flag_name} contains empty entry: {raw!r}")
+    return tuple(parts)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    """Build CLI argument parser for the curriculum training batch builder."""
+    parser = argparse.ArgumentParser(
+        description=(
+            "Build a stratified, deduplicated L0-L2 curriculum training dataset "
+            "across all 8 Core Suite single theories and 10 MacroDAG motifs."
+        )
+    )
+    parser.add_argument("--seed", type=int, default=42, help="Master RNG seed (default: 42).")
+    parser.add_argument(
+        "--pairs-per-theory",
+        type=int,
+        default=2,
+        help="SAT+UNSAT pairs per single theory (default: 2).",
+    )
+    parser.add_argument(
+        "--pairs-per-motif",
+        type=int,
+        default=2,
+        help="SAT+UNSAT pairs per MacroDAG motif (default: 2).",
+    )
+    parser.add_argument(
+        "--theories",
+        default=None,
+        help="Comma-separated subset of single theories (default: all 8).",
+    )
+    parser.add_argument(
+        "--motifs",
+        default=None,
+        help="Comma-separated subset of MacroDAG motifs (default: all 10).",
+    )
+    parser.add_argument(
+        "--slack-range",
+        default="0,2",
+        metavar="MIN,MAX",
+        help="Inclusive SAT slack range MIN,MAX (default: 0,2).",
+    )
+    parser.add_argument(
+        "--deficit-range",
+        default="1,2",
+        metavar="MIN,MAX",
+        help="Inclusive UNSAT deficit range MIN,MAX (default: 1,2).",
+    )
+    parser.add_argument(
+        "--levels",
+        default="0,1,2",
+        help="Comma-separated prose difficulty levels in {0,1,2} (default: 0,1,2).",
+    )
+    parser.add_argument(
+        "--themes",
+        default="lab_protocol,logistics,server_ops",
+        help="Comma-separated narrative themes (default: lab_protocol,logistics,server_ops).",
+    )
+    parser.add_argument(
+        "--bridge-modes",
+        default="explicit,latent",
+        help="Comma-separated MacroDAG bridge modes in {explicit,latent} (default: explicit,latent).",
+    )
+    parser.add_argument(
+        "--output-dir",
+        default="generated/training",
+        help="Directory for output shards and manifest.json (default: generated/training).",
+    )
+    parser.add_argument(
+        "--shard-size",
+        type=int,
+        default=500,
+        help="Maximum records per output shard (default: 500).",
+    )
+    parser.add_argument(
+        "--format",
+        choices=("jsonl", "json"),
+        default="jsonl",
+        help="Output shard format: jsonl or json (default: jsonl).",
+    )
+    parser.add_argument(
+        "--max-attempts-per-pair",
+        type=int,
+        default=80,
+        help="Max synthesis+dedup retry attempts per pair slot (default: 80).",
+    )
+    parser.add_argument(
+        "--check-nontriviality",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Enforce Gate 4 scalar non-triviality cliffs (default: enabled).",
+    )
+    parser.add_argument(
+        "--include-rlvr-fields",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help="Attach name_map/unit_name_maps, prompt, and oracle_response in raw mode (default: disabled).",
+    )
+    parser.add_argument(
+        "--export-format",
+        choices=("raw", "rlvr", "sft_chat"),
+        default="raw",
+        help="Record export schema: raw, rlvr, or sft_chat (default: raw).",
+    )
+    parser.add_argument(
+        "--twin-split",
+        choices=("paired", "shuffled", "separate_shards"),
+        default="paired",
+        help="SAT/UNSAT twin arrangement across shards: paired, shuffled, or separate_shards (default: paired).",
+    )
+    parser.add_argument(
+        "--require-unsat-cert",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Require unsat_certificate in RLVR/SFT prompts and oracle responses (default: enabled).",
+    )
+    parser.add_argument(
+        "--prompt-style",
+        choices=tuple(PROMPT_STYLE_SYSTEM_PROMPTS),
+        default="json_only",
+        help="System prompt style for RLVR/SFT exports: json_only or reasoning_json (default: json_only).",
+    )
+    parser.add_argument(
+        "--size-profile",
+        choices=sorted(_VALID_SIZE_PROFILES),
+        default="eval_matched",
+        help="Single-theory graph size profile: default or eval_matched (default: eval_matched).",
+    )
+    parser.add_argument(
+        "--max-prompt-chars",
+        type=int,
+        default=None,
+        help="Optional hard upper bound on rendered user prompt character count per single-theory twin.",
+    )
+    return parser
+
+
+def _parse_cli_args(argv: list[str] | None = None) -> argparse.Namespace:
+    """Parse CLI arguments for the curriculum training batch builder."""
+    return build_parser().parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    """CLI entrypoint for building a stratified curriculum training batch."""
+    args = _parse_cli_args(argv)
+    theories = _parse_csv_tuple(args.theories, "--theories")
+    motifs = _parse_csv_tuple(args.motifs, "--motifs")
+    slack_range = _parse_int_range(args.slack_range, "--slack-range")
+    deficit_range = _parse_int_range(args.deficit_range, "--deficit-range")
+    levels = _parse_int_tuple(args.levels, "--levels")
+    themes = _parse_csv_tuple(args.themes, "--themes") or ()
+    bridge_modes = _parse_csv_tuple(args.bridge_modes, "--bridge-modes") or ()
+
+    manifest = build_curriculum_dataset(
+        seed=args.seed,
+        pairs_per_theory=args.pairs_per_theory,
+        pairs_per_motif=args.pairs_per_motif,
+        theories=theories,
+        motifs=motifs,
+        slack_range=slack_range,
+        deficit_range=deficit_range,
+        levels=levels,
+        themes=themes,
+        bridge_modes=bridge_modes,
+        output_dir=args.output_dir,
+        shard_size=args.shard_size,
+        output_format=args.format,
+        max_attempts_per_pair=args.max_attempts_per_pair,
+        check_nontriviality=args.check_nontriviality,
+        include_rlvr_fields=args.include_rlvr_fields,
+        export_format=args.export_format,
+        twin_split=args.twin_split,
+        require_unsat_cert=args.require_unsat_cert,
+        prompt_style=args.prompt_style,
+        size_profile=args.size_profile,
+        max_prompt_chars=args.max_prompt_chars,
+    )
+    print(json.dumps({"output_dir": str(args.output_dir), **manifest}, indent=2, ensure_ascii=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

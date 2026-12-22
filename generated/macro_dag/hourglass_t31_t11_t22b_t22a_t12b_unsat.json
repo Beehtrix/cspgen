@@ -1,0 +1,437 @@
+{
+  "format": "macro_dag",
+  "sat": false,
+  "twin_path": "hourglass_t31_t11_t22b_t22a_t12b_sat.json",
+  "edges": [
+    {
+      "from": "u1:T3.1.True_count",
+      "to": "u3:T2.2b.workers",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "POPULATION_CAPACITY"
+    },
+    {
+      "from": "u2:T1.1.Vertex_cover",
+      "to": "u3:T2.2b.entities",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "SUBSET_ACTIVATION"
+    },
+    {
+      "from": "u3:T2.2b.Antichain_members",
+      "to": "u4:T2.2a.entities",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "SUBSET_ACTIVATION"
+    },
+    {
+      "from": "u3:T2.2b.Antichain_size",
+      "to": "u5:T1.2b.budget",
+      "scale": 1,
+      "offset": 0,
+      "causal_primitive": "CAPACITY_ALLOCATION"
+    }
+  ],
+  "unit_specs": {
+    "u4:T2.2a": {
+      "theory": "critical_path_scheduling",
+      "entities": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "dependencies": [
+        [
+          "v2",
+          "v3"
+        ]
+      ],
+      "durations": {
+        "v1": 2,
+        "v2": 2,
+        "v3": 2
+      },
+      "deadline": 4
+    },
+    "u5:T1.2b": {
+      "theory": "weighted_exclusion",
+      "entities": [
+        "R0",
+        "L0",
+        "R1",
+        "L2",
+        "L1"
+      ],
+      "conflicts": [
+        [
+          "L0",
+          "R0"
+        ],
+        [
+          "L2",
+          "R0"
+        ]
+      ],
+      "weights": {
+        "L0": 5.0,
+        "L1": 1.0,
+        "L2": 3.0,
+        "R0": 3.0,
+        "R1": 2.0
+      },
+      "budget": 3,
+      "semantics": {
+        "budget_inclusive": true,
+        "conflicts_undirected": true,
+        "cover_requirement": "at_least_one_endpoint_per_conflict"
+      }
+    },
+    "u1:T3.1": {
+      "theory": "binary_clause_logic",
+      "propositions": [
+        "prop_0",
+        "prop_1",
+        "prop_2",
+        "prop_3"
+      ],
+      "clauses": [
+        {
+          "type": "assertion",
+          "lit": {
+            "var": "prop_0",
+            "negated": false
+          }
+        },
+        {
+          "type": "implication",
+          "ante": {
+            "var": "prop_0",
+            "negated": false
+          },
+          "cons": {
+            "var": "prop_1",
+            "negated": false
+          }
+        },
+        {
+          "type": "assertion",
+          "lit": {
+            "var": "prop_2",
+            "negated": true
+          }
+        },
+        {
+          "type": "assertion",
+          "lit": {
+            "var": "prop_3",
+            "negated": true
+          }
+        }
+      ]
+    },
+    "u2:T1.1": {
+      "theory": "bipartite_vertex_cover",
+      "vertices": [
+        "v5",
+        "v1",
+        "v0",
+        "v2",
+        "v7",
+        "v8",
+        "v4",
+        "v6",
+        "v3"
+      ],
+      "edges": [
+        [
+          "v1",
+          "v6"
+        ],
+        [
+          "v0",
+          "v5"
+        ],
+        [
+          "v4",
+          "v1"
+        ],
+        [
+          "v7",
+          "v3"
+        ],
+        [
+          "v6",
+          "v2"
+        ],
+        [
+          "v7",
+          "v0"
+        ],
+        [
+          "v5",
+          "v1"
+        ],
+        [
+          "v1",
+          "v7"
+        ],
+        [
+          "v4",
+          "v0"
+        ],
+        [
+          "v7",
+          "v2"
+        ],
+        [
+          "v8",
+          "v3"
+        ]
+      ],
+      "k": 4
+    },
+    "u3:T2.2b": {
+      "theory": "parallel_workflow_cover",
+      "entities": [
+        "v0",
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "dependencies": [
+        [
+          "v0",
+          "v1"
+        ],
+        [
+          "v0",
+          "v2"
+        ]
+      ],
+      "workers": 2
+    }
+  },
+  "formal_records": {
+    "u1:T3.1": {
+      "Model": {
+        "prop_0": true,
+        "prop_1": true,
+        "prop_2": false,
+        "prop_3": false
+      },
+      "true_count": 2,
+      "uniqueness_by": "generator_admission",
+      "contradiction_var": null,
+      "contradiction_scc": null,
+      "unsat_reason": null,
+      "sat_certificate": {
+        "type": "truth_assignment",
+        "assignment": {
+          "prop_0": true,
+          "prop_1": true,
+          "prop_2": false,
+          "prop_3": false
+        }
+      },
+      "unsat_certificate": null
+    },
+    "u2:T1.1": {
+      "tau": 4,
+      "Vertex_cover": [
+        "v0",
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "Max_matching": [
+        [
+          "v0",
+          "v5"
+        ],
+        [
+          "v1",
+          "v6"
+        ],
+        [
+          "v2",
+          "v7"
+        ],
+        [
+          "v3",
+          "v8"
+        ]
+      ],
+      "sat_certificate": "SAT",
+      "unsat_certificate": null
+    },
+    "u3:T2.2b": {
+      "Antichain_size": 3,
+      "Antichain_members": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "Chain_cover": null,
+      "Order": null,
+      "unsat_reason": "budget_exceeded",
+      "unsat_certificate": {
+        "type": "antichain",
+        "members": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "proof": "antichain of size 3 > workers 2"
+      }
+    },
+    "u4:T2.2a": {
+      "sat": true,
+      "critical_path_length": 4,
+      "critical_path": [
+        "v2",
+        "v3"
+      ],
+      "Order": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "sat_certificate": {
+        "type": "schedule",
+        "schedule": {
+          "v1": 0,
+          "v2": 0,
+          "v3": 2
+        },
+        "makespan": 4
+      },
+      "unsat_certificate": null
+    },
+    "u5:T1.2b": {
+      "cut_weight": 3.0,
+      "Cut_weight": 3.0,
+      "cover": [
+        "R0"
+      ],
+      "bipartition": [
+        [
+          "L0",
+          "L1",
+          "L2",
+          "R1"
+        ],
+        [
+          "R0"
+        ]
+      ],
+      "flow_dict": {
+        "L0": {
+          "R0": 0
+        },
+        "L1": {},
+        "L2": {
+          "R0": 3.0
+        },
+        "R1": {},
+        "R0": {}
+      },
+      "sat_certificate": "SAT",
+      "unsat_certificate": null
+    }
+  },
+  "supergraph_unit_specs": {
+    "u3:T2.2b": {
+      "theory": "parallel_workflow_cover",
+      "entities": [
+        "v0",
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v8"
+      ],
+      "dependencies": [
+        [
+          "v0",
+          "v1"
+        ],
+        [
+          "v0",
+          "v2"
+        ],
+        [
+          "v0",
+          "v5"
+        ],
+        [
+          "v4",
+          "v1"
+        ],
+        [
+          "v4",
+          "v5"
+        ],
+        [
+          "v6",
+          "v7"
+        ],
+        [
+          "v7",
+          "v8"
+        ]
+      ],
+      "workers": 4
+    },
+    "u4:T2.2a": {
+      "theory": "critical_path_scheduling",
+      "entities": [
+        "v0",
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v8"
+      ],
+      "dependencies": [
+        [
+          "v0",
+          "v1"
+        ],
+        [
+          "v2",
+          "v3"
+        ],
+        [
+          "v4",
+          "v5"
+        ],
+        [
+          "v6",
+          "v7"
+        ],
+        [
+          "v7",
+          "v8"
+        ]
+      ],
+      "durations": {
+        "v0": 2,
+        "v1": 2,
+        "v2": 2,
+        "v3": 2,
+        "v4": 2,
+        "v5": 2,
+        "v6": 2,
+        "v7": 2,
+        "v8": 2
+      },
+      "deadline": 4
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "domain": "xeno_cultivation",
+  "description": "Luminescent spore-pod workflow: node implantation through refined nutrient dust preservation.",
+  "entities": [
+    "implant_spore_nodes",
+    "irrigate_biogel_bed",
+    "modulate_growth_radiation",
+    "reap_luminescent_pods",
+    "decorticate_pod_husks",
+    "pulverize_spore_cores",
+    "fractionate_nutrient_dust",
+    "contain_refined_dust"
+  ]
+}

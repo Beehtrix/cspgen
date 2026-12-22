@@ -1,0 +1,28 @@
+{
+  "entity_names": [
+    "BuildPool",
+    "TestShard",
+    "LintLane",
+    "ScanRunner",
+    "SignWorker",
+    "MirrorJob",
+    "PackThread",
+    "PushStream",
+    "SweepTask",
+    "IndexShard",
+    "BakeNode",
+    "ProbeSlot",
+    "AlertPipe",
+    "MetricPipe",
+    "TracePipe",
+    "IngestLane",
+    "ExportLane",
+    "CompactSlot",
+    "VerifySlot",
+    "SyncStream",
+    "TrimThread",
+    "CheckRunner",
+    "StagePool",
+    "DeployLane"
+  ]
+}

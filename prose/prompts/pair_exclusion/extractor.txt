@@ -1,0 +1,30 @@
+Here is a river-crossing puzzle description:
+
+{prose}
+
+Constraints may be established across non-adjacent paragraphs. An entity or condition introduced in early paragraphs may only have its formal restriction revealed in later paragraphs. Synthesize all clues across the entire text before emitting edges.
+
+Identify the following from the description:
+- The escort: the character who is always present on crossings.
+- All non-escort travelers.
+- Every pair of characters that cannot be left unsupervised together. Be exhaustive: if a predator threatens multiple others, list every pair separately. Do not stop at the first pair you find.
+  - Grouped expressions: "stalked both the sheep and the hare" → two pairs: (predator, sheep) and (predator, hare).
+  - Collective expressions: "hunted all smaller creatures" or "a danger to everything in the pasture" → one pair per named target mentioned elsewhere in the text.
+  - Count the pairs you have found and verify the count matches the number of distinct threat relationships in the narrative before outputting.
+- The boat capacity: maximum number of non-escort passengers per crossing. Use the capacity from the main scenario; ignore any hypothetical smaller boat.
+- Each character's starting position (L = left bank, R = right bank). If the narrative uses directional language other than "left"/"right" (e.g. "western shore", "near bank", "this side", "gathered at the ford"), infer: the departure side where characters are gathered = L; the destination they need to reach = R. If no explicit positions are given but all characters are clearly assembled on one bank waiting to cross, assign start: L and goal: R for all of them.
+- Each character's goal position.
+
+Output ONLY a JSON object using exactly this schema:
+
+{
+  "theory": "pair_exclusion",
+  "objects": ["<escort_name>", "<name1>", "<name2>", ...],
+  "escort": "<escort_name>",
+  "start": {"<escort_name>": "L", "<name1>": "L", ...},
+  "goal":  {"<escort_name>": "R", "<name1>": "R", ...},
+  "predation": [["<name_a>", "<name_b>"], ...],
+  "capacity": <int>
+}
+
+Use the names exactly as they appear in the description. No other text.

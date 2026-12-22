@@ -1,0 +1,5 @@
+Four assembly operations called FrameWeld, CoatPrimer, MountOptic, and SealHousing await sequencing on the cleanroom bench. Each step occupies the single calibration rig in turn until the instrument is ready for inspection.
+
+Overhead lamps hum steadily while the technician checks the assembly checklist before powering on the line. No step overlaps another, and each prerequisite settles completely before any downstream step begins.
+
+FrameWeld finishes before CoatPrimer begins and also before MountOptic starts, while both CoatPrimer and MountOptic conclude ahead of SealHousing so the final housing closes only after the earlier stages are done.

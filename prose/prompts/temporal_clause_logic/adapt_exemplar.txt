@@ -1,0 +1,5 @@
+Three telemetry signals named BeaconLit, GateLocked, and PurgeActive are monitored across discrete steps 0 through 2 inclusive, giving a maximum step index of 2. Any rule without a specific step applies uniformly at every step from 0 through 2.
+
+Signal lamps blink across the launch console as the countdown clock ticks through each discrete beat. Operators verify both single-step triggers and standing rules across the full timeline.
+
+BeaconLit holds true at step 0, and at every step from 0 through 2 whenever BeaconLit holds, GateLocked also holds; meanwhile, at step 1 either GateLocked is false or PurgeActive is true, and PurgeActive holds true at step 2.

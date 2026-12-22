@@ -1,0 +1,23 @@
+Extract a structured critical-path scheduling specification from the prose description below.
+
+Constraints may be established across non-adjacent paragraphs. An entity or condition introduced in early paragraphs may only have its formal restriction revealed in later paragraphs. Synthesize all clues across the entire text before emitting fields.
+
+Return ONLY a valid JSON object matching this schema exactly:
+{
+  "theory": "critical_path_scheduling",
+  "entities": ["<task_name_1>", "<task_name_2>", ...],
+  "dependencies": [["<before>", "<after>"], ...],
+  "durations": {"<task_name_1>": <int>, "<task_name_2>": <int>, ...},
+  "deadline": <int>
+}
+
+Rules:
+- "entities" must list every distinct task mentioned, using the exact names from the prose.
+- "dependencies" must list every finish-to-start ordering constraint as a [before, after] pair.
+- "durations" must map every entity name to its positive integer duration.
+- "deadline" must be the positive integer inclusive completion bound for all tasks.
+- You may include implied transitive dependencies; the equivalence gate normalises transitive edges away automatically.
+- Include only "theory", "entities", "dependencies", "durations", and "deadline" -- no other fields.
+
+Prose:
+{prose}

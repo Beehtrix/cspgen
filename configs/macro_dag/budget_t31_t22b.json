@@ -1,0 +1,36 @@
+{
+  "edges": [
+    {
+      "from": "u1:T3.1.True_count",
+      "to": "u2:T2.2b.workers",
+      "scale": -1,
+      "offset": 3,
+      "causal_primitive": "BUDGET_CONSUMPTION"
+    }
+  ],
+  "units": {
+    "u1:T3.1": {
+      "fixed_spec": {
+        "theory": "binary_clause_logic",
+        "propositions": ["prop_0", "prop_1", "prop_2"],
+        "clauses": [
+          {"type": "assertion", "lit": {"var": "prop_0", "negated": false}},
+          {"type": "assertion", "lit": {"var": "prop_1", "negated": true}},
+          {"type": "assertion", "lit": {"var": "prop_2", "negated": true}}
+        ]
+      },
+      "fixed_spec_unsat": {
+        "theory": "binary_clause_logic",
+        "propositions": ["prop_0", "prop_1", "prop_2"],
+        "clauses": [
+          {"type": "assertion", "lit": {"var": "prop_0", "negated": false}},
+          {"type": "assertion", "lit": {"var": "prop_1", "negated": false}},
+          {"type": "assertion", "lit": {"var": "prop_2", "negated": true}}
+        ]
+      }
+    },
+    "u2:T2.2b": {
+      "synthesizer_params": {"n": 2}
+    }
+  }
+}

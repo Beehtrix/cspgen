@@ -1,0 +1,32 @@
+Extract a structured temporal clause logic specification from the prose description below.
+
+Constraints may be established across non-adjacent paragraphs. An entity or condition introduced in early paragraphs may only have its formal restriction revealed in later paragraphs. Synthesize all clues across the entire text before emitting fields.
+
+Return ONLY a valid JSON object matching this schema exactly:
+{
+  "theory": "temporal_clause_logic",
+  "propositions": ["<prop_1>", "<prop_2>", ...],
+  "horizon": <int>,
+  "clauses": [
+    {"type": "assertion", "lit": {"var": "<prop>", "negated": <bool>, "step": <int>}},
+    {"type": "assertion", "lit": {"var": "<prop>", "negated": <bool>}},
+    {"type": "implication", "ante": {"var": "<prop>", "negated": <bool>, "step": <int>}, "cons": {"var": "<prop>", "negated": <bool>, "step": <int>}},
+    {"type": "implication", "ante": {"var": "<prop>", "negated": <bool>}, "cons": {"var": "<prop>", "negated": <bool>}},
+    {"type": "disjunction", "literals": [{"var": "<prop>", "negated": <bool>, "step": <int>}, {"var": "<prop>", "negated": <bool>, "step": <int>}]},
+    {"type": "disjunction", "literals": [{"var": "<prop>", "negated": <bool>}, {"var": "<prop>", "negated": <bool>}]}
+  ]
+}
+
+Rules:
+- "propositions" must list every distinct tracked proposition using the exact names from the prose.
+- "horizon" is a positive integer T >= 1; discrete time steps run from 0 through T inclusive (0, 1, ..., T).
+- Every literal has "var" (a proposition name in "propositions") and "negated" (true if false/inactive/absent, false if true/active/holds).
+- Stepless clauses apply uniformly to every step from 0 through horizon inclusive. For a stepless clause, OMIT the "step" key completely from every literal in that clause (NEVER emit "step": null).
+- Stepped clauses apply to specific time steps in 0..horizon. For a stepped clause, include an integer "step" on every literal in that clause.
+- Never mix stepped and stepless literals within the same "implication" or "disjunction" clause.
+- For "implication", "ante" is the antecedent and "cons" is the consequent (ante -> cons): "if A then B" or "never A while not B" has "ante": A and "cons": B.
+- For "disjunction", "literals" must contain exactly two literals; "never both not-A and not-B" means "A or B".
+- Include only "theory", "propositions", "horizon", and "clauses" -- no other fields.
+
+Prose:
+{prose}

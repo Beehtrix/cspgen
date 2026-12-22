@@ -1,0 +1,982 @@
+[
+  {
+    "theory": "bipartite_vertex_cover",
+    "vertices": [
+      "a",
+      "b",
+      "c"
+    ],
+    "edges": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "k": 1,
+    "tau": 1,
+    "sat": true,
+    "twin_path": null,
+    "Vertex_cover": [
+      "b"
+    ],
+    "Max_matching": [
+      [
+        "a",
+        "b"
+      ]
+    ],
+    "sat_certificate": {
+      "type": "vertex_cover",
+      "cover": [
+        "b"
+      ],
+      "proof": "Koenig: |C|=1=tau(G)<=1"
+    },
+    "unsat_certificate": null,
+    "n": 3,
+    "solver_agreement": "NetworkX+Z3+BF",
+    "name": "path_3",
+    "unsat_twin": {
+      "theory": "bipartite_vertex_cover",
+      "vertices": [
+        "a",
+        "b",
+        "c"
+      ],
+      "edges": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "b",
+          "c"
+        ]
+      ],
+      "k": 0
+    }
+  },
+  {
+    "theory": "bipartite_vertex_cover",
+    "vertices": [
+      "c",
+      "a",
+      "b",
+      "d"
+    ],
+    "edges": [
+      [
+        "c",
+        "a"
+      ],
+      [
+        "c",
+        "b"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "k": 1,
+    "tau": 1,
+    "sat": true,
+    "twin_path": null,
+    "Vertex_cover": [
+      "c"
+    ],
+    "Max_matching": [
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "sat_certificate": {
+      "type": "vertex_cover",
+      "cover": [
+        "c"
+      ],
+      "proof": "Koenig: |C|=1=tau(G)<=1"
+    },
+    "unsat_certificate": null,
+    "n": 4,
+    "solver_agreement": "NetworkX+Z3+BF",
+    "name": "star_k1_3",
+    "unsat_twin": {
+      "theory": "bipartite_vertex_cover",
+      "vertices": [
+        "c",
+        "a",
+        "b",
+        "d"
+      ],
+      "edges": [
+        [
+          "c",
+          "a"
+        ],
+        [
+          "c",
+          "b"
+        ],
+        [
+          "c",
+          "d"
+        ]
+      ],
+      "k": 0
+    }
+  },
+  {
+    "theory": "bipartite_vertex_cover",
+    "vertices": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "edges": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ]
+    ],
+    "k": 2,
+    "tau": 2,
+    "sat": true,
+    "twin_path": null,
+    "Vertex_cover": [
+      "c",
+      "d"
+    ],
+    "Max_matching": [
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "sat_certificate": {
+      "type": "vertex_cover",
+      "cover": [
+        "c",
+        "d"
+      ],
+      "proof": "Koenig: |C|=2=tau(G)<=2"
+    },
+    "unsat_certificate": null,
+    "n": 4,
+    "solver_agreement": "NetworkX+Z3+BF",
+    "name": "k22",
+    "unsat_twin": {
+      "theory": "bipartite_vertex_cover",
+      "vertices": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "edges": [
+        [
+          "a",
+          "c"
+        ],
+        [
+          "a",
+          "d"
+        ],
+        [
+          "b",
+          "c"
+        ],
+        [
+          "b",
+          "d"
+        ]
+      ],
+      "k": 1
+    }
+  },
+  {
+    "theory": "bipartite_vertex_cover",
+    "vertices": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "edges": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "k": 2,
+    "tau": 2,
+    "sat": true,
+    "twin_path": null,
+    "Vertex_cover": [
+      "b",
+      "d"
+    ],
+    "Max_matching": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "sat_certificate": {
+      "type": "vertex_cover",
+      "cover": [
+        "b",
+        "d"
+      ],
+      "proof": "Koenig: |C|=2=tau(G)<=2"
+    },
+    "unsat_certificate": null,
+    "n": 4,
+    "solver_agreement": "NetworkX+Z3+BF",
+    "name": "disjoint_k2_pair",
+    "unsat_twin": {
+      "theory": "bipartite_vertex_cover",
+      "vertices": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "edges": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c",
+          "d"
+        ]
+      ],
+      "k": 1
+    }
+  },
+  {
+    "theory": "bipartite_vertex_cover",
+    "vertices": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "edges": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "a",
+        "e"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "b",
+        "e"
+      ]
+    ],
+    "k": 2,
+    "tau": 2,
+    "sat": true,
+    "twin_path": null,
+    "Vertex_cover": [
+      "a",
+      "b"
+    ],
+    "Max_matching": [
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "e"
+      ]
+    ],
+    "sat_certificate": {
+      "type": "vertex_cover",
+      "cover": [
+        "a",
+        "b"
+      ],
+      "proof": "Koenig: |C|=2=tau(G)<=2"
+    },
+    "unsat_certificate": null,
+    "n": 5,
+    "solver_agreement": "NetworkX+Z3+BF",
+    "name": "k23",
+    "unsat_twin": {
+      "theory": "bipartite_vertex_cover",
+      "vertices": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+      ],
+      "edges": [
+        [
+          "a",
+          "c"
+        ],
+        [
+          "a",
+          "d"
+        ],
+        [
+          "a",
+          "e"
+        ],
+        [
+          "b",
+          "c"
+        ],
+        [
+          "b",
+          "d"
+        ],
+        [
+          "b",
+          "e"
+        ]
+      ],
+      "k": 1
+    }
+  },
+  {
+    "theory": "bipartite_vertex_cover",
+    "vertices": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ],
+    "edges": [
+      [
+        "a",
+        "d"
+      ],
+      [
+        "a",
+        "e"
+      ],
+      [
+        "a",
+        "f"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "k": 2,
+    "tau": 2,
+    "sat": true,
+    "twin_path": null,
+    "Vertex_cover": [
+      "a",
+      "d"
+    ],
+    "Max_matching": [
+      [
+        "a",
+        "e"
+      ],
+      [
+        "b",
+        "d"
+      ]
+    ],
+    "sat_certificate": {
+      "type": "vertex_cover",
+      "cover": [
+        "a",
+        "d"
+      ],
+      "proof": "Koenig: |C|=2=tau(G)<=2"
+    },
+    "unsat_certificate": null,
+    "n": 6,
+    "solver_agreement": "NetworkX+Z3+BF",
+    "name": "double_star_6",
+    "unsat_twin": {
+      "theory": "bipartite_vertex_cover",
+      "vertices": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ],
+      "edges": [
+        [
+          "a",
+          "d"
+        ],
+        [
+          "a",
+          "e"
+        ],
+        [
+          "a",
+          "f"
+        ],
+        [
+          "b",
+          "d"
+        ],
+        [
+          "c",
+          "d"
+        ]
+      ],
+      "k": 1
+    }
+  },
+  {
+    "theory": "bipartite_vertex_cover",
+    "vertices": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g"
+    ],
+    "edges": [
+      [
+        "a",
+        "d"
+      ],
+      [
+        "a",
+        "e"
+      ],
+      [
+        "a",
+        "f"
+      ],
+      [
+        "a",
+        "g"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "k": 2,
+    "tau": 2,
+    "sat": true,
+    "twin_path": null,
+    "Vertex_cover": [
+      "a",
+      "d"
+    ],
+    "Max_matching": [
+      [
+        "a",
+        "e"
+      ],
+      [
+        "b",
+        "d"
+      ]
+    ],
+    "sat_certificate": {
+      "type": "vertex_cover",
+      "cover": [
+        "a",
+        "d"
+      ],
+      "proof": "Koenig: |C|=2=tau(G)<=2"
+    },
+    "unsat_certificate": null,
+    "n": 7,
+    "solver_agreement": "NetworkX+Z3+BF",
+    "name": "double_star_7",
+    "unsat_twin": {
+      "theory": "bipartite_vertex_cover",
+      "vertices": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g"
+      ],
+      "edges": [
+        [
+          "a",
+          "d"
+        ],
+        [
+          "a",
+          "e"
+        ],
+        [
+          "a",
+          "f"
+        ],
+        [
+          "a",
+          "g"
+        ],
+        [
+          "b",
+          "d"
+        ],
+        [
+          "c",
+          "d"
+        ]
+      ],
+      "k": 1
+    }
+  },
+  {
+    "theory": "bipartite_vertex_cover",
+    "vertices": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h"
+    ],
+    "edges": [
+      [
+        "a",
+        "e"
+      ],
+      [
+        "a",
+        "f"
+      ],
+      [
+        "a",
+        "g"
+      ],
+      [
+        "a",
+        "h"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "c",
+        "e"
+      ],
+      [
+        "d",
+        "e"
+      ]
+    ],
+    "k": 2,
+    "tau": 2,
+    "sat": true,
+    "twin_path": null,
+    "Vertex_cover": [
+      "a",
+      "e"
+    ],
+    "Max_matching": [
+      [
+        "a",
+        "h"
+      ],
+      [
+        "b",
+        "e"
+      ]
+    ],
+    "sat_certificate": {
+      "type": "vertex_cover",
+      "cover": [
+        "a",
+        "e"
+      ],
+      "proof": "Koenig: |C|=2=tau(G)<=2"
+    },
+    "unsat_certificate": null,
+    "n": 8,
+    "solver_agreement": "NetworkX+Z3+BF",
+    "name": "double_star_8",
+    "unsat_twin": {
+      "theory": "bipartite_vertex_cover",
+      "vertices": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ],
+      "edges": [
+        [
+          "a",
+          "e"
+        ],
+        [
+          "a",
+          "f"
+        ],
+        [
+          "a",
+          "g"
+        ],
+        [
+          "a",
+          "h"
+        ],
+        [
+          "b",
+          "e"
+        ],
+        [
+          "c",
+          "e"
+        ],
+        [
+          "d",
+          "e"
+        ]
+      ],
+      "k": 1
+    }
+  },
+  {
+    "theory": "bipartite_vertex_cover",
+    "vertices": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h"
+    ],
+    "edges": [
+      [
+        "a",
+        "e"
+      ],
+      [
+        "a",
+        "f"
+      ],
+      [
+        "a",
+        "g"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "b",
+        "g"
+      ],
+      [
+        "b",
+        "h"
+      ],
+      [
+        "c",
+        "e"
+      ],
+      [
+        "d",
+        "e"
+      ]
+    ],
+    "k": 3,
+    "tau": 3,
+    "sat": true,
+    "twin_path": null,
+    "Vertex_cover": [
+      "a",
+      "b",
+      "e"
+    ],
+    "Max_matching": [
+      [
+        "a",
+        "g"
+      ],
+      [
+        "b",
+        "h"
+      ],
+      [
+        "c",
+        "e"
+      ]
+    ],
+    "sat_certificate": {
+      "type": "vertex_cover",
+      "cover": [
+        "a",
+        "b",
+        "e"
+      ],
+      "proof": "Koenig: |C|=3=tau(G)<=3"
+    },
+    "unsat_certificate": null,
+    "n": 8,
+    "solver_agreement": "NetworkX+Z3+BF",
+    "name": "split_cycle_8",
+    "unsat_twin": {
+      "theory": "bipartite_vertex_cover",
+      "vertices": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ],
+      "edges": [
+        [
+          "a",
+          "e"
+        ],
+        [
+          "a",
+          "f"
+        ],
+        [
+          "a",
+          "g"
+        ],
+        [
+          "b",
+          "e"
+        ],
+        [
+          "b",
+          "g"
+        ],
+        [
+          "b",
+          "h"
+        ],
+        [
+          "c",
+          "e"
+        ],
+        [
+          "d",
+          "e"
+        ]
+      ],
+      "k": 2
+    }
+  },
+  {
+    "theory": "bipartite_vertex_cover",
+    "vertices": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h"
+    ],
+    "edges": [
+      [
+        "a",
+        "e"
+      ],
+      [
+        "a",
+        "f"
+      ],
+      [
+        "a",
+        "g"
+      ],
+      [
+        "a",
+        "h"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "b",
+        "f"
+      ],
+      [
+        "b",
+        "h"
+      ],
+      [
+        "c",
+        "e"
+      ],
+      [
+        "d",
+        "e"
+      ]
+    ],
+    "k": 3,
+    "tau": 3,
+    "sat": true,
+    "twin_path": null,
+    "Vertex_cover": [
+      "a",
+      "b",
+      "e"
+    ],
+    "Max_matching": [
+      [
+        "a",
+        "g"
+      ],
+      [
+        "b",
+        "h"
+      ],
+      [
+        "c",
+        "e"
+      ]
+    ],
+    "sat_certificate": {
+      "type": "vertex_cover",
+      "cover": [
+        "a",
+        "b",
+        "e"
+      ],
+      "proof": "Koenig: |C|=3=tau(G)<=3"
+    },
+    "unsat_certificate": null,
+    "n": 8,
+    "solver_agreement": "NetworkX+Z3+BF",
+    "name": "split_web_8",
+    "unsat_twin": {
+      "theory": "bipartite_vertex_cover",
+      "vertices": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ],
+      "edges": [
+        [
+          "a",
+          "e"
+        ],
+        [
+          "a",
+          "f"
+        ],
+        [
+          "a",
+          "g"
+        ],
+        [
+          "a",
+          "h"
+        ],
+        [
+          "b",
+          "e"
+        ],
+        [
+          "b",
+          "f"
+        ],
+        [
+          "b",
+          "h"
+        ],
+        [
+          "c",
+          "e"
+        ],
+        [
+          "d",
+          "e"
+        ]
+      ],
+      "k": 2
+    }
+  }
+]

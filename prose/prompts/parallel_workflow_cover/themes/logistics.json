@@ -1,0 +1,28 @@
+{
+  "entity_names": [
+    "SortBay",
+    "PackLane",
+    "WeighBridge",
+    "ScanArch",
+    "TagPrinter",
+    "WrapLine",
+    "StowBelt",
+    "LoadChute",
+    "SealPress",
+    "CheckDesk",
+    "DispatchWing",
+    "BufferRow",
+    "RelayTrack",
+    "StagingLane",
+    "ShuttleTrack",
+    "ApronLane",
+    "HoldBay",
+    "VaultWing",
+    "DryLane",
+    "ColdLane",
+    "BulkTrack",
+    "ExpressBelt",
+    "ReturnBay",
+    "OverflowRow"
+  ]
+}

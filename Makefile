@@ -1,0 +1,55 @@
+PYTHON     ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
+PYTHONPATH := .
+PY         := PYTHONPATH=$(PYTHONPATH) $(PYTHON)
+
+THEORY     ?= pair_exclusion
+
+.PHONY: test test-llm schemas golden-check catalog lint typecheck check help
+
+test:
+	pytest
+
+test-llm:
+	pytest -m llm
+
+lint:
+	$(PYTHON) -m ruff check theories/ tests/ generators/ cspgen/ verifiers/ prose/
+
+typecheck:
+	$(PYTHON) -m mypy
+
+check: lint typecheck
+
+schemas:
+	mkdir -p schemas/pair_exclusion
+	$(PY) theories/pair_exclusion/spec_models.py input > schemas/pair_exclusion/pair_exclusion_spec.json
+	$(PY) theories/pair_exclusion/spec_models.py certified > schemas/pair_exclusion/certified_puzzle_spec.json
+
+golden-check:
+	pytest tests/theories/$(THEORY)/test_golden_synthesizer.py -v
+
+# -- Data maintenance (pair_exclusion only) ------------------------------------
+# One-time corpus-build operation, not a pipeline stage.
+# ARGS passes through to the underlying script, e.g.:
+#   make catalog ARGS="--theory pair_exclusion 8 --cross-check"
+
+catalog:
+	$(PY) generators/pair_exclusion/build_annotated_catalog.py $(ARGS)
+
+help:
+	@echo "Usage: make <target>"
+	@echo ""
+	@echo "  test           Run pytest suite (live LLM tests excluded by default)"
+	@echo "  test-llm       Run live LLM round-trip tests (requires PROSE_MODEL env var)"
+	@echo "  lint           Run Ruff across source paths"
+	@echo "  typecheck      Run Mypy across configured paths"
+	@echo "  check          lint + typecheck"
+	@echo "  schemas        Write JSON schemas to schemas/pair_exclusion/"
+	@echo "  golden-check   Run golden synthesizer tests for THEORY"
+	@echo ""
+	@echo "Data maintenance (pair_exclusion only -- not CLI commands):"
+	@echo "  catalog        Build annotated catalog (pass ARGS=\"--theory pair_exclusion N ...\")"
+	@echo ""
+	@echo "All pipeline stages (synthesize, certify-prose, verify, explore):"
+	@echo "  python3 -m cspgen --help"
+	@echo "  python3 -m cspgen --schema   # full manifest as JSON"

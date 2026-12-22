@@ -1,0 +1,208 @@
+{
+  "$defs": {
+    "AssertionClause": {
+      "additionalProperties": false,
+      "description": "Unit temporal assertion forcing lit to hold.",
+      "properties": {
+        "type": {
+          "const": "assertion",
+          "title": "Type",
+          "type": "string"
+        },
+        "lit": {
+          "$ref": "#/$defs/ClauseLiteral"
+        }
+      },
+      "required": [
+        "type",
+        "lit"
+      ],
+      "title": "AssertionClause",
+      "type": "object"
+    },
+    "ClauseLiteral": {
+      "additionalProperties": false,
+      "description": "A temporal literal referencing a proposition, polarity, and optional step.",
+      "properties": {
+        "var": {
+          "description": "Proposition name.",
+          "minLength": 1,
+          "title": "Var",
+          "type": "string"
+        },
+        "negated": {
+          "description": "True when the literal is negated.",
+          "title": "Negated",
+          "type": "boolean"
+        },
+        "step": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional discrete time step >= 0; omit for stepless clauses.",
+          "title": "Step"
+        }
+      },
+      "required": [
+        "var",
+        "negated"
+      ],
+      "title": "ClauseLiteral",
+      "type": "object"
+    },
+    "DisjunctionClause": {
+      "additionalProperties": false,
+      "description": "Binary temporal disjunction literals[0] or literals[1].",
+      "properties": {
+        "type": {
+          "const": "disjunction",
+          "title": "Type",
+          "type": "string"
+        },
+        "literals": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/ClauseLiteral"
+            },
+            {
+              "$ref": "#/$defs/ClauseLiteral"
+            }
+          ],
+          "title": "Literals",
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "literals"
+      ],
+      "title": "DisjunctionClause",
+      "type": "object"
+    },
+    "ImplicationClause": {
+      "additionalProperties": false,
+      "description": "Directed temporal implication ante -> cons.",
+      "properties": {
+        "type": {
+          "const": "implication",
+          "title": "Type",
+          "type": "string"
+        },
+        "ante": {
+          "$ref": "#/$defs/ClauseLiteral"
+        },
+        "cons": {
+          "$ref": "#/$defs/ClauseLiteral"
+        }
+      },
+      "required": [
+        "type",
+        "ante",
+        "cons"
+      ],
+      "title": "ImplicationClause",
+      "type": "object"
+    },
+    "TemporalClauseLogicSemantics": {
+      "additionalProperties": false,
+      "description": "Explicit operational semantics for temporal_clause_logic specs.",
+      "properties": {
+        "horizon_steps_inclusive": {
+          "const": true,
+          "default": true,
+          "description": "True: discrete time steps are 0..horizon inclusive (horizon + 1 total time points).",
+          "title": "Horizon Steps Inclusive",
+          "type": "boolean"
+        },
+        "stepless_quantification": {
+          "const": "forall_steps_0_to_horizon",
+          "default": "forall_steps_0_to_horizon",
+          "description": "Clauses whose literals omit step (step=null) must hold at every time step t in 0..horizon.",
+          "title": "Stepless Quantification",
+          "type": "string"
+        },
+        "implication_direction": {
+          "const": "ante_implies_cons",
+          "default": "ante_implies_cons",
+          "description": "Implication clauses enforce (not ante) or cons.",
+          "title": "Implication Direction",
+          "type": "string"
+        }
+      },
+      "title": "TemporalClauseLogicSemantics",
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "description": "Minimal authoring spec. Propositions, discrete horizon, and temporal clauses.",
+  "properties": {
+    "theory": {
+      "const": "temporal_clause_logic",
+      "default": "temporal_clause_logic",
+      "title": "Theory",
+      "type": "string"
+    },
+    "propositions": {
+      "description": "All proposition names. Must be non-empty unique strings.",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Propositions",
+      "type": "array"
+    },
+    "horizon": {
+      "description": "Discrete time horizon T >= 1 (steps 0..T).",
+      "minimum": 1,
+      "title": "Horizon",
+      "type": "integer"
+    },
+    "clauses": {
+      "description": "Temporal 2-SAT clauses over propositions.",
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "assertion": "#/$defs/AssertionClause",
+            "disjunction": "#/$defs/DisjunctionClause",
+            "implication": "#/$defs/ImplicationClause"
+          },
+          "propertyName": "type"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/ImplicationClause"
+          },
+          {
+            "$ref": "#/$defs/DisjunctionClause"
+          },
+          {
+            "$ref": "#/$defs/AssertionClause"
+          }
+        ]
+      },
+      "minItems": 1,
+      "title": "Clauses",
+      "type": "array"
+    },
+    "semantics": {
+      "$ref": "#/$defs/TemporalClauseLogicSemantics",
+      "description": "Explicit operational semantics disambiguating inclusive 0..horizon steps, universal quantification of stepless clauses, and ante -> cons implication direction."
+    }
+  },
+  "required": [
+    "propositions",
+    "horizon",
+    "clauses"
+  ],
+  "title": "TemporalClauseLogicSpec",
+  "type": "object"
+}

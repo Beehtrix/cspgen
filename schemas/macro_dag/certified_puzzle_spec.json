@@ -1,0 +1,155 @@
+{
+  "$defs": {
+    "MacroDAGEdge": {
+      "additionalProperties": false,
+      "description": "Single directed port binding between two MacroDAG units.",
+      "properties": {
+        "from": {
+          "description": "Source port slug, e.g. 'u1:T1.2.Min_solution_steps'.",
+          "minLength": 1,
+          "title": "From",
+          "type": "string"
+        },
+        "to": {
+          "description": "Destination port slug, e.g. 'u2:T2.2a.deadline'.",
+          "minLength": 1,
+          "title": "To",
+          "type": "string"
+        },
+        "scale": {
+          "default": 1,
+          "description": "Non-zero integer multiplier applied to the source value before injection.",
+          "title": "Scale",
+          "type": "integer"
+        },
+        "offset": {
+          "default": 0,
+          "description": "Integer offset added after scaling.",
+          "title": "Offset",
+          "type": "integer"
+        },
+        "causal_primitive": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Semantic label for the causal relationship, e.g. 'TIME_CONSUMPTION'.",
+          "title": "Causal Primitive"
+        },
+        "from_record_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional override for which key in the source formal_record to read.",
+          "title": "From Record Key"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "title": "MacroDAGEdge",
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "description": "Post-execution audit model for a MacroDAG spec file.\n\nValidates each unit's formal_record against its theory's certified model,\nthen checks scalar (int/float) and set (ENTITY_SET / ORDERED_SEQUENCE,\nnon-empty list[str] with scale=1, offset=0) inject edge linkage, with\noptional supergraph_unit_specs for pre-projection ENTITY_SET targets.",
+  "properties": {
+    "format": {
+      "default": "macro_dag",
+      "enum": [
+        "macro_dag",
+        "macro_dag_v1"
+      ],
+      "title": "Format",
+      "type": "string"
+    },
+    "sat": {
+      "title": "Sat",
+      "type": "boolean"
+    },
+    "twin_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Twin Path"
+    },
+    "edges": {
+      "items": {
+        "$ref": "#/$defs/MacroDAGEdge"
+      },
+      "title": "Edges",
+      "type": "array"
+    },
+    "unit_specs": {
+      "additionalProperties": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Unit Specs",
+      "type": "object"
+    },
+    "formal_records": {
+      "additionalProperties": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Formal Records",
+      "type": "object"
+    },
+    "supergraph_unit_specs": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Supergraph Unit Specs"
+    },
+    "curriculum_metadata": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Curriculum Metadata"
+    }
+  },
+  "required": [
+    "sat",
+    "unit_specs",
+    "formal_records"
+  ],
+  "title": "CertifiedMacroDAGSpec",
+  "type": "object"
+}

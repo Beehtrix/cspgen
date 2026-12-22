@@ -1,0 +1,89 @@
+{
+  "$defs": {
+    "WeightedExclusionSemantics": {
+      "additionalProperties": false,
+      "description": "Explicit operational semantics for weighted_exclusion specs.",
+      "properties": {
+        "budget_inclusive": {
+          "const": true,
+          "default": true,
+          "description": "True: SAT iff selected vertex cover total weight <= budget.",
+          "title": "Budget Inclusive",
+          "type": "boolean"
+        },
+        "conflicts_undirected": {
+          "const": true,
+          "default": true,
+          "description": "True: each [u, v] pair in conflicts is symmetric / unordered.",
+          "title": "Conflicts Undirected",
+          "type": "boolean"
+        },
+        "cover_requirement": {
+          "const": "at_least_one_endpoint_per_conflict",
+          "default": "at_least_one_endpoint_per_conflict",
+          "description": "For every conflict [u, v], at least one of u or v must be included in the cover.",
+          "title": "Cover Requirement",
+          "type": "string"
+        }
+      },
+      "title": "WeightedExclusionSemantics",
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "description": "Minimal authoring spec. Entities, conflicts, per-entity weights, and budget.",
+  "properties": {
+    "theory": {
+      "const": "weighted_exclusion",
+      "default": "weighted_exclusion",
+      "title": "Theory",
+      "type": "string"
+    },
+    "entities": {
+      "description": "All entity names. Must be unique.",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 2,
+      "title": "Entities",
+      "type": "array"
+    },
+    "conflicts": {
+      "description": "Undirected conflicts as [[u, v], ...]. Endpoints must be in entities.",
+      "items": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Conflicts",
+      "type": "array"
+    },
+    "weights": {
+      "additionalProperties": {
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "description": "Per-entity weights. All entity names present; all values > 0.",
+      "title": "Weights",
+      "type": "object"
+    },
+    "budget": {
+      "description": "Weight budget W >= 0.",
+      "minimum": 0,
+      "title": "Budget",
+      "type": "number"
+    },
+    "semantics": {
+      "$ref": "#/$defs/WeightedExclusionSemantics",
+      "description": "Explicit operational semantics disambiguating inclusive budget (total weight <= budget), undirected conflicts, and vertex-cover endpoint inclusion."
+    }
+  },
+  "required": [
+    "entities",
+    "weights",
+    "budget"
+  ],
+  "title": "WeightedExclusionSpec",
+  "type": "object"
+}

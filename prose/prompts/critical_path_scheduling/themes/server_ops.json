@@ -1,0 +1,28 @@
+{
+  "entity_names": [
+    "CompileStage",
+    "LinkBuild",
+    "ImagePack",
+    "LayerPush",
+    "ClusterBoot",
+    "NodeProvision",
+    "DiskAttach",
+    "KernelLoad",
+    "NetworkInit",
+    "MeshBind",
+    "StateSync",
+    "IndexBuild",
+    "ReplicaCatchup",
+    "WarmupLoad",
+    "SmokeSuite",
+    "BenchPass",
+    "CanaryBake",
+    "RolloutWave",
+    "DrainOld",
+    "GcCompact",
+    "VerifyChecksum",
+    "PromoteLead",
+    "SealRelease",
+    "TagArchive"
+  ]
+}

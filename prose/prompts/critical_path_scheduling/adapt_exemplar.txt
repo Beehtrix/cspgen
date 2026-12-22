@@ -1,0 +1,5 @@
+Four maintenance jobs named DrainValve, FlushPipe, TestGauge, and LogPressure make up the morning turbine overhaul. DrainValve takes 2 time units, FlushPipe takes 3 time units, TestGauge takes 2 time units, and LogPressure takes 2 time units.
+
+Technicians spread along the catwalk while steam vents clear the upper manifold. Independent jobs with no ordering link between them may run side by side, letting multiple crews overlap wherever prerequisites allow.
+
+DrainValve wraps up before FlushPipe and TestGauge begin, both FlushPipe and TestGauge finish ahead of LogPressure, and the entire overhaul concludes within a total deadline of 7 time units.

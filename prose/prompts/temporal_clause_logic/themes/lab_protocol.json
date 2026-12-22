@@ -1,0 +1,28 @@
+{
+  "entity_names": [
+    "PulseEmit",
+    "ShutterPulse",
+    "TempPeak",
+    "PressureDrop",
+    "GlowFade",
+    "PeakHold",
+    "DriftZero",
+    "WaveSync",
+    "TraceStart",
+    "SampleInject",
+    "DrainFlush",
+    "GasPurge",
+    "ArcIgnite",
+    "CoolDown",
+    "CycleMark",
+    "ReadStrobe",
+    "BaselineFlat",
+    "SignalSpike",
+    "DecayEnd",
+    "ResetPulse",
+    "LockEngage",
+    "GateStrobe",
+    "ClampHold",
+    "ReleaseMark"
+  ]
+}

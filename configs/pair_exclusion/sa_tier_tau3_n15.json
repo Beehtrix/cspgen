@@ -1,0 +1,17 @@
+{
+  "theory": "pair_exclusion",
+  "meta": {
+    "target_tier": "SA"
+  },
+  "parameters": {
+    "tau": 3,
+    "n": 15,
+    "lmin": [11, 15],
+    "npaths": [1, 6],
+    "tighten": true,
+    "prune": true
+  },
+  "runtime": {
+    "budget": 1000
+  }
+}

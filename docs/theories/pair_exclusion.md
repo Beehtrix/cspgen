@@ -1,0 +1,284 @@
+# `pair_exclusion` - Theory Reference
+
+Mathematical object, theorems, solver contracts, and pipeline integration for the `pair_exclusion` theory.
+
+For implementation steps see [Theory Guide](../guides/theory_implementation_guide.md) and [Spec Model Guide](../guides/spec_model_guide.md). For historical spec field definitions see [Archived Implementation](../archived/implementation.md). For pipeline architecture see [Architecture](../architecture.md).
+
+---
+
+## 1. Model
+
+A carrier (**escort**) ferries non-escort objects $V$ across a river in a boat with cargo capacity $C$. The escort may cross alone (0 objects) or with up to $C$ non-escort objects per crossing. Certain pairs of objects are **incompatible**: they cannot share a bank while the escort is absent. **Predation is suppressed wherever the escort is present** - on the escort's current bank and in the boat. A **state** is valid when no incompatible pair is simultaneously on the unattended bank. The **puzzle** is to move all objects from left to right in fewest crossings. The canonical **UNSAT twin** (`deficit = 1`) reduces capacity by one ($C = \tau(G) - 1$), generalized via `make_twin(spec, *, deficit=1)` to any integer $C = \tau(G) - \delta$ ($0 \le C < \tau(G)$) - structurally impossible to solve.
+
+Formal Lean 4 proofs and structural derivations for `pair_exclusion` are maintained in the companion formal-proofs and experiments repositories.
+
+---
+
+## 2. Predation graph
+
+The compatibility constraints are encoded in a graph.
+
+**Definition.** Let $V$ be the set of non-escort objects and $E \subseteq \binom{V}{2}$ the set of incompatible pairs. The **predation graph** $G = (V, E)$.
+
+$G$ must be **bipartite**. Removing bipartiteness breaks all three downstream components:
+
+| Component | Requires bipartite $G$ |
+|---|---|
+| $\tau(G)$ computation | Koenig's theorem; vertex cover is NP-hard on general graphs |
+| Unified deadlock criterion (§6c) | Derived from Koenig's dual structure |
+| L_min classification (§7) | All confirmed theorems assume bipartiteness |
+
+A non-bipartite predation graph defines a distinct theory. The generator rejects non-bipartite candidates in $O(|V| + |E|)$ before any solver call.
+
+**Minimum vertex cover $\tau(G)$.** A **vertex cover** of $G$ is a set $S \subseteq V$ such that every edge has at least one endpoint in $S$:
+
+$$\tau(G) = \min_{S \text{ vertex cover}} |S|$$
+
+| Symbol | Definition |
+|---|---|
+| $\tau(G)$ | Size of a minimum vertex cover of $G$ |
+| $\nu(G)$ | Size of a maximum matching of $G$ |
+| $n = \lvert V \rvert$ | Number of non-escort objects |
+
+**Koenig's theorem.** For bipartite $G$: $\tau(G) = \nu(G)$.
+
+A maximum matching and a minimum vertex cover of size $\tau(G)$ can be found simultaneously by bipartite maximum matching (Hopcroft-Karp, $O(|E|\sqrt{|V|})$). This is the algorithm in `prefilter.py:compute_tau`.
+
+---
+
+## 3. Notation
+
+| Symbol | Definition |
+|---|---|
+| $G = (V, E)$ | Predation graph ($V$ = non-escort objects, $E$ = incompatible pairs) |
+| $n = \lvert V \rvert$ | Number of non-escort objects |
+| $\tau(G)$ | Minimum vertex cover of $G$ (= max matching by Koenig) |
+| $\nu(H)$ | Maximum matching of graph $H$ |
+| $C$ | Boat capacity (non-escort objects per crossing) |
+| $L_{\min}$ | Minimum crossing count to solve the puzzle |
+| $N_{\text{paths}}$ | Number of distinct solutions of length $L_{\min}$ |
+| SAT twin | The puzzle at $C = \tau(G) + s$ ($s \ge 0$, canonical $s = 0$) |
+| UNSAT twin | The same puzzle at $C = \tau(G) - \delta$ ($\delta \ge 1$, $0 \le C < \tau(G)$, canonical $\delta = 1$: $C = \tau(G) - 1$) |
+| `can_split` | True iff $V$ partitions into two independent sets each of size $\le C$ |
+| $k_{\text{shared}}$ | Predators adjacent to **all** members of a prey core |
+| $G_{\text{private}}$ | Bipartite subgraph of non-shared predators vs. prey core vertices |
+
+The escort is a named field in the spec; it is not an element of $V$ and does not appear in the predation graph.
+
+---
+
+## 4. Spec fields (theory-specific)
+
+Authoring fields (`PairExclusionSpec` in `theories/pair_exclusion/spec_models.py`, schema `schemas/pair_exclusion/pair_exclusion_spec.json`):
+
+- **Base fields:** `theory` (`"pair_exclusion"`), `objects` (`list[str]`, `min_length=2`), `escort` (`str` in `objects`), `start` (`dict[str, Literal["L", "R"]]`), `goal` (`dict[str, Literal["L", "R"]]`), optional `tau` (`int | None`, `ge=0`).
+- **Theory-specific & semantic fields:**
+
+| Field | Type | Meaning |
+|---|---|---|
+| `predation` | `list[tuple[str, str]]` | Undirected edge list of $G$ (non-escort pairs); symmetric, order within each pair does not matter |
+| `capacity` | `int` (`>= 1`) | Boat non-escort cargo capacity $C$ |
+| `semantics` | `PairExclusionSemantics` (optional) | Operational semantics disambiguation: `capacity_excludes_escort: True`, `escort_suppresses_predation_on_bank_and_boat: True`, `predation_undirected: True` (defaulted when omitted; validated fail-fast by `valid_state.validate_semantics`) |
+
+Certified fields (`CertifiedPuzzleSpec` in `theories/pair_exclusion/spec_models.py`, schema `schemas/pair_exclusion/certified_puzzle_spec.json`; bare MacroDAG unit output validated by `PairExclusionUnitResult`) add `sat: StrictBool`, optional `twin_path: str | None`, `tau`, `L_min`, `N_paths`, `sat_certificate`, `witness` (`list[WitnessStep]`), `puzzle_grade`, `optimality_certificate`, and `unsat_certificate`. The SAT twin uses `capacity = τ(G) + slack` (canonical `slack = 0`, `sat=True`; catalog entries in `annotated_n*.json` with `tau > 0` also retain a paired Koenig `0 <= C < tau` `unsat_certificate`). The UNSAT twin uses `capacity = τ(G) - deficit` (`0 <= capacity < tau`, canonical `deficit = 1`: `τ(G) - 1`; serialized `CertifiedPuzzleSpec` requires `capacity >= 1`, `sat=False`, `L_min=None`, `N_paths=None`, `witness=None`, `puzzle_grade=None`, `sat_certificate=None`, `optimality_certificate=None`, and Koenig `unsat_certificate` with `unsat_certificate.capacity == capacity` when `tau > 0`).
+
+---
+
+## 5. Capacity threshold
+
+$\tau(G)$ is the crossing threshold:
+
+- **SAT at $C = \tau(G)$** - a valid solution exists for all bipartite $G$ except the Alcuin $> \tau$ families (§6b, §6c).
+- **Structural UNSAT at $C < \tau(G)$** - no solution exists. *Proof.* In the initial state all objects $V$ reside on the left bank. On the first crossing ($L \to R$), the escort departs with cargo $B \subseteq V$ ($|B| \le C$), leaving $V \setminus B$ unattended on the left bank. For the left bank to be valid, $V \setminus B$ must be an independent set - equivalently, $B$ must be a **vertex cover** of $G$. Any vertex cover satisfies $|B| \ge \tau(G)$, so if $C < \tau(G)$ no legal first crossing exists. A maximum matching $M$ with $|M| = \tau(G)$ is the compact certificate: every vertex cover must contain at least one endpoint from each edge of $M$, confirming $|B| \ge |M| > C$. $\square$
+
+**Boundary cases.**
+
+| $\tau(G)$ | Interpretation |
+|---|---|
+| 0 | Empty predation graph ($n K_1$); always SAT at $C = 1$ ($L_{\min} = 2n - 1$ for $n \ge 1$, $L_{\min} = 1$ at $n = 0$); no UNSAT twin exists |
+| 1 | Graph is a star plus isolated vertices ($K_{1,k} \sqcup m K_1$); SAT at $C = 1$ iff $k \le 2$ (§6b) |
+| $\ge 2$ | General bipartite case; canonical SAT twin at $C = \tau(G)$, UNSAT twin at $C = \tau(G) - 1$ (generalized to $C = \tau(G) + s$ / $0 \le C = \tau(G) - \delta < \tau(G)$) |
+
+---
+
+## 6. UNSAT certificates
+
+Three mechanisms produce structurally UNSAT puzzles, each with a different certificate.
+
+### 6a. Koenigian structural UNSAT (UNSAT twin, any $\tau \ge 1$)
+
+**Condition:** $0 \le C < \tau(G)$ (canonical UNSAT twin: $C = \tau(G) - 1$; multi-deficit $\delta \ge 1$: $C = \tau(G) - \delta$).
+
+**Certificate:** a maximum matching $M$ of $G$ with $|M| = \tau(G)$.
+
+**Verification:** (a) each pair in $M$ is an edge of $G$; (b) all pairs in $M$ are vertex-disjoint; (c) $0 \le C < \tau(G)$ and `unsat_certificate.capacity == spec["capacity"]` (enforced across `UnsatCertificate`, `CertifiedPuzzleSpec`, `verifier._check_koenig_matching`, and `backward_synthesizer._certify_unsat`). Cost: $O(\tau(G))$.
+
+This certificate is computed as a by-product of the pre-filter - no additional solver call is needed for the UNSAT twin.
+
+### 6b. Star deadlock (Alcuin $> \tau$, $\tau = 1$)
+
+**Condition:** $\tau(G) = 1$ and $G = K_{1,k} \sqcup m K_1$ for $k \ge 3$ (a star with $\ge 3$ leaves, plus any number $m \ge 0$ of isolated vertices).
+
+**Status:** PROVED - Csorba, Hurkens & Woeginger [R1] & Lean 4 (`PairExclusion.star_unsolvable_cap_one`); independently confirmed across `annotated_n4..10.json` ($n \le 10$).
+
+At $C = 1$, the hub $h$ cannot be permanently transported to the right bank. Proof sketch: once $h$ and any leaf $\ell_i$ are both on the right bank while the escort is absent, the right bank is unattended with a predation pair - invalid. To avoid this, the escort must always bring $h$ back when returning for more leaves. With $k \ge 3$ leaves and $C = 1$, this forces a permanent cycle; the goal is unreachable (and adding isolated vertices cannot help). The Alcuin number for all $K_{1,k}$ ($k \ge 3$) is 2.
+
+The generator pre-filter rejects $K_{1,k} \sqcup m K_1$ stars ($k \ge 3$) at $\tau = 1$ before any solver call.
+
+### 6c. Unified deadlock (Alcuin $> \tau$, $\tau \ge 2$)
+
+- **Tier 1 soundness (PROVED unconditionally for all $\tau, n, G$):** If *any* $\tau$-element subset (core) $U = \{u_1, \ldots, u_\tau\} \subseteq V$ satisfies:
+
+$$k_{\text{shared}} + \nu(G_{\text{private}}) \ge 2\tau + 1$$
+
+then the configuration is **UNSOLVABLE** at capacity $\tau$. This is formally proved in Lean 4 (`PairExclusion.tier1_soundness` in `Deadlock.lean`) without assuming bipartiteness or vertex-cover minimality; moreover, any such core has $S_{\text{shared}} \neq \emptyset$ and lies on one side of any bipartition (`tier1_shared_nonempty`, `tier1_core_one_sided`).
+- **Tiers 2 & 3 soundness (PROVED unconditionally for all $n \in \mathbb{N}$):** For $\tau = 3$, if a graph $G$ admits an independent 3-hub core $\{h_1, h_2, h_3\}$ (`Safe G {h1, h2, h3}`) satisfying `Tier2Fires` or `Tier3Fires`, then $G$ is **UNSOLVABLE** at capacity $3$ (`PairExclusion.tier2_soundness`, `PairExclusion.tier3_soundness` in `Tier23Soundness.lean`). On **any bipartite graph (`Bipartite G`)**, `bipartite_tier2_soundness` and `bipartite_tier3_soundness` drop the `Safe G {h1, h2, h3}` assumption altogether via `pairScore_ge5_same_side`, `tier2_core_one_sided`, and `tier3_core_one_sided`.
+- **Completeness (exact for all $\tau \ge 1$ and $n$ via Csorba–Hurkens–Woeginger Theorem 3.1 & §7.2):** Historical v3 Venn completeness for $\tau = 3, n \ge 11$ was conjectured and is superseded by Csorba–Hurkens–Woeginger (2010/2012) Theorem 3.1 (`csorba_theorem_3_1`) and its bipartite corollaries (`solvable_of_two_mvcs`, `solvable_of_bipartite_cross_mvc`, `solvable_of_bipartite_not_safe_mvc`, `unique_mvc_strict_hall`, `csorba_unique_independent_mvc_iff`), formally **PROVED** for all $\tau \ge 1$ in Lean 4 (`CsorbaSmallBoat.lean`). For one-sided $\tau$-covers ($\tau \ge 1$) with $m_{\text{constr}} \le 2\tau$, Lean 4 `evacuation_two_shuttle_solvable_gen` and `csorba_complete_bipartite` also give explicit 2-shuttle plans at capacity $\tau$ (*caveat when $\text{iso} > 0$:* $L_{\min} \le 7$ holds only when $\text{iso} = 0$ via `evacuation_two_shuttle_no_iso_gen`; `k36Iso4Graph` / `evacuation_iso_needs_more_than_7_witness` gives a `Fin 13` $K_{3,6} \sqcup 4K_1$ witness with $9 \le p.\text{length}$). In Python, `theories/pair_exclusion/prefilter.py:is_alcuin_deadlocked` now implements the **exact polynomial-time Csorba §7.2 $s$-$t$ min-cut algorithm** (`0 FP`, `0 FN` for all $\tau \ge 1$ and all $n$), alongside dual max-flow UNSAT certificate generation and independent verification (`alcuin_deadlock_certificate`, `verify_alcuin_deadlock_certificate`).
+
+In the current implementation (`prefilter.py:is_alcuin_deadlocked`), bipartiteness and $\tau(G)$ are checked first via König's theorem, then the two extremal König minimum vertex covers $K_{\min A}$ and $K_{\min B}$ are compared via alternating-path reachability (`_find_unique_bipartite_mvc`); if $G$ has a unique independent MVC $Y^*$ (`Safe(Y*)`), `is_alcuin_deadlocked` evaluates $\binom{\tau + 1}{2}$ unit-capacity Edmonds–Karp $s$-$t$ min-cut queries on the $(2\tau + 2|X| + 2)$-vertex Csorba §7.2 flow network (`mincut >= 2*tau + 1` for all pairs $(y_1, y_2) \in Y^* \times Y^*$). *(Historical note on the superseded v3 dual-scan heuristic:)* an earlier prey-core heuristic scanned one-sided $\tau$-covers across $\binom{V_1}{\tau} \cup \binom{V_2}{\tau}$, missing cross-bipartition MVCs like `dualScanBadGraph` (`dual_scan_counterexample`), though Lean 4 proved it sufficient for Tier 1–3 soundness (`tier1_core_one_sided`, `tier2_core_one_sided`, `tier3_core_one_sided`).
+
+For the historical v3 Tier 1 core score ($U = \{u_1, \ldots, u_\tau\} \subseteq V_i$):
+- $k_{\text{shared}} = |\{v \in V_j \mid \forall u \in U,\, (u,v) \in E\}|$ - neighbours adjacent to **all** core members
+- $G_{\text{private}}$ - bipartite subgraph between $U$ and neighbours adjacent to at least 1 but fewer than $\tau$ core members; $\nu(G_{\text{private}})$ is its maximum matching
+
+At $\tau = 3$, the historical v3 heuristic extended Tier 1 with two additional tiers (variables $m_{\text{constr}}$, $\deg_{\min}$, $s_{\text{zeros}}$, and min pair score are defined in `structural_experiments.md` §E33-E38):
+- **Tier 2:** min pair score $\ge 6$ AND $m_{\text{constr}} \ge 7$
+- **Tier 3:** min pair score $= 5$ AND $\deg_{\min} \ge 5$ AND $s_{\text{zeros}} \le 1$
+
+**Status:**
+- Exact bipartite deadlock characterization ($\iff$ UNSAT, all $\tau \ge 1, n$): **PROVED** in Lean 4 (`CsorbaSmallBoat.lean`: `csorba_theorem_3_1`, `solvable_of_two_mvcs`, `solvable_of_bipartite_cross_mvc`, `solvable_of_bipartite_not_safe_mvc`, `unique_mvc_strict_hall`, `csorba_unique_independent_mvc_iff`) and **implemented in Python** via the exact Csorba §7.2 $s$-$t$ min-cut procedure (`0 FP`, `0 FN` across all `7,037` $\tau \ge 1$ `annotated_n4..n10.json` entries, `63/63` E32 Tier-1 FNs, and seeded `solve_nx` differential sweeps in `tests/theories/pair_exclusion/test_csorba_deadlock.py`)
+- Historical v3 Tier 1–3 soundness ($\implies$ UNSAT): **PROVED unconditionally** in Lean 4 (Tier 1 all $\tau, n, G$ via `PairExclusion.tier1_soundness`; Tiers 2–3 all $n$ on `Safe G {h1, h2, h3}` via `tier2_soundness`, `tier3_soundness` and on bipartite graphs without assuming `Safe` via `bipartite_tier2_soundness`, `bipartite_tier3_soundness`)
+- CERTIFIED $n \le 10$ (exhaustive catalog, 0 FP/FN)
+- Q19 ($\tau = 3$ Venn completeness) and Q20 ($\tau = 4$ Venn generalization): **SUPERSEDED** by Csorba Theorem 3.1 (`CsorbaSmallBoat.lean`) and the exact §7.2 $s$-$t$ min-cut prefilter (`prefilter.py`)
+
+Implemented in `prefilter.py:is_alcuin_deadlocked` (with dual max-flow UNSAT certificate generation/verification in `alcuin_deadlock_certificate` and `verify_alcuin_deadlock_certificate`). `is_alcuin_deadlocked` is used in the backward synthesizer's candidate loop, not in the main `prefilter()` gate.
+
+For generation-quality constraints on edit distance between SAT/UNSAT twin predation graphs, see TC5 [minimal-unsat-edit].
+
+---
+
+## 7. $L_{\min}$ structure
+
+**Lemma (Parity).** $L_{\min}$ is always odd.
+
+*Proof.* The escort starts on the left bank; the goal places it on the right. Each crossing flips the escort's bank. Reaching right from left requires an odd number of crossings. $\square$
+
+**Lemma (Capacity Floor).** $L_{\min} \ge 2\lceil n/C \rceil - 1$.
+
+*Proof.* At most $C$ non-escort objects move per forward trip. Delivering all $n$ requires at least $\lceil n/C \rceil$ forward trips; between consecutive forward trips the escort must return. $\square$
+
+**Lemma (Capacity Slack).** For any valid plan with $k$ forward crossings at capacity $C$ on $n$ non-escort objects:
+
+$$\sum_{i=1}^{k-1} |R_i| \le kC - n$$
+
+where $|R_i|$ is the number of non-escort objects returned on return trip $i$.
+
+*Proof.* Total forward capacity is $kC$. Each object must reach the right ($n$ net forward slots). Each returned object consumes an extra forward slot. So $n + \sum |R_i| \le kC$. $\square$
+
+The quantity $kC - n$ is the **return-cargo budget** for a $k$-forward-trip plan. The Slack Ladder Principle (Q14) states that $L_{\min} = 2k - 1$ where $k$ is the lowest rung satisfying the predation constraints within the return budget:
+
+$$\boxed{L_{\min} = 2k - 1 \iff \neg\text{can\_cross}(k-1,\,C,\,(k-1)C-n) \;\land\; \text{can\_cross}(k,\,C,\,kC-n)}$$
+
+**Status:** PROVED in Lean 4 for non-bipartite graphs (`fwdNonempty_of_not_bipartite`, `slack_ladder_of_not_bipartite`) and for $n \ge 1, L_{\min} \le 7$ ($1 \le k \le 4$: `fwdNonempty_of_isLmin_le_seven`, `slack_ladder_le_seven`); CONFIRMED $n \le 10$; bipartite $L_{\min} \ge 9$ CONJECTURED. In Lean 4 (`PairExclusion.canOrderedKCrossSlack_of_plan_fwdNonempty`), `can_ordered_kcross_slack(k, C, kC - n)` is formally proved equivalent to the existence of a valid $(2k-1)$-crossing plan with nonempty forward trips (`FwdNonempty`), provided the final crossing omits the erroneous bank check on `left`.
+
+### Classification table
+
+Status labels indicate proof strength: PROVED = formal argument; CONFIRMED $n \le k$ = exhaustive solver verification through that $n$; CONJECTURED = pattern holds but unproved. Predicates such as `can_ordered_3cross` and `can_5cross` denote existence checks for canonical crossing schedules within the synthesizer (see the companion Lean 4 formal proofs for full specifications).
+
+The **split regime** ($L_{\min} = 3$, `can_split = True` at $C = \tau(G) \ge 1$) covers puzzles where $V$ partitions into two independent sets each fitting in the boat (for bipartite $G$ at $C = \tau(G) \ge 1$, both color classes are vertex covers so $2\tau \le n$ via `bipartite_two_tau_le_card`, repairing the false $n < 2C$ non-backtracking lemma `split_lemma_counterexample_p3` on $P_3$ and `split_counterexample_k14` on $K_{1,4}$ at $C > \tau$, and proving `bipartite_lmin_three_iff_canSplit`): ferry $V_1$ right, return empty, ferry $V_2$ right. The **shuttle regime** ($L_{\min} \ge 5$, `can_split = False`) covers puzzles where no such partition exists; objects must be ferried individually with return trips.
+
+All $L_{\min}$ values in the $n \le 10$ dataset (`catalogs/pair_exclusion/annotated_n4..10.json`) are explained by a confirmed predicate (see §Synthesis in `structural_experiments.md`). For $\tau \ge 4$ at $n \le 8$: bipartite partition forces `can_split = True`; all entries are $L_{\min} = 3$. Non-split instances at $\tau \ge 4$ first appear at $n = 9$.
+
+| Condition | $L_{\min}$ | $N_{\text{paths}}$ | Status |
+|---|---|---|---|
+| $\tau = 0$ (empty predation, $C = 1$, $n \ge 1$) | $2n - 1$ | $n!$ | $L_{\min}$ PROVED (Lean 4 `empty_lmin` for $n \ge 1$; `empty_lmin_zero` gives $L_{\min} = 1$ at $n = 0$); $N_{\text{paths}}$ deferred |
+| $\tau = 1$, $K_{1,1} \sqcup m K_1$ ($\lvert E \rvert = 1$) | $2n - 1$ | $2(n-2)!$ | $L_{\min}$ PROVED (Lean 4 `k11_lmin`, $n \ge 2$, arbitrary isolated vertices); $N_{\text{paths}}$ CONFIRMED $n = 4..8$ |
+| $\tau = 1$, $K_{1,2} \sqcup m K_1$ ($\lvert E \rvert = 2$) | $2n + 1$ | $2(n-2)!$ | $L_{\min}$ PROVED (Lean 4 `k12_lmin`, $n \ge 3$, arbitrary isolated vertices); $N_{\text{paths}}$ CONFIRMED $n = 4..8$ |
+| $\tau = 1$, $K_{1,k} \sqcup m K_1$ $k \ge 3$ | UNSOLVABLE at $\tau$ | - | PROVED (Csorba et al. [R1] & Lean 4 `star_unsolvable_cap_one`) |
+| $\tau \ge 1$, `can_split` (at $C = \tau(G) \ge 1$, bipartite $2\tau \le n$) | $3$ | varies | PROVED (Lean 4 `bipartite_lmin_three_iff_canSplit`) |
+| $\tau \ge 2$, $\neg\text{can\_split}$, deadlocked (§6c) | UNSOLVABLE at $\tau$ | - | Exact Csorba Theorem 3.1 + §7.2 algebraic reduction **PROVED** in Lean 4 (`CsorbaSmallBoat.lean`, all $\tau \ge 1$); exact §7.2 $s$-$t$ min-cut check + dual max-flow UNSAT certificates implemented in `prefilter.py` (`0 FP / 0 FN` for all $\tau, n$; CERTIFIED $n \le 10$); historical v3 Tier 1–3 soundness **PROVED** unconditionally in Lean 4 (`Deadlock.lean`, `Tier23Soundness.lean`) |
+| $\tau = 2$, shuttle, `can_ordered_3cross` | $5$ | varies | CONFIRMED $n = 5, 6$ |
+| $\tau = 2$, shuttle, $\neg\text{3cross}$, `can_ordered_4cross` | $7$ | varies | CONFIRMED $n \le 8$ |
+| $\tau = 2$, shuttle, Slack Ladder rungs $k = 5, 6$ | $9, 11$ | varies | CONFIRMED $n \le 9$ |
+| $\tau = 3$, shuttle, `can_5cross` | $5$ | varies | CONFIRMED $n = 7, 8$ |
+| $\tau = 3$, shuttle, $\neg\text{5cross}$, `can_ordered_4cross` ($k=4$, slack$=12-n$) | $7$ | varies | CONFIRMED $n = 7, 8$ |
+
+---
+
+## 8. Solvers & verifiers
+
+Four solvers, architecturally distinct. The first two run on every `PairExclusionTheory.solve()` call; all engines participate in offline verification and catalog cross-checking:
+
+| Solver | Algorithm | Output | When used |
+|---|---|---|---|
+| Z3 BMC (primary) | Incremental BMC; unrolls 1 step at a time; adds goal at each depth | $L_{\min}$, witness model | Every `solve()` / `verifier.py` run |
+| BFS (cross-check) | Explicit state-graph BFS; counts paths; proves UNSAT by frontier exhaustion | $L_{\min}$ (agrees with Z3), $N_{\text{paths}}$, UNSAT proof | Every `solve()` / `verifier.py` run |
+| NetworkX state-graph (`solver_nx.py`) | Enumerates valid states as DiGraph; `nx.shortest_path_length` | $L_{\min}$, $N_{\text{paths}}$ | `verifier.py` & `build_annotated_catalog.py --cross-check` |
+| Clingo/ASP (`solver_asp.py`) | Declarative rules; iterative deepening; counts stable models | $L_{\min}$, $N_{\text{paths}}$ | `verifier.py` & `build_annotated_catalog.py --cross-check-asp` |
+
+**Verification layers:**
+- **Pattern 1 (`verifier.py`):** `verify(spec, name="spec", require_cert=False)` cross-checks Z3+BFS, `solver_nx.solve_nx`, and `solver_asp.solve_asp` (degrading gracefully on `HorizonExhaustedError` or `RuntimeError`/`z3.Z3Exception`, raising `RuntimeError` if all engines are inconclusive). When `require_cert=True` (or certificates are present), validates `sat_certificate`, `tau`, `L_min`, `N_paths`, replay-validated `witness` on SAT, and Koenig `unsat_certificate` on UNSAT.
+- **Pattern 3 (`replay_validator.py`) & state predicate (`valid_state.py`):** `valid_state(spec, state)` checks unattended-bank predation safety in pure Python; `validate_semantics(spec)` enforces canonical `semantics` flags; `replay_validator(spec, model)` simulates step-by-step crossings (`0..L_min` dict) for `PairExclusionTheory.validate_witness()`.
+- **Catalog builder (`generators/pair_exclusion/build_annotated_catalog.py`):** Enumerates `annotated_n4..10.json` using primary Z3+BFS, optionally cross-checked against `solver_nx` (`--cross-check`) and `solver_asp` (`--cross-check-asp`).
+
+**Why dual primary (Z3 + BFS).** Z3 BMC finds $L_{\min}$ and provides the witness model but does not count paths. BFS counts $N_{\text{paths}}$ exactly and proves UNSAT by exhaustion when the frontier empties. Neither alone provides both outputs. Disagreement between Z3 and BFS is a hard error (`ValueError` in `solver.py`).
+
+**BMC encoding invariants.** Two silent correctness hazards documented in [Archived Implementation](../archived/implementation.md) §Solver encoding (and [Verifier Patterns Guide](../guides/verifier_patterns_guide.md)):
+
+- *Frame axiom omission:* every non-moved object must be explicitly held in place at each step. Without frame axioms, Z3 can freely reassign unmoved objects, producing a wrong result with no error.
+- *BMC boundary off-by-one:* move variables index steps $0 \ldots T-1$; predation checks apply at states $0 \ldots T$; goal assertion fires at step $T$ exactly. Misplaced boundary produces wrong $L_{\min}$ silently.
+
+Regression pin: Wolf-Goat-Cabbage ($\tau = 1$, $L_{\min} = 7$, $N_{\text{paths}} = 2$). Both hazards corrupt this pin, so it catches either.
+
+**Cliff interface, opt-in Gate 4, & split-cover synthesis (`solver.py`, `backward_synthesizer.py`).** `PairExclusionTheory.has_scalar_bound()` returns `True`, `scalar_bound(spec) = int(spec["capacity"])`, `trivial_sat_bound(spec)` computes $U_{\text{triv}}(G) = \min\!\big(B(G) + 1,\; C_{\text{split}}(G)\big)$ for $|E| > 0$ where $B(G) = \sum_{C \in \text{cc}(G),\, |E_C| > 0} \min(|L_C|, |R_C|)$ (and $U_{\text{triv}} = 1$ when $|E| = 0, n \ge 1$; $0$ when $n = 0$; via `_bipartite_two_coloring_bound` and subset-sum DP `_c_split_bipartite`) — $B(G) + 1$ (rather than $B(G)$) is SAT-sound for ferry capacity via an explicit $O(|V|)$ shuttle plan carrying the lighter color class plus 1 item from the heavier class one at a time, avoiding $a(G) = \tau(G) + 1$ deadlocks such as $K_{1,3}$ — and `trivial_unsat_bound(spec)` computes $L_{\text{triv}}(G) = \max(1, \nu_{\text{greedy}}(G))$ (`_greedy_matching_size`). Opt-in Gate 4 enforces $\tau(G) \le C_{\text{SAT}} < U_{\text{triv}}(G)$ and $L_{\text{triv}}(G) \le C_{\text{UNSAT}} < \tau(G)$. `synthesize` and `synthesize_pair` accept `slack: int = 0`, `deficit: int = 1`, `check_nontriviality: bool = False`: when `slack > 0`, `deficit != 1`, or `check_nontriviality=True`, the synthesizer skips the catalog fast-path; when `slack > 0` or `check_nontriviality=True`, it samples connected split-cover predation graphs (`_sample_predation_split_cover`), requires `_count_backtracking_steps >= 1` when `slack > 0` (matching `puzzle_grade.py`'s `"all_returns_empty"` guard), computes exact `(alcuin, solvable_at_tau)` via `_compute_alcuin_and_solvability`, and checks `can_split(..., spec["capacity"])` in `_certify_sat`.
+
+**Split-cover minimum-cover uniqueness policy (`Item 3.5`).** `generators/pair_exclusion/backward_synthesizer.py` (`_sample_predation_split_cover`) intentionally does **not** enforce `count_min_vertex_covers == 1` (unlike `T1.1` `bipartite_vertex_cover`). Because `pair_exclusion` exposes only scalar out-ports (`Min_solution_steps` -> `L_min`, `Shortest_path_count` -> `N_paths`) and no `ENTITY_SET` out-ports, vertex-cover multiplicity in the predation graph does not introduce witness ambiguity on MacroDAG edges; runtime synthesis checks already enforce exact $\tau(G)$, $L_{\min}$, $N_{\text{paths}}$, backtracking, and Gate 4 cliff bounds.
+
+**Port naming (Macro-DAG interface).** Following the port schema in `theories/interlock_registry.py`:
+- Out-ports (UpperSnakeCase): `Min_solution_steps` (int - certified minimum crossing count; formal_record_key: "L_min"), `Shortest_path_count` (int - number of distinct minimum-length solutions; formal_record_key: "N_paths")
+- In-ports (snake_case): `objects` (list), `escort` (str), `start` (dict), `goal` (dict), `predation` (list), `capacity` (int)
+
+The active interlock edge is `u1:T1.2.Min_solution_steps -> u2:T2.2a.deadline` - the certified minimum crossing count from a `pair_exclusion` unit becomes the scheduling deadline for a `critical_path_scheduling` unit. Both ports are integer-typed; the injection is type-safe.
+
+---
+
+## 9. Equivalence check
+
+`equivalence_check(spec_orig, spec_extr)` in `solver.py` returns True iff two specs encode the same puzzle.
+
+**Three-part check:**
+1. $G_{\text{orig}} \cong G_{\text{extr}}$ (predation graph isomorphism via `nx.GraphMatcher`)
+2. $C_{\text{extr}} = C_{\text{orig}}$ (capacity equality)
+3. Under the isomorphism $\phi$: `start`, `goal`, and `escort` roles map correctly
+
+**Why topology + capacity alone is insufficient.** A permuted extraction can produce an isomorphic predation graph with matching capacity but a different puzzle - start and goal swapped, escort assigned to the wrong object, etc. The role check under $\phi$ catches these permutations. Two distinct puzzles cannot agree on isomorphic predation graphs, capacity, and all role assignments simultaneously; the check is exact for pair_exclusion.
+
+**Why no solver in the equivalence check.** Graph isomorphism + capacity + role verification uniquely determines the puzzle. $L_{\min}$, $N_{\text{paths}}$, and SAT/UNSAT all follow deterministically from these inputs. Running the solver here would add no information. This also satisfies admission criterion 4 (§10).
+
+**No transitive reduction required.** The predation graph stores raw edges with no implied-edge expansion, so both sides of the comparison contain exactly the edges specified in their respective specs.
+
+---
+
+## 10. Admission invariants
+
+The theory suite requires four invariants (enforced by `tests/orchestration/test_interlock_registry.py` and `tests/meta/test_code_invariants.py`). pair_exclusion satisfies all four.
+
+| Invariant | Requirement | pair_exclusion |
+|---|---|---|
+| 1. Tractability | Structural layer polynomial; operational layer bounded | Structural: Koenig $O(|E|\sqrt{|V|})$ - polynomial. Operational (BFS + Z3 BMC): exponential in state space, bounded by $n \le 20$ in practice. Invariant 1 scopes to the structural layer. |
+| 2. Zero solver dependencies (structural layer) | NetworkX only for the structural layer | `compute_tau` is pure NetworkX; Z3 is in the operational layer (BMC) only; the structural UNSAT proof (Koenig matching) is solver-free |
+| 3. Compact UNSAT certificate | Local, structural, polynomial to verify | Maximum matching of size $\tau(G)$; $O(\tau)$ to verify |
+| 4. Isomorphism-based equivalence check | Equivalence check runs without a solver | Graph isomorphism + capacity + role check; no solver dependency |
+
+**On criterion 2.** pair_exclusion has a two-layer architecture. The **structural layer** (predation graph -> $\tau(G)$ via Koenig, $O(|E|\sqrt{|V|})$, pure NetworkX) satisfies criterion 2. The **operational layer** (river-crossing BFS + Z3 BMC -> $L_{\min}$, $N_{\text{paths}}$, witness) uses Z3. Z3's incremental BMC is retained because the backward synthesizer calls the solver hundreds of times per run; incremental solving (start at $T=1$, step up until SAT) avoids rebuilding the full state graph per candidate. Criterion 2 applies to the structural layer; the operational layer is outside its scope.
+
+**Structural layer as standalone puzzle.** The structural layer is mathematically self-contained and can function as a puzzle without the river-crossing wrapper. A pure structural variant presents the conflict graph directly and asks: what is the minimum set of objects that must be monitored to cover all incompatible pairs? This is equivalent to finding $\tau(G)$ - the same Koenig computation the prefilter runs. The river-crossing scenario is a thematic framing for the underlying graph question: *is $\tau(G) \le C$?* Separating the layers is useful when testing structural reasoning in isolation, independent of the combinatorial state-space mechanics.
+
+**Macro-DAG interface.** Port contracts are declared in §8 (Port naming block). The active interlock edge `u1:T1.2.Min_solution_steps -> u2:T2.2a.deadline` uses the certified `L_min` output (`Min_solution_steps` port) from the operational layer. The structural layer output ($\tau(G)$) is not currently wired as a port on T1.2 (see T1.1 `bipartite_vertex_cover` for standalone `Vertex_cover_size` -> `tau`).
+
+---
+
+## References
+
+- [R1] Csorba, P., Hurkens, C.A.J. & Woeginger, G.J. (2010). The Alcuin number of a graph and its connections to the vertex cover number. *SIAM Journal on Discrete Mathematics*, 24(3), 757-769 (conference version: ESA 2008; SIGEST *SIAM Review*, 54(1), 141-154, 2012). Proves that $K_{1,k}$ ($k \ge 3$) is the unique Alcuin $> \tau$ family among $\tau = 1$ bipartite graphs, and establishes Theorem 3.1 & Section 7.2 bipartite exact characterization for all $\tau \ge 1$ (formalized in companion Lean 4 proof `CsorbaSmallBoat.lean` and implemented as the exact polynomial-time §7.2 $s$-$t$ min-cut check + dual max-flow certificate helpers in `theories/pair_exclusion/prefilter.py`; see §6c).
+- Solver encoding hazards: [Archived Implementation](../archived/implementation.md) §Solver encoding and [Verifier Patterns Guide](../guides/verifier_patterns_guide.md)

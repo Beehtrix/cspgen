@@ -1,0 +1,14 @@
+{
+  "domain": "fantasy_brewing",
+  "description": "Astral Draught brewing workflow: celestial grain preparation through mystical fermentation.",
+  "entities": [
+    "sprout_stargrain",
+    "crush_stargrain",
+    "mash_in_moonwater",
+    "lauter_aether_wort",
+    "boil_with_firemoss",
+    "cool_in_frostwell",
+    "pitch_sprite_culture",
+    "ferment_astral_draught"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "s-tier-tau2-prose",
+  "description": "Synthesize one S/A-tier tau=2 n=9 puzzle, then certify it as level-3 prose (training format).",
+  "steps": [
+    {
+      "stage": "synthesize",
+      "args": {"tau": 2, "n": 9, "lmin": "11,15", "npaths": "1,6", "tighten": true}
+    },
+    {
+      "stage": "prose",
+      "args": {"spec": "$PREV_OUTPUT", "level": 3, "format": "training"}
+    }
+  ]
+}

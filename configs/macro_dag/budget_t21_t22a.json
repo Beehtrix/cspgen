@@ -1,0 +1,25 @@
+{
+  "edges": [
+    {
+      "from": "u1:T2.1.Longest_path_hops",
+      "to":   "u2:T2.2a.deadline",
+      "scale": -1,
+      "offset": 12,
+      "causal_primitive": "BUDGET_CONSUMPTION"
+    }
+  ],
+  "units": {
+    "u1:T2.1": {
+      "synthesizer_params": {"budget": 500}
+    },
+    "u2:T2.2a": {
+      "synthesizer_params": {
+        "target_n": 7,
+        "duration_range": [1, 3],
+        "target_critical_path_min": 7,
+        "target_critical_path_max": 7,
+        "budget": 500
+      }
+    }
+  }
+}

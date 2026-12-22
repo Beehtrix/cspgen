@@ -1,0 +1,16 @@
+{
+  "theory": "pair_exclusion",
+  "meta": {
+    "target_tier": null,
+    "note": "Unconstrained exploration config; wide lmin/npaths window, no tighten or prune"
+  },
+  "parameters": {
+    "tau": 3,
+    "n": 15,
+    "lmin": [9, 15],
+    "npaths": [1, 3000000]
+  },
+  "runtime": {
+    "budget": 500
+  }
+}
